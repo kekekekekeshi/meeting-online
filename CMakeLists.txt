@@ -47,6 +47,7 @@ add_library(common STATIC
   common/version.cpp
   common/platform_net.cpp
   common/protocol.cpp
+  common/rtp.cpp
   common/text_font.cpp
 )
 target_include_directories(common PUBLIC ${PROJECT_SOURCE_DIR})
@@ -70,6 +71,7 @@ add_executable(meeting-server
   server/main.cpp
   server/room_manager.cpp
   server/signaling_server.cpp
+  server/server_media.cpp
 )
 target_link_libraries(meeting-server PRIVATE common)
 
@@ -77,6 +79,10 @@ target_link_libraries(meeting-server PRIVATE common)
 add_executable(meeting-client
   client/main.cpp
   client/signaling_client.cpp
+  client/media/opus_stream.cpp
+  client/media/audio_capture.cpp
+  client/media/audio_playback.cpp
+  client/media/media_client.cpp
   client/gui/ui_widgets.cpp
   client/gui/app_window.cpp
 )
@@ -87,6 +93,17 @@ target_compile_definitions(meeting-client PRIVATE SDL_MAIN_HANDLED)
 # ---------------- sig-cli（无 GUI 信令联调工具） ----------------
 add_executable(sig-cli tools/sig_cli.cpp client/signaling_client.cpp)
 target_link_libraries(sig-cli PRIVATE common)
+
+# ---------------- av-cli（无 GUI 媒体联调工具） ----------------
+add_executable(av-cli
+  tools/av_cli.cpp
+  client/signaling_client.cpp
+  client/media/opus_stream.cpp
+  client/media/audio_capture.cpp
+  client/media/audio_playback.cpp
+  client/media/media_client.cpp
+)
+target_link_libraries(av-cli PRIVATE common)
 
 # ---------------- 编译告警 ----------------
 if(MSVC)

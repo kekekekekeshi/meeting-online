@@ -8,6 +8,7 @@
 #include <winsock2.h>
 #else
 #include <sys/socket.h>
+#include <netinet/in.h>
 #endif
 
 namespace mserver {
@@ -15,9 +16,7 @@ namespace mserver {
 // ---------------------------------------------------------------------------
 // Session
 // ---------------------------------------------------------------------------
-Session::~Session() {
-  mnet::closeSock(sock_);
-}
+Session::~Session() { mnet::closeSock(sock_); }
 
 bool Session::send(const mproto::json& msg) {
   std::lock_guard<std::mutex> lk(sendMu_);
@@ -25,7 +24,6 @@ bool Session::send(const mproto::json& msg) {
 }
 
 void Session::run() {
-  // 1) 首个消息必须是 hello（10s 超时）。
   mproto::json j;
   if (!mproto::readFrame(sock_, j, 10000)) {
     cleanup();
@@ -43,13 +41,16 @@ void Session::run() {
     cleanup();
     return;
   }
+  const uint32_t audioSsrc = j.value("audioSsrc", 0u);
+  const uint32_t videoSsrc = j.value("videoSsrc", 0u);
   server_->registerUser(userId_, this);
-  // Phase 1 无媒体端点；Phase 2/4 会填充真实 uplink/TURN。
-  send(mproto::helloAck("0.0.0.0", 0));
-  std::printf("[session] hello user=%s name=%s\n", userId_.c_str(), displayName_.c_str());
+  server_->setSsrc(userId_, audioSsrc, videoSsrc);
+  const int uplinkPort = server_->media().startUplink(userId_);
+  send(mproto::helloAck(server_->mediaAnnounceIpRef(), uplinkPort));
+  std::printf("[session] hello user=%s name=%s audioSsrc=%u videoSsrc=%u uplink=%d\n", userId_.c_str(),
+              displayName_.c_str(), audioSsrc, videoSsrc, uplinkPort);
   fflush(stdout);
 
-  // 2) 主循环（30s 无消息视为离线）。
   const int kReadTimeoutMs = 30000;
   while (server_->running()) {
     mproto::json m;
@@ -110,45 +111,23 @@ void Session::onCreateRoom(const mproto::json& j) {
 
 void Session::onJoin(const mproto::json& j) {
   const std::string roomId = j.value("roomId", std::string());
-  if (room_ == roomId) {
-    // 已在该房：直接回 joined。
-    auto peers = server_->rooms().membersOf(roomId);
-    std::vector<mproto::Participant> parts;
-    for (auto& m : peers) {
-      mproto::Participant p;
-      p.userId = m.userId;
-      p.displayName = m.displayName;
-      p.muted = m.muted;
-      p.camOff = m.camOff;
-      parts.push_back(p);
-    }
-    send(mproto::joined(roomId, parts, true));
-    return;
-  }
   auto res = server_->rooms().joinRoom(roomId, userId_, displayName_);
   if (!res.ok) {
     send(mproto::joined(roomId, {}, false, res.msg));
     return;
   }
   room_ = roomId;
-  // 向房间内其他成员广播“有人加入”。
-  mproto::Participant me;
-  me.userId = userId_;
-  me.displayName = displayName_;
+  server_->setRoom(userId_, roomId);
+  // 向房间内其他成员广播“有人加入”（含 SSRC）。
+  mproto::Participant me = server_->makeParticipant(userId_, displayName_, false, false);
   server_->broadcastToRoom(roomId, mproto::partJoined(roomId, me), userId_);
-  // 回给本人完整成员列表。
+  // 回给本人完整成员列表（含 SSRC）。
   std::vector<mproto::Participant> parts;
-  for (auto& m : res.peers) {
-    mproto::Participant p;
-    p.userId = m.userId;
-    p.displayName = m.displayName;
-    p.muted = m.muted;
-    p.camOff = m.camOff;
-    parts.push_back(p);
-  }
+  parts.reserve(res.peers.size());
+  for (auto& m : res.peers)
+    parts.push_back(server_->makeParticipant(m.userId, m.displayName, m.muted, m.camOff));
   send(mproto::joined(roomId, parts, true));
-  std::printf("[room] user=%s joined %s (now %zu)\n", userId_.c_str(), roomId.c_str(),
-              res.peers.size());
+  std::printf("[room] user=%s joined %s (now %zu)\n", userId_.c_str(), roomId.c_str(), res.peers.size());
   fflush(stdout);
 }
 
@@ -159,6 +138,7 @@ void Session::onLeave(const mproto::json& j) {
     return;
   }
   server_->rooms().leaveRoom(roomId, userId_);
+  server_->setRoom(userId_, "");
   server_->broadcastToRoom(roomId, mproto::partLeft(roomId, userId_), userId_);
   room_.clear();
   send(mproto::left());
@@ -171,8 +151,7 @@ void Session::onChat(const mproto::json& j) {
   const std::string text = j.value("text", std::string());
   if (text.empty()) return;
   auto msg = mproto::chat(room_, userId_, displayName_, text, RoomManager::nowMs());
-  // 广播给整个房间（含发送者，作为唯一消息来源）。
-  server_->broadcastToRoom(room_, msg, /*exceptUser=*/"");
+  server_->broadcastToRoom(room_, msg, "");
 }
 
 void Session::onSetMuted(const mproto::json& j) {
@@ -213,10 +192,12 @@ void Session::cleanup() {
   ended_ = true;
   if (!room_.empty()) {
     server_->rooms().leaveRoom(room_, userId_);
+    server_->setRoom(userId_, "");
     server_->broadcastToRoom(room_, mproto::partLeft(room_, userId_), userId_);
     room_.clear();
   }
   if (!userId_.empty()) {
+    server_->media().stopUplink(userId_);
     server_->unregisterUser(userId_);
     std::printf("[session] user=%s disconnected\n", userId_.c_str());
     fflush(stdout);
@@ -230,8 +211,9 @@ void Session::cleanup() {
 // ---------------------------------------------------------------------------
 SignalingServer::~SignalingServer() { stop(); }
 
-bool SignalingServer::start(const std::string& listenIp, int port) {
+bool SignalingServer::start(const std::string& listenIp, int port, const std::string& mediaAnnounceIp) {
   if (!mnet::initNetwork()) return false;
+  mediaAnnounceIp_ = mediaAnnounceIp.empty() ? "127.0.0.1" : mediaAnnounceIp;
   listenSock_ = mnet::makeSocket(SOCK_STREAM);
   if (listenSock_ == mnet::invalid_sock()) return false;
   mnet::setReuseAddr(listenSock_, true);
@@ -244,7 +226,8 @@ bool SignalingServer::start(const std::string& listenIp, int port) {
   running_.store(true);
   acceptThread_ = std::thread([this] { acceptLoop(); });
   gcThread_ = std::thread([this] { gcLoop(); });
-  std::printf("[server] signaling listening on %s:%d\n", listenIp.c_str(), port);
+  std::printf("[server] signaling on %s:%d  media announce ip=%s\n", listenIp.c_str(), port,
+              mediaAnnounceIp_.c_str());
   fflush(stdout);
   return true;
 }
@@ -258,6 +241,10 @@ void SignalingServer::stop() {
   if (acceptThread_.joinable()) acceptThread_.join();
   if (gcThread_.joinable()) gcThread_.join();
   {
+    std::lock_guard<std::mutex> lk(stateMu_);
+    for (auto& kv : userSsrc_) media_.stopUplink(kv.first);
+  }
+  {
     std::lock_guard<std::mutex> lk(regMu_);
     all_.clear();
     byUser_.clear();
@@ -267,7 +254,6 @@ void SignalingServer::stop() {
 
 void SignalingServer::acceptLoop() {
   while (running_) {
-    // 用 poll 等待可 accept，避免 stop() 时永久阻塞。
     const int r = mnet::pollFd(listenSock_, mnet::POLL_READ, 250);
     if (r < 0) break;
     if (!(r & mnet::POLL_READ)) continue;
@@ -290,7 +276,6 @@ void SignalingServer::acceptLoop() {
 }
 
 void SignalingServer::gcLoop() {
-  // 每 10s 回收：30s 未活动的成员、空闲 120s 的空房间。
   while (running_) {
     for (int i = 0; i < 10 && running_; ++i)
       std::this_thread::sleep_for(std::chrono::milliseconds(1000));
@@ -313,31 +298,60 @@ void SignalingServer::addOwned(std::shared_ptr<Session> s) {
   std::lock_guard<std::mutex> lk(regMu_);
   all_.push_back(std::move(s));
 }
-
 void SignalingServer::removeOwned(Session* s) {
   std::lock_guard<std::mutex> lk(regMu_);
-  for (size_t i = 0; i < all_.size(); ++i) {
+  for (size_t i = 0; i < all_.size(); ++i)
     if (all_[i].get() == s) {
       all_.erase(all_.begin() + i);
       break;
     }
-  }
 }
-
 void SignalingServer::registerUser(const std::string& userId, Session* s) {
   std::lock_guard<std::mutex> lk(regMu_);
   byUser_[userId] = s;
 }
-
 void SignalingServer::unregisterUser(const std::string& userId) {
   std::lock_guard<std::mutex> lk(regMu_);
   byUser_.erase(userId);
 }
-
 Session* SignalingServer::userSession(const std::string& userId) {
   std::lock_guard<std::mutex> lk(regMu_);
   auto it = byUser_.find(userId);
   return it == byUser_.end() ? nullptr : it->second;
+}
+
+void SignalingServer::setSsrc(const std::string& userId, uint32_t audioSsrc, uint32_t videoSsrc) {
+  std::lock_guard<std::mutex> lk(stateMu_);
+  userSsrc_[userId] = {audioSsrc, videoSsrc};
+}
+void SignalingServer::setRoom(const std::string& userId, const std::string& roomId) {
+  std::lock_guard<std::mutex> lk(stateMu_);
+  if (roomId.empty())
+    userRoom_.erase(userId);
+  else
+    userRoom_[userId] = roomId;
+}
+std::string SignalingServer::userRoomOf(const std::string& userId) {
+  std::lock_guard<std::mutex> lk(stateMu_);
+  auto it = userRoom_.find(userId);
+  return it == userRoom_.end() ? std::string() : it->second;
+}
+
+mproto::Participant SignalingServer::makeParticipant(const std::string& userId,
+                                                      const std::string& displayName, bool muted,
+                                                      bool camOff) {
+  mproto::Participant p;
+  p.userId = userId;
+  p.displayName = displayName;
+  p.muted = muted;
+  p.camOff = camOff;
+  std::lock_guard<std::mutex> lk(stateMu_);
+  auto it = userSsrc_.find(userId);
+  if (it != userSsrc_.end()) {
+    p.audioSsrc = it->second.first;
+    p.videoSsrc = it->second.second;
+  }
+  return p;
 }
 
 void SignalingServer::broadcastToRoom(const std::string& roomId, const mproto::json& msg,

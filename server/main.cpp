@@ -32,11 +32,16 @@ void parseListen(const std::string& s, std::string& ip, int& port) {
 
 int main(int argc, char** argv) {
   std::string listen = "0.0.0.0:8000";
+  std::string mediaIp;  // 空 => 自动（listen IP 非 0.0.0.0 则用它，否则 127.0.0.1）
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--listen") == 0 && i + 1 < argc)
       listen = argv[++i];
     else if (std::strncmp(argv[i], "--listen=", 9) == 0)
       listen = argv[i] + 9;
+    else if (std::strcmp(argv[i], "--media-ip") == 0 && i + 1 < argc)
+      mediaIp = argv[++i];
+    else if (std::strncmp(argv[i], "--media-ip=", 11) == 0)
+      mediaIp = argv[i] + 11;
   }
 
   std::printf("%s\n", meeting::dependencyReport().c_str());
@@ -51,7 +56,8 @@ int main(int argc, char** argv) {
   std::string ip;
   int port = 0;
   parseListen(listen, ip, port);
-  if (!server.start(ip, port)) {
+  if (mediaIp.empty()) mediaIp = (ip == "0.0.0.0") ? "127.0.0.1" : ip;
+  if (!server.start(ip, port, mediaIp)) {
     std::fprintf(stderr, "failed to start signaling server on %s:%d\n", ip.c_str(), port);
     return 1;
   }

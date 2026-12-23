@@ -23,11 +23,14 @@ public:
   ~SignalingClient();
 
   // 连接并完成 hello 握手（阻塞至 hello-ack 或超时）。成功返回 true。
+  // audioSsrc/videoSsrc 为本端媒体流标识（随 hello 上送）。
   bool connect(const std::string& host, int port, const std::string& userId,
-               const std::string& displayName);
+               const std::string& displayName, uint32_t audioSsrc = 0, uint32_t videoSsrc = 0);
   void disconnect();
   bool connected() const { return connected_.load(); }
   const std::string& userId() const { return userId_; }
+  // hello-ack 携带的媒体端点（连接成功后读取）。
+  bool helloInfo(std::string& serverMediaIp, int& uplinkPort);
 
   void sendCreateRoom(const std::string& name, int maxUsers);
   void sendListRooms();
@@ -57,9 +60,12 @@ private:
   std::mutex helloMu_;
   std::condition_variable helloCv_;
   bool helloAcked_ = false;
+  std::string helloServerMediaIp_;
+  int helloUplinkPort_ = 0;
   MsgCallback msgCb_;
   StatusCallback statusCb_;
   std::string userId_;
+  uint32_t audioSsrc_ = 0, videoSsrc_ = 0;
 };
 
 }  // namespace mclient

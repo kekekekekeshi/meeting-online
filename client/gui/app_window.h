@@ -6,6 +6,7 @@
 #include <SDL.h>
 
 #include "client/gui/ui_widgets.h"
+#include "client/media/media_client.h"
 #include "client/signaling_client.h"
 #include "common/protocol.h"
 #include "common/text_font.h"
@@ -71,8 +72,10 @@ private:
   mtext::Font fontBig_, font_, fontSmall_;
   bool fontOk_ = false;
 
-  // 信令
+  // 信令 + 媒体
   mclient::SignalingClient client_;
+  mmedia::MediaClient media_;
+  uint32_t audioSsrc_ = 0, videoSsrc_ = 0;
   bool connected_ = false;
   std::string statusText_ = "未连接";
   std::mutex sigMu_;

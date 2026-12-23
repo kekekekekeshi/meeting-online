@@ -7,6 +7,7 @@
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <random>
 
 #ifdef PLATFORM_WINDOWS
 #include <io.h>
@@ -100,6 +101,18 @@ bool AppWindow::init(const std::string& title, int w, int h) {
   btnCam_.setEnabled(false);
   btnJoin_.setEnabled(false);
   btnLeave_.setEnabled(false);
+
+  // 生成本端媒体 SSRC（非零随机）。
+  std::mt19937 rng(std::random_device{}());
+  auto rnd32 = [&] {
+    uint32_t v = 0;
+    do {
+      v = rng();
+    } while (v == 0);
+    return v;
+  };
+  audioSsrc_ = rnd32();
+  videoSsrc_ = rnd32();
   return true;
 }
 
@@ -119,11 +132,21 @@ void AppWindow::connectToServer() {
     sigQueue_.push_back(m);
   });
   statusText_ = "连接中 " + host_ + ":" + std::to_string(port_) + " ...";
-  bool ok = client_.connect(host_, port_, userId_, name_);
+  bool ok = client_.connect(host_, port_, userId_, name_, audioSsrc_, videoSsrc_);
   connected_ = ok;
   statusText_ = ok ? ("已连接 " + host_ + ":" + std::to_string(port_))
                    : ("连接失败 " + host_ + ":" + std::to_string(port_));
-  if (ok) client_.sendListRooms();
+  if (ok) {
+    // 启动媒体（上行到 SFU 分配的上行端口）。
+    std::string mediaIp;
+    int uplinkPort = 0;
+    if (client_.helloInfo(mediaIp, uplinkPort) && uplinkPort > 0) {
+      media_.start(mediaIp, uplinkPort, audioSsrc_, videoSsrc_);
+    } else {
+      std::printf("[client] 未获得媒体上行端口，暂不启动媒体\n");
+    }
+    client_.sendListRooms();
+  }
 }
 
 void AppWindow::drainSignaling() {
@@ -175,9 +198,13 @@ void AppWindow::handleSignaling(const mproto::json& j) {
       members_.clear();
       if (j.contains("participants"))
         for (auto& p : j["participants"]) members_.push_back(mproto::Participant::from_json(p));
+      // 登记远端媒体源（按 SSRC 去复用下行流）。
+      for (auto& m : members_)
+        if (m.userId != userId_ && m.audioSsrc != 0) media_.setSource(m.userId, m.audioSsrc, m.videoSsrc);
       chat_.clear();
       muted_ = false;
       camOff_ = false;
+      media_.setMuted(false);
       btnMute_.setEnabled(true);
       btnCam_.setEnabled(true);
       btnLeave_.setEnabled(true);
@@ -193,6 +220,7 @@ void AppWindow::handleSignaling(const mproto::json& j) {
     if (j.value("roomId", std::string()) != roomId_) return;
     auto p = mproto::Participant::from_json(j["participant"]);
     if (!findMemberPtr(p.userId)) members_.push_back(p);
+    if (p.userId != userId_ && p.audioSsrc != 0) media_.setSource(p.userId, p.audioSsrc, p.videoSsrc);
     ChatMsg m;
     m.isSystem = true;
     m.sender = "系统";
@@ -208,6 +236,7 @@ void AppWindow::handleSignaling(const mproto::json& j) {
         members_.erase(members_.begin() + i);
         break;
       }
+    if (uid != userId_) media_.removeSource(uid);
     ChatMsg m;
     m.isSystem = true;
     m.sender = "系统";
@@ -231,6 +260,8 @@ void AppWindow::handleSignaling(const mproto::json& j) {
     inRoom_ = false;
     roomId_.clear();
     roomName_.clear();
+    for (auto& m : members_)
+      if (m.userId != userId_) media_.removeSource(m.userId);
     members_.clear();
     chat_.clear();
     btnMute_.setEnabled(false);
@@ -300,6 +331,7 @@ void AppWindow::applyButtonActions() {
   if (btnMute_.consumedClick() && inRoom_) {
     muted_ = !muted_;
     client_.sendSetMuted(muted_);
+    media_.setMuted(muted_);
     btnMute_.setLabel(muted_ ? "取消静音" : "静音");
   }
   if (btnCam_.consumedClick() && inRoom_) {

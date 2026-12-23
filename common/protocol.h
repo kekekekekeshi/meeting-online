@@ -47,6 +47,8 @@ struct Participant {
   std::string displayName;
   bool muted = false;
   bool camOff = false;
+  uint32_t audioSsrc = 0;  // 该成员的音频流 RTP SSRC（客户端据此区分多路流）
+  uint32_t videoSsrc = 0;  // 该成员的视频流 RTP SSRC
 
   json to_json() const;
   static Participant from_json(const json& j);
@@ -65,7 +67,9 @@ struct RoomInfo {
 // ---------------------------------------------------------------------------
 // 消息构造（返回 JSON）
 // ---------------------------------------------------------------------------
-json hello(const std::string& userId, const std::string& displayName);
+// hello 携带本端媒体 SSRC（音频/视频各一个随机 32 位值）。
+json hello(const std::string& userId, const std::string& displayName,
+           uint32_t audioSsrc = 0, uint32_t videoSsrc = 0);
 json helloAck(const std::string& serverMediaIp, int uplinkPort,
               const std::vector<std::string>& turnUrls = {});
 json createRoom(const std::string& name, int maxUsers);

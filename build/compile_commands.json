@@ -19,6 +19,12 @@
 },
 {
   "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE -o CMakeFiles/common.dir/common/rtp.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/common/rtp.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/common/rtp.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/common.dir/common/rtp.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
   "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE -o CMakeFiles/common.dir/common/text_font.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/common/text_font.cpp",
   "file": "/Users/eashion/WorkBuddy/meeting-online/common/text_font.cpp",
   "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/common.dir/common/text_font.cpp.o"
@@ -43,6 +49,12 @@
 },
 {
   "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-server.dir/server/server_media.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/server/server_media.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/server/server_media.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-server.dir/server/server_media.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
   "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/main.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/main.cpp",
   "file": "/Users/eashion/WorkBuddy/meeting-online/client/main.cpp",
   "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/main.cpp.o"
@@ -52,6 +64,30 @@
   "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
   "file": "/Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
   "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/media/opus_stream.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/opus_stream.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/opus_stream.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/media/opus_stream.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/media/audio_capture.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/audio_capture.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/audio_capture.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/media/audio_capture.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/media/audio_playback.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/audio_playback.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/audio_playback.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/media/audio_playback.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -DSDL_MAIN_HANDLED -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/media/media_client.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/media/media_client.cpp.o"
 },
 {
   "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
@@ -76,5 +112,41 @@
   "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/sig-cli.dir/client/signaling_client.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
   "file": "/Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
   "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/sig-cli.dir/client/signaling_client.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/tools/av_cli.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/tools/av_cli.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/tools/av_cli.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/tools/av_cli.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/client/signaling_client.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/client/signaling_client.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/client/media/opus_stream.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/opus_stream.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/opus_stream.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/client/media/opus_stream.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/client/media/audio_capture.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/audio_capture.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/audio_capture.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/client/media/audio_capture.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/client/media/audio_playback.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/audio_playback.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/audio_playback.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/client/media/audio_playback.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/av-cli.dir/client/media/media_client.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/av-cli.dir/client/media/media_client.cpp.o"
 }
 ]

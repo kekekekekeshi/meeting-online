@@ -16,9 +16,12 @@ long long nowMs() {
 SignalingClient::~SignalingClient() { disconnect(); }
 
 bool SignalingClient::connect(const std::string& host, int port, const std::string& userId,
-                              const std::string& displayName) {
+                              const std::string& displayName, uint32_t audioSsrc,
+                              uint32_t videoSsrc) {
   disconnect();
   userId_ = userId;
+  audioSsrc_ = audioSsrc;
+  videoSsrc_ = videoSsrc;
   mnet::initNetwork();
   sock_ = mnet::makeSocket(SOCK_STREAM);
   if (sock_ == mnet::invalid_sock()) {
@@ -36,9 +39,11 @@ bool SignalingClient::connect(const std::string& host, int port, const std::stri
   {
     std::lock_guard<std::mutex> lk(helloMu_);
     helloAcked_ = false;
+    helloServerMediaIp_.clear();
+    helloUplinkPort_ = 0;
   }
-  // 发送 hello。
-  if (!sendRaw(mproto::hello(userId, displayName))) {
+  // 发送 hello（携带本端媒体 SSRC）。
+  if (!sendRaw(mproto::hello(userId, displayName, audioSsrc_, videoSsrc_))) {
     status("send hello failed");
     connected_.store(false);
     return false;
@@ -84,6 +89,13 @@ void SignalingClient::sendChat(const std::string& roomId, const std::string& tex
 void SignalingClient::sendSetMuted(bool muted) { sendRaw(mproto::setMuted(muted)); }
 void SignalingClient::sendSetCam(bool off) { sendRaw(mproto::setCam(off)); }
 
+bool SignalingClient::helloInfo(std::string& serverMediaIp, int& uplinkPort) {
+  std::lock_guard<std::mutex> lk(helloMu_);
+  serverMediaIp = helloServerMediaIp_;
+  uplinkPort = helloUplinkPort_;
+  return helloAcked_;
+}
+
 void SignalingClient::recvLoop() {
   // 用较短的 poll 超时轮询，使 disconnect() 能尽快唤醒本线程（关 socket 未必能唤醒
   // 一次长 poll）。真正的“对端关闭/错误”会在 readFrame 中立即返回 false。
@@ -101,6 +113,8 @@ void SignalingClient::recvLoop() {
     if (t == mproto::type::kHelloAck) {
       {
         std::lock_guard<std::mutex> lk(helloMu_);
+        helloServerMediaIp_ = j.value("serverMediaIp", std::string());
+        helloUplinkPort_ = j.value("uplinkPort", 0);
         helloAcked_ = true;
       }
       helloCv_.notify_all();

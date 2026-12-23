@@ -14,6 +14,8 @@ json Participant::to_json() const {
   j["displayName"] = displayName;
   j["muted"] = muted;
   j["camOff"] = camOff;
+  j["audioSsrc"] = audioSsrc;
+  j["videoSsrc"] = videoSsrc;
   return j;
 }
 Participant Participant::from_json(const json& j) {
@@ -22,6 +24,8 @@ Participant Participant::from_json(const json& j) {
   p.displayName = j.value("displayName", std::string());
   p.muted = j.value("muted", false);
   p.camOff = j.value("camOff", false);
+  p.audioSsrc = j.value("audioSsrc", 0u);
+  p.videoSsrc = j.value("videoSsrc", 0u);
   return p;
 }
 
@@ -51,10 +55,13 @@ static json base(const std::string& t) {
   return j;
 }
 
-json hello(const std::string& userId, const std::string& displayName) {
+json hello(const std::string& userId, const std::string& displayName, uint32_t audioSsrc,
+           uint32_t videoSsrc) {
   json j = base(type::kHello);
   j["userId"] = userId;
   j["displayName"] = displayName;
+  j["audioSsrc"] = audioSsrc;
+  j["videoSsrc"] = videoSsrc;
   return j;
 }
 json helloAck(const std::string& serverMediaIp, int uplinkPort,
