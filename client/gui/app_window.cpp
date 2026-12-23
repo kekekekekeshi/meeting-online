@@ -1,0 +1,522 @@
+// client/gui/app_window.cpp
+#include "client/gui/app_window.h"
+
+#include <SDL.h>
+
+#include <algorithm>
+#include <cctype>
+#include <cstdio>
+#include <cstdlib>
+
+#ifdef PLATFORM_WINDOWS
+#include <io.h>
+#define access _access
+#else
+#include <unistd.h>
+#endif
+
+namespace gui {
+
+namespace {
+bool fileExists(const std::string& p) { return ::access(p.c_str(), F_OK) == 0; }
+
+std::string pickFontPath() {
+  if (const char* env = std::getenv("MEETING_FONT"))
+    if (*env && fileExists(env)) return env;
+  const char* candidates[] = {
+      "/Library/Fonts/Arial Unicode.ttf",
+      "/System/Library/Fonts/STHeiti Medium.ttc",
+      "/System/Library/Fonts/STHeiti Light.ttc",
+      "/System/Library/Fonts/Hiragino Sans GB.ttc",
+      "/System/Library/Fonts/Supplemental/Songti.ttc",
+      "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
+      "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
+      "C:/Windows/Fonts/msyh.ttc",
+      "C:/Windows/Fonts/simhei.ttf",
+  };
+  for (auto c : candidates)
+    if (fileExists(c)) return c;
+  return std::string();
+}
+}  // namespace
+
+AppWindow::~AppWindow() {
+  if (renderer_) SDL_DestroyRenderer(renderer_);
+  if (window_) SDL_DestroyWindow(window_);
+}
+
+bool AppWindow::init(const std::string& title, int w, int h) {
+  if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
+    std::fprintf(stderr, "SDL_Init failed: %s\n", SDL_GetError());
+    return false;
+  }
+  window_ = SDL_CreateWindow(title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, w, h,
+                             SDL_WINDOW_SHOWN);
+  if (!window_) {
+    std::fprintf(stderr, "CreateWindow failed: %s\n", SDL_GetError());
+    return false;
+  }
+  renderer_ = SDL_CreateRenderer(window_, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+  if (!renderer_) renderer_ = SDL_CreateRenderer(window_, -1, 0);
+  if (!renderer_) {
+    std::fprintf(stderr, "CreateRenderer failed: %s\n", SDL_GetError());
+    return false;
+  }
+
+  // 字体（FreeType + 系统中文字体）
+  std::string fp = pickFontPath();
+  fontOk_ = false;
+  if (!fp.empty()) {
+    fontOk_ = fontBig_.load(fp, 22, renderer_) && font_.load(fp, 16, renderer_) &&
+              fontSmall_.load(fp, 13, renderer_);
+    std::printf("[client] font = %s\n", fp.c_str());
+  }
+  if (!fontOk_) std::fprintf(stderr, "[client] no CJK font found; text may be missing\n");
+
+  mtext::Font* fb = fontOk_ ? &fontBig_ : nullptr;
+  mtext::Font* fm = fontOk_ ? &font_ : nullptr;
+  mtext::Font* fs = fontOk_ ? &fontSmall_ : nullptr;
+
+  // ---- 布局 ----
+  const int W = w, H = h;
+  const int TOP = 46, LEFTW = 340, PAD = 16;
+  // 左面板
+  inputRoom_.setRect({PAD, H - 158, 208, 30});
+  btnCreate_.setup("创建", {PAD + 212, H - 158, 92, 30}, fm, theme_);
+  btnRefresh_.setup("刷新列表", {PAD, H - 118, 150, 30}, fm, theme_);
+  btnJoin_.setup("加入选中", {PAD + 154, H - 118, 154, 30}, fm, theme_);
+  btnLeave_.setup("离开房间", {PAD, H - 78, LEFTW - 2 * PAD, 32}, fm, theme_);
+  // 右区底部
+  const int RX = LEFTW + PAD;
+  inputChat_.setRect({RX, H - 64, 460, 32});
+  btnSend_.setup("发送", {RX + 464, H - 64, 76, 32}, fm, theme_);
+  btnMute_.setup("静音", {RX + 556, TOP + 10, 130, 34}, fm, theme_);
+  btnCam_.setup("关摄像头", {RX + 556, TOP + 50, 130, 34}, fm, theme_);
+
+  inputRoom_.setup(fm, theme_);
+  inputChat_.setup(fm, theme_);
+  btnMute_.setEnabled(false);
+  btnCam_.setEnabled(false);
+  btnJoin_.setEnabled(false);
+  btnLeave_.setEnabled(false);
+  return true;
+}
+
+// ---------------------------------------------------------------------------
+// 信令
+// ---------------------------------------------------------------------------
+void AppWindow::connectToServer() {
+  client_.onStatus([this](const std::string& s) {
+    mproto::json j;
+    j["type"] = "__status";
+    j["text"] = s;
+    std::lock_guard<std::mutex> lk(sigMu_);
+    sigQueue_.push_back(std::move(j));
+  });
+  client_.onMessage([this](const mproto::json& m) {
+    std::lock_guard<std::mutex> lk(sigMu_);
+    sigQueue_.push_back(m);
+  });
+  statusText_ = "连接中 " + host_ + ":" + std::to_string(port_) + " ...";
+  bool ok = client_.connect(host_, port_, userId_, name_);
+  connected_ = ok;
+  statusText_ = ok ? ("已连接 " + host_ + ":" + std::to_string(port_))
+                   : ("连接失败 " + host_ + ":" + std::to_string(port_));
+  if (ok) client_.sendListRooms();
+}
+
+void AppWindow::drainSignaling() {
+  std::deque<mproto::json> local;
+  {
+    std::lock_guard<std::mutex> lk(sigMu_);
+    local.swap(sigQueue_);
+  }
+  for (auto& m : local) handleSignaling(m);
+}
+
+mproto::Participant* AppWindow::findMemberPtr(const std::string& uid) {
+  for (auto& m : members_)
+    if (m.userId == uid) return &m;
+  return nullptr;
+}
+
+void AppWindow::handleSignaling(const mproto::json& j) {
+  const std::string t = mproto::msgType(j);
+  if (t == "__status") {
+    statusText_ = j.value("text", std::string());
+    return;
+  }
+  if (t == mproto::type::kRoomList) {
+    rooms_.clear();
+    if (j.contains("rooms"))
+      for (auto& r : j["rooms"]) rooms_.push_back(mproto::RoomInfo::from_json(r));
+    if (selectedRoom_ >= static_cast<int>(rooms_.size()))
+      selectedRoom_ = rooms_.empty() ? -1 : 0;
+    btnJoin_.setEnabled(connected_ && !rooms_.empty());
+  } else if (t == mproto::type::kCreateRoomAck) {
+    if (j.value("ok", false)) {
+      const std::string id = j.value("roomId", std::string());
+      client_.sendListRooms();
+      client_.sendJoin(id);
+    } else {
+      statusText_ = "创建失败: " + j.value("msg", std::string());
+    }
+  } else if (t == mproto::type::kJoined) {
+    if (j.value("ok", false)) {
+      inRoom_ = true;
+      roomId_ = j.value("roomId", std::string());
+      roomName_ = "会议室 " + roomId_;
+      for (auto& r : rooms_)
+        if (r.roomId == roomId_) {
+          roomName_ = r.name;
+          break;
+        }
+      members_.clear();
+      if (j.contains("participants"))
+        for (auto& p : j["participants"]) members_.push_back(mproto::Participant::from_json(p));
+      chat_.clear();
+      muted_ = false;
+      camOff_ = false;
+      btnMute_.setEnabled(true);
+      btnCam_.setEnabled(true);
+      btnLeave_.setEnabled(true);
+      ChatMsg m;
+      m.isSystem = true;
+      m.sender = "系统";
+      m.text = "你已加入 " + roomName_;
+      chat_.push_back(m);
+    } else {
+      statusText_ = "加入失败: " + j.value("msg", std::string());
+    }
+  } else if (t == mproto::type::kPartJoined) {
+    if (j.value("roomId", std::string()) != roomId_) return;
+    auto p = mproto::Participant::from_json(j["participant"]);
+    if (!findMemberPtr(p.userId)) members_.push_back(p);
+    ChatMsg m;
+    m.isSystem = true;
+    m.sender = "系统";
+    m.text = p.displayName + " 加入了会议";
+    chat_.push_back(m);
+  } else if (t == mproto::type::kPartLeft) {
+    if (j.value("roomId", std::string()) != roomId_) return;
+    const std::string uid = j.value("userId", std::string());
+    auto* it = findMemberPtr(uid);
+    const std::string nm = it ? it->displayName : uid;
+    for (auto i = 0u; i < members_.size(); ++i)
+      if (members_[i].userId == uid) {
+        members_.erase(members_.begin() + i);
+        break;
+      }
+    ChatMsg m;
+    m.isSystem = true;
+    m.sender = "系统";
+    m.text = nm + " 离开了会议";
+    chat_.push_back(m);
+  } else if (t == mproto::type::kChat) {
+    if (j.value("roomId", std::string()) != roomId_) return;
+    ChatMsg m;
+    m.sender = j.value("displayName", j.value("userId", std::string()));
+    m.text = j.value("text", std::string());
+    m.isSelf = j.value("userId", std::string()) == userId_;
+    chat_.push_back(std::move(m));
+  } else if (t == mproto::type::kState) {
+    if (j.value("roomId", std::string()) != roomId_) return;
+    auto* it = findMemberPtr(j.value("userId", std::string()));
+    if (it) {
+      it->muted = j.value("muted", false);
+      it->camOff = j.value("off", false);
+    }
+  } else if (t == mproto::type::kLeft) {
+    inRoom_ = false;
+    roomId_.clear();
+    roomName_.clear();
+    members_.clear();
+    chat_.clear();
+    btnMute_.setEnabled(false);
+    btnCam_.setEnabled(false);
+    btnLeave_.setEnabled(false);
+    statusText_ = "已离开房间";
+  } else if (t == mproto::type::kError) {
+    statusText_ = "错误: " + j.value("message", std::string());
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 事件 / 动作
+// ---------------------------------------------------------------------------
+void AppWindow::onEvent(SDL_Event& e) {
+  Button* buttons[] = {&btnRefresh_, &btnCreate_, &btnJoin_, &btnLeave_, &btnMute_, &btnCam_,
+                       &btnSend_};
+  for (auto* b : buttons)
+    if (b) b->handleEvent(e);
+
+  if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT) {
+    if (pointInRect(e.button.x, e.button.y, inputChat_.rect())) {
+      activeInput_ = &inputChat_;
+      inputChat_.setFocused(true);
+      inputRoom_.setFocused(false);
+    } else if (pointInRect(e.button.x, e.button.y, inputRoom_.rect())) {
+      activeInput_ = &inputRoom_;
+      inputRoom_.setFocused(true);
+      inputChat_.setFocused(false);
+    } else {
+      activeInput_ = nullptr;
+      inputChat_.setFocused(false);
+      inputRoom_.setFocused(false);
+    }
+    // 点击房间列表选中
+    if (e.button.x < 340) {
+      const int listY = 88, rowH = 38;
+      int idx = (e.button.y - listY) / rowH;
+      if (e.button.y >= listY && idx >= 0 && idx < static_cast<int>(rooms_.size()))
+        selectedRoom_ = idx;
+    }
+  }
+
+  if (activeInput_ && (e.type == SDL_TEXTINPUT || e.type == SDL_KEYDOWN)) {
+    const bool enter = activeInput_->handleEvent(e);
+    if (enter) {
+      if (activeInput_ == &inputChat_)
+        submitChat();
+      else
+        createRoom();
+    }
+  }
+  if (e.type == SDL_MOUSEWHEEL) {
+    chatScroll_ += e.wheel.y;
+    if (chatScroll_ < 0) chatScroll_ = 0;
+  }
+}
+
+void AppWindow::applyButtonActions() {
+  if (btnRefresh_.consumedClick() && connected_) client_.sendListRooms();
+  if (btnCreate_.consumedClick()) createRoom();
+  if (btnJoin_.consumedClick()) {
+    if (connected_ && selectedRoom_ >= 0 && selectedRoom_ < static_cast<int>(rooms_.size()))
+      client_.sendJoin(rooms_[selectedRoom_].roomId);
+  }
+  if (btnLeave_.consumedClick() && inRoom_) client_.sendLeave(roomId_);
+  if (btnMute_.consumedClick() && inRoom_) {
+    muted_ = !muted_;
+    client_.sendSetMuted(muted_);
+    btnMute_.setLabel(muted_ ? "取消静音" : "静音");
+  }
+  if (btnCam_.consumedClick() && inRoom_) {
+    camOff_ = !camOff_;
+    client_.sendSetCam(camOff_);
+    btnCam_.setLabel(camOff_ ? "开摄像头" : "关摄像头");
+  }
+  if (btnSend_.consumedClick()) submitChat();
+}
+
+void AppWindow::submitChat() {
+  if (!inRoom_) return;
+  const std::string t = inputChat_.text();
+  if (t.empty()) return;
+  client_.sendChat(roomId_, t);
+  inputChat_.clear();
+}
+void AppWindow::createRoom() {
+  if (!connected_) return;
+  std::string name = inputRoom_.text();
+  if (name.empty()) name = name_ + "的房间";
+  client_.sendCreateRoom(name, 9);
+  inputRoom_.clear();
+  activeInput_ = nullptr;
+  inputRoom_.setFocused(false);
+}
+
+// ---------------------------------------------------------------------------
+// 渲染
+// ---------------------------------------------------------------------------
+void AppWindow::render() {
+  SDL_SetRenderDrawColor(renderer_, theme_.bg.r, theme_.bg.g, theme_.bg.b, theme_.bg.a);
+  SDL_RenderClear(renderer_);
+  renderTopBar();
+  renderLeftPanel();
+  renderRightArea();
+  // 控件（绘制在最上层）
+  inputRoom_.render(renderer_);
+  btnCreate_.render(renderer_);
+  btnRefresh_.render(renderer_);
+  btnJoin_.render(renderer_);
+  btnLeave_.render(renderer_);
+  if (inRoom_) {
+    inputChat_.render(renderer_);
+    btnSend_.render(renderer_);
+    btnMute_.render(renderer_);
+    btnCam_.render(renderer_);
+  }
+  SDL_RenderPresent(renderer_);
+}
+
+void AppWindow::renderTopBar() {
+  fillRect(renderer_, 0, 0, 1180, 46, theme_.panel);
+  fillRect(renderer_, 0, 46, 1180, 1, theme_.border);
+  if (!fontOk_) return;
+  drawTextLeft(renderer_, fontBig_, "meeting-online", 16, 12, theme_.text);
+  // 状态
+  std::string st = (connected_ ? "● " : "○ ") + statusText_;
+  drawTextLeft(renderer_, fontSmall_, st, 210, 16,
+               connected_ ? theme_.ok : theme_.danger);
+  // 用户
+  std::string u = "用户: " + name_;
+  int uw = textWidth(fontSmall_, u);
+  drawTextLeft(renderer_, fontSmall_, u, 1180 - uw - 16, 16, theme_.textDim);
+}
+
+void AppWindow::renderLeftPanel() {
+  fillRect(renderer_, 0, 46, 340, 720 - 46, theme_.panel);
+  fillRect(renderer_, 340, 46, 1, 720 - 46, theme_.border);
+  if (!fontOk_) return;
+  drawTextLeft(renderer_, fontBig_, "会议室", 16, 56, theme_.text);
+  drawTextLeft(renderer_, fontSmall_,
+               connected_ ? "在线" : "离线", 340 - textWidth(fontSmall_, "在线") - 16, 60,
+               connected_ ? theme_.ok : theme_.danger);
+
+  const int listY = 88, rowH = 38, rowW = 340 - 32;
+  for (size_t i = 0; i < rooms_.size() && i < 10; ++i) {
+    const int y = listY + static_cast<int>(i) * rowH;
+    SDL_Rect rc{16, y, rowW, rowH - 4};
+    if (static_cast<int>(i) == selectedRoom_) {
+      fillRect(renderer_, rc, theme_.buttonHover);
+      drawRect(renderer_, rc, theme_.accent);
+    } else {
+      fillRect(renderer_, rc, i % 2 ? theme_.panelAlt : theme_.panel);
+    }
+    const auto& r = rooms_[i];
+    std::string line = r.name + "   " + std::to_string(r.count) + "/" +
+                       std::to_string(r.maxUsers);
+    drawTextLeft(renderer_, font_, line, 24, y + 8, theme_.text);
+  }
+  if (rooms_.empty())
+    drawTextLeft(renderer_, fontSmall_, "（暂无房间，点“创建”新建）", 24, listY + 8,
+                 theme_.textDim);
+}
+
+void AppWindow::renderRightArea() {
+  const int RX = 356, RW = 1180 - 356 - 16;
+  if (!inRoom_) {
+    if (fontOk_) {
+      std::string s = connected_ ? "选择或创建一个会议室加入" : "正在等待连接服务器...";
+      int w = textWidth(fontBig_, s);
+      drawTextLeft(renderer_, fontBig_, s, 340 + (840 - w) / 2, 360, theme_.textDim);
+    }
+    return;
+  }
+  if (!fontOk_) return;
+  // 房间头
+  std::string head = "房间: " + roomName_;
+  drawTextLeft(renderer_, fontBig_, head, RX, 52, theme_.text);
+  std::string cnt = "成员: " + std::to_string(members_.size());
+  drawTextLeft(renderer_, fontSmall_, cnt, 1180 - 16 - textWidth(fontSmall_, cnt), 56,
+               theme_.textDim);
+  // 成员 chips
+  int cx = RX;
+  const int cy = 88;
+  for (auto& m : members_) {
+    if (cx > 1120) break;
+    std::string lbl = m.displayName;
+    if (m.userId == userId_) lbl += "(我)";
+    if (m.muted) lbl += "[静]";
+    if (m.camOff) lbl += "[视关]";
+    int w = textWidth(fontSmall_, lbl) + 18;
+    SDL_Rect rc{cx, cy, w, 26};
+    fillRect(renderer_, rc, theme_.button);
+    drawRect(renderer_, rc, theme_.border);
+    drawTextLeft(renderer_, fontSmall_, lbl, cx + 9, cy + 5,
+                 m.muted ? theme_.textDim : theme_.text);
+    cx += w + 8;
+  }
+  // 视频网格（Phase 1 占位；Phase 3 替换为真实视频纹理）
+  renderVideoGrid(RX, 124, RW, 312);
+  // 聊天
+  renderChat(RX, 444, 540, 720 - 444 - 70);
+}
+
+void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
+  const int n = static_cast<int>(std::min<size_t>(members_.size(), 9));
+  if (n <= 0) {
+    if (fontOk_)
+      drawTextLeft(renderer_, fontSmall_, "（等待其他成员加入）", areaX + 12, areaY + 12,
+                   theme_.textDim);
+    return;
+  }
+  const int cols = 3;
+  const int rows = (n + cols - 1) / cols;
+  const int gap = 10;
+  const int tw = (areaW - (cols + 1) * gap) / cols;
+  const int th = (areaH - (rows + 1) * gap) / rows;
+  for (int i = 0; i < n; ++i) {
+    const int col = i % cols, row = i / cols;
+    const int x = areaX + gap + col * (tw + gap);
+    const int y = areaY + gap + row * (th + gap);
+    SDL_Rect rc{x, y, tw, th};
+    fillRect(renderer_, rc, theme_.videoTile);
+    drawRect(renderer_, rc, theme_.border);
+    const auto& m = members_[i];
+    if (!fontOk_) continue;
+    // 占位：头像色块 + 名字 + 状态
+    std::string nm = m.displayName + (m.userId == userId_ ? " (我)" : "");
+    int nw = textWidth(font_, nm);
+    drawTextLeft(renderer_, font_, nm, x + (tw - nw) / 2, y + th - 34, theme_.text);
+    std::string st;
+    if (m.camOff)
+      st = "摄像头已关闭";
+    else
+      st = std::string("（视频占位）") + (m.muted ? " · 静音" : "");
+    int sw = textWidth(fontSmall_, st);
+    drawTextLeft(renderer_, fontSmall_, st, x + (tw - sw) / 2, y + 10, theme_.textDim);
+  }
+}
+
+void AppWindow::renderChat(int x, int y, int w, int h) {
+  // 背景
+  SDL_Rect box{x, y, w, h};
+  fillRect(renderer_, box, theme_.panelAlt);
+  drawRect(renderer_, box, theme_.border);
+  if (!fontOk_) return;
+  // 消息：显示底部最靠近的 visible 条；chatScroll_ 向上翻阅更早的消息。
+  const int lineH = 20;
+  const int visible = std::max(1, h / lineH);
+  const int total = static_cast<int>(chat_.size());
+  int endIdx = total - 1 - std::max(0, chatScroll_);
+  int start = std::max(0, endIdx - visible + 1);
+  int yy = y + 8 + (visible - std::min(visible, endIdx - start + 1)) * lineH;
+  for (int i = start; i <= endIdx && i < total; ++i) {
+    const auto& m = chat_[i];
+    std::string line =
+        m.isSystem ? ("· " + m.text) : ((m.isSelf ? std::string("[我] ") : m.sender + ": ") + m.text);
+    while (textWidth(fontSmall_, line) > w - 20 && line.size() > 1) line.pop_back();
+    SDL_Color c = m.isSystem ? theme_.textDim
+                             : (m.isSelf ? SDL_Color{120, 190, 255, 255} : theme_.text);
+    drawTextLeft(renderer_, fontSmall_, line, x + 10, yy, c);
+    yy += lineH;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 主循环
+// ---------------------------------------------------------------------------
+int AppWindow::run() {
+  connectToServer();
+  bool running = true;
+  while (running) {
+    SDL_Event e;
+    while (SDL_PollEvent(&e)) {
+      if (e.type == SDL_QUIT)
+        running = false;
+      else
+        onEvent(e);
+    }
+    drainSignaling();
+    applyButtonActions();
+    render();
+    SDL_Delay(16);  // ~60 FPS
+  }
+  client_.disconnect();
+  return 0;
+}
+
+}  // namespace gui

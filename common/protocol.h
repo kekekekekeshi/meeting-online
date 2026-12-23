@@ -1,0 +1,102 @@
+// common/protocol.h
+// 信令协议：消息类型 + 编解码（长度前缀 JSON 帧）。
+// 帧格式：[4 字节大端长度 N][N 字节 UTF-8 JSON]。
+#pragma once
+
+#include "common/json.hpp"
+#include "common/platform_net.h"
+
+#include <cstdint>
+#include <string>
+#include <vector>
+
+namespace mproto {
+
+using json = nlohmann::json;
+
+// ---------------------------------------------------------------------------
+// 消息类型
+// ---------------------------------------------------------------------------
+namespace type {
+constexpr char kHello[] = "hello";          // C->S 连接后首个消息
+constexpr char kHelloAck[] = "hello-ack";   // S->C 分配媒体端点/TURN 参数
+constexpr char kListRooms[] = "list-rooms"; // C->S
+constexpr char kRoomList[] = "room-list";   // S->C
+constexpr char kCreateRoom[] = "create-room";   // C->S
+constexpr char kCreateRoomAck[] = "create-room-ack";  // S->C
+constexpr char kJoin[] = "join";             // C->S
+constexpr char kJoined[] = "joined";         // S->C 加入成功 + 现有成员
+constexpr char kLeave[] = "leave";           // C->S
+constexpr char kLeft[] = "left";             // S->C 离开确认
+constexpr char kPartJoined[] = "participant-joined";  // S->room
+constexpr char kPartLeft[] = "participant-left";      // S->room
+constexpr char kChat[] = "chat";             // C->S / S->room 广播
+constexpr char kSetMuted[] = "set-muted";    // C->S
+constexpr char kSetCam[] = "set-cam";        // C->S
+constexpr char kState[] = "state";           // S->room 某成员状态变化
+constexpr char kPing[] = "ping";             // C->S 心跳
+constexpr char kPong[] = "pong";             // S->C
+constexpr char kError[] = "error";           // S->C 错误
+}  // namespace type
+
+// ---------------------------------------------------------------------------
+// 数据结构
+// ---------------------------------------------------------------------------
+struct Participant {
+  std::string userId;
+  std::string displayName;
+  bool muted = false;
+  bool camOff = false;
+
+  json to_json() const;
+  static Participant from_json(const json& j);
+};
+
+struct RoomInfo {
+  std::string roomId;
+  std::string name;
+  int count = 0;
+  int maxUsers = 0;
+
+  json to_json() const;
+  static RoomInfo from_json(const json& j);
+};
+
+// ---------------------------------------------------------------------------
+// 消息构造（返回 JSON）
+// ---------------------------------------------------------------------------
+json hello(const std::string& userId, const std::string& displayName);
+json helloAck(const std::string& serverMediaIp, int uplinkPort,
+              const std::vector<std::string>& turnUrls = {});
+json createRoom(const std::string& name, int maxUsers);
+json createRoomAck(const std::string& roomId, bool ok, const std::string& msg = "");
+json listRooms();
+json roomList(const std::vector<RoomInfo>& rooms);
+json join(const std::string& roomId);
+json joined(const std::string& roomId, const std::vector<Participant>& peers, bool ok,
+            const std::string& msg = "");
+json leave(const std::string& roomId);
+json left();
+json partJoined(const std::string& roomId, const Participant& p);
+json partLeft(const std::string& roomId, const std::string& userId);
+json chat(const std::string& roomId, const std::string& userId, const std::string& displayName,
+          const std::string& text, long long ts);
+json setMuted(bool muted);
+json setCam(bool off);
+json state(const std::string& roomId, const std::string& userId, bool muted, bool camOff);
+json ping(long long ts);
+json pong(long long ts);
+json error(const std::string& code, const std::string& message);
+
+// 取消息类型字符串（缺失返回 ""）。
+std::string msgType(const json& j);
+
+// ---------------------------------------------------------------------------
+// 帧读写（4 字节大端长度 + JSON 体）
+// ---------------------------------------------------------------------------
+// 将 JSON 消息编码为一帧并阻塞发送。
+bool writeFrame(mnet::sock_t s, const json& msg);
+// 阻塞读取一帧并解析为 out；成功返回 true，错误/超时/对端关闭返回 false。
+bool readFrame(mnet::sock_t s, json& out, int timeoutMs);
+
+}  // namespace mproto

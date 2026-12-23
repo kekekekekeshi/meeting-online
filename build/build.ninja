@@ -54,11 +54,9 @@ build CMakeFiles/common.dir/common/version.cpp.o: CXX_COMPILER__common_unscanned
   DEFINES = -DPLATFORM_MACOS
   DEP_FILE = CMakeFiles/common.dir/common/version.cpp.o.d
   FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE
-  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
   OBJECT_DIR = CMakeFiles/common.dir
   OBJECT_FILE_DIR = CMakeFiles/common.dir/common
-  TARGET_COMPILE_PDB = CMakeFiles/common.dir/common.pdb
-  TARGET_PDB = libcommon.pdb
   TARGET_SUPPORT_DIR = CMakeFiles/common.dir
 
 build CMakeFiles/common.dir/common/platform_net.cpp.o: CXX_COMPILER__common_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/common/platform_net.cpp || cmake_object_order_depends_target_common
@@ -66,11 +64,29 @@ build CMakeFiles/common.dir/common/platform_net.cpp.o: CXX_COMPILER__common_unsc
   DEFINES = -DPLATFORM_MACOS
   DEP_FILE = CMakeFiles/common.dir/common/platform_net.cpp.o.d
   FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE
-  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
   OBJECT_DIR = CMakeFiles/common.dir
   OBJECT_FILE_DIR = CMakeFiles/common.dir/common
-  TARGET_COMPILE_PDB = CMakeFiles/common.dir/common.pdb
-  TARGET_PDB = libcommon.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/common.dir
+
+build CMakeFiles/common.dir/common/protocol.cpp.o: CXX_COMPILER__common_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/common/protocol.cpp || cmake_object_order_depends_target_common
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/common.dir/common/protocol.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/common.dir
+  OBJECT_FILE_DIR = CMakeFiles/common.dir/common
+  TARGET_SUPPORT_DIR = CMakeFiles/common.dir
+
+build CMakeFiles/common.dir/common/text_font.cpp.o: CXX_COMPILER__common_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/common/text_font.cpp || cmake_object_order_depends_target_common
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/common.dir/common/text_font.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/common.dir
+  OBJECT_FILE_DIR = CMakeFiles/common.dir/common
   TARGET_SUPPORT_DIR = CMakeFiles/common.dir
 
 
@@ -81,16 +97,15 @@ build CMakeFiles/common.dir/common/platform_net.cpp.o: CXX_COMPILER__common_unsc
 #############################################
 # Link the static library libcommon.a
 
-build libcommon.a: CXX_STATIC_LIBRARY_LINKER__common_Release CMakeFiles/common.dir/common/version.cpp.o CMakeFiles/common.dir/common/platform_net.cpp.o
+build libcommon.a: CXX_STATIC_LIBRARY_LINKER__common_Release CMakeFiles/common.dir/common/version.cpp.o CMakeFiles/common.dir/common/platform_net.cpp.o CMakeFiles/common.dir/common/protocol.cpp.o CMakeFiles/common.dir/common/text_font.cpp.o
   ARCH_FLAGS = -arch arm64
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
   OBJECT_DIR = CMakeFiles/common.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/common.dir/common.pdb
   TARGET_FILE = libcommon.a
-  TARGET_PDB = libcommon.pdb
+  TARGET_PDB = common.a.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/common.dir
 
 # =============================================================================
@@ -107,11 +122,29 @@ build CMakeFiles/meeting-server.dir/server/main.cpp.o: CXX_COMPILER__meeting-ser
   DEFINES = -DPLATFORM_MACOS
   DEP_FILE = CMakeFiles/meeting-server.dir/server/main.cpp.o.d
   FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
-  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
   OBJECT_DIR = CMakeFiles/meeting-server.dir
   OBJECT_FILE_DIR = CMakeFiles/meeting-server.dir/server
-  TARGET_COMPILE_PDB = CMakeFiles/meeting-server.dir/
-  TARGET_PDB = bin/meeting-server.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-server.dir
+
+build CMakeFiles/meeting-server.dir/server/room_manager.cpp.o: CXX_COMPILER__meeting-server_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/server/room_manager.cpp || cmake_object_order_depends_target_meeting-server
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/meeting-server.dir/server/room_manager.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-server.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-server.dir/server
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-server.dir
+
+build CMakeFiles/meeting-server.dir/server/signaling_server.cpp.o: CXX_COMPILER__meeting-server_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/server/signaling_server.cpp || cmake_object_order_depends_target_meeting-server
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/meeting-server.dir/server/signaling_server.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-server.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-server.dir/server
   TARGET_SUPPORT_DIR = CMakeFiles/meeting-server.dir
 
 
@@ -122,17 +155,16 @@ build CMakeFiles/meeting-server.dir/server/main.cpp.o: CXX_COMPILER__meeting-ser
 #############################################
 # Link the executable bin/meeting-server
 
-build bin/meeting-server: CXX_EXECUTABLE_LINKER__meeting-server_Release CMakeFiles/meeting-server.dir/server/main.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib || libcommon.a
+build bin/meeting-server: CXX_EXECUTABLE_LINKER__meeting-server_Release CMakeFiles/meeting-server.dir/server/main.cpp.o CMakeFiles/meeting-server.dir/server/room_manager.cpp.o CMakeFiles/meeting-server.dir/server/signaling_server.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
-  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib
+  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib  /opt/homebrew/opt/freetype/lib/libfreetype.dylib
   OBJECT_DIR = CMakeFiles/meeting-server.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/meeting-server.dir/
   TARGET_FILE = bin/meeting-server
-  TARGET_PDB = bin/meeting-server.pdb
+  TARGET_PDB = meeting-server.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/meeting-server.dir
 
 # =============================================================================
@@ -146,14 +178,42 @@ build cmake_object_order_depends_target_meeting-client: phony || cmake_object_or
 
 build CMakeFiles/meeting-client.dir/client/main.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/main.cpp || cmake_object_order_depends_target_meeting-client
   CONFIG = Release
-  DEFINES = -DPLATFORM_MACOS
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
   DEP_FILE = CMakeFiles/meeting-client.dir/client/main.cpp.o.d
   FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
-  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
   OBJECT_DIR = CMakeFiles/meeting-client.dir
   OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client
-  TARGET_COMPILE_PDB = CMakeFiles/meeting-client.dir/
-  TARGET_PDB = bin/meeting-client.pdb
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+build CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+build CMakeFiles/meeting-client.dir/client/gui/ui_widgets.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/gui/ui_widgets.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/gui/ui_widgets.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/gui
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+build CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/gui/app_window.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/gui
   TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
 
 
@@ -164,18 +224,66 @@ build CMakeFiles/meeting-client.dir/client/main.cpp.o: CXX_COMPILER__meeting-cli
 #############################################
 # Link the executable bin/meeting-client
 
-build bin/meeting-client: CXX_EXECUTABLE_LINKER__meeting-client_Release CMakeFiles/meeting-client.dir/client/main.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib || libcommon.a
+build bin/meeting-client: CXX_EXECUTABLE_LINKER__meeting-client_Release CMakeFiles/meeting-client.dir/client/main.cpp.o CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o CMakeFiles/meeting-client.dir/client/gui/ui_widgets.cpp.o CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
-  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib
+  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib  /opt/homebrew/opt/freetype/lib/libfreetype.dylib
   OBJECT_DIR = CMakeFiles/meeting-client.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_COMPILE_PDB = CMakeFiles/meeting-client.dir/
   TARGET_FILE = bin/meeting-client
-  TARGET_PDB = bin/meeting-client.pdb
+  TARGET_PDB = meeting-client.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target sig-cli
+
+
+#############################################
+# Order-only phony target for sig-cli
+
+build cmake_object_order_depends_target_sig-cli: phony || cmake_object_order_depends_target_common
+
+build CMakeFiles/sig-cli.dir/tools/sig_cli.cpp.o: CXX_COMPILER__sig-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/tools/sig_cli.cpp || cmake_object_order_depends_target_sig-cli
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/sig-cli.dir/tools/sig_cli.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/sig-cli.dir
+  OBJECT_FILE_DIR = CMakeFiles/sig-cli.dir/tools
+  TARGET_SUPPORT_DIR = CMakeFiles/sig-cli.dir
+
+build CMakeFiles/sig-cli.dir/client/signaling_client.cpp.o: CXX_COMPILER__sig-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/signaling_client.cpp || cmake_object_order_depends_target_sig-cli
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/sig-cli.dir/client/signaling_client.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/sig-cli.dir
+  OBJECT_FILE_DIR = CMakeFiles/sig-cli.dir/client
+  TARGET_SUPPORT_DIR = CMakeFiles/sig-cli.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target sig-cli
+
+
+#############################################
+# Link the executable bin/sig-cli
+
+build bin/sig-cli: CXX_EXECUTABLE_LINKER__sig-cli_Release CMakeFiles/sig-cli.dir/tools/sig_cli.cpp.o CMakeFiles/sig-cli.dir/client/signaling_client.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
+  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib  /opt/homebrew/opt/freetype/lib/libfreetype.dylib
+  OBJECT_DIR = CMakeFiles/sig-cli.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = bin/sig-cli
+  TARGET_PDB = sig-cli.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/sig-cli.dir
 
 
 #############################################
@@ -210,6 +318,8 @@ build meeting-client: phony bin/meeting-client
 
 build meeting-server: phony bin/meeting-server
 
+build sig-cli: phony bin/sig-cli
+
 # =============================================================================
 # Folder targets.
 
@@ -218,7 +328,7 @@ build meeting-server: phony bin/meeting-server
 #############################################
 # Folder: /Users/eashion/WorkBuddy/meeting-online/build
 
-build all: phony libcommon.a bin/meeting-server bin/meeting-client
+build all: phony libcommon.a bin/meeting-server bin/meeting-client bin/sig-cli
 
 # =============================================================================
 # Built-in targets
@@ -227,14 +337,14 @@ build all: phony libcommon.a bin/meeting-server bin/meeting-client
 #############################################
 # Re-run CMake if any of its inputs changed.
 
-build build.ninja /Users/eashion/WorkBuddy/meeting-online/build/cmake_install.cmake: RERUN_CMAKE | /Users/eashion/WorkBuddy/meeting-online/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
+build build.ninja /Users/eashion/WorkBuddy/meeting-online/build/cmake_install.cmake: RERUN_CMAKE | /Users/eashion/WorkBuddy/meeting-online/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake
   pool = console
 
 
 #############################################
 # A missing CMake input file is not an error.
 
-build /Users/eashion/WorkBuddy/meeting-online/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXCompiler.cmake.in /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeCompilerIdDetection.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerSupport.cmake /opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitIncludeInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseImplicitLinkInfo.cmake /opt/homebrew/share/cmake/Modules/CMakeParseLibraryArchitecture.cmake /opt/homebrew/share/cmake/Modules/CMakeSystem.cmake.in /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake /opt/homebrew/share/cmake/Modules/CMakeTestCompilerCommon.cmake /opt/homebrew/share/cmake/Modules/Compiler/ADSP-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMCC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Borland-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang-DetermineCompilerInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Cray-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/CrayClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Diab-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Embarcadero-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Fujitsu-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/FujitsuClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GHS-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/Compiler/HP-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IAR-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMCPP-CXX-DetermineVersionInternal.cmake /opt/homebrew/share/cmake/Modules/Compiler/IBMClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Intel-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/LCC-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/MSVC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVHPC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/NVIDIA-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OpenWatcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/OrangeC-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PGI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/PathScale-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Renesas-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SCO-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/SunPro-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TI-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/TIClang-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Tasking-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/VisualAge-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/Watcom-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XL-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/XLClang-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/Compiler/zOS-CXX-DetermineCompiler.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeInspectCXXLinker.cmake /opt/homebrew/share/cmake/Modules/Internal/FeatureTesting.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Determine-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
+build /Users/eashion/WorkBuddy/meeting-online/CMakeLists.txt /opt/homebrew/share/cmake/Modules/CMakeCXXInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeCommonLanguageInclude.cmake /opt/homebrew/share/cmake/Modules/CMakeGenericSystem.cmake /opt/homebrew/share/cmake/Modules/CMakeInitializeConfigs.cmake /opt/homebrew/share/cmake/Modules/CMakeLanguageInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake /opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInitialize.cmake /opt/homebrew/share/cmake/Modules/Compiler/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Compiler/CMakeCommonCompilerMacros.cmake /opt/homebrew/share/cmake/Modules/Compiler/Clang.cmake /opt/homebrew/share/cmake/Modules/Compiler/GNU.cmake /opt/homebrew/share/cmake/Modules/FindPackageHandleStandardArgs.cmake /opt/homebrew/share/cmake/Modules/FindPackageMessage.cmake /opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCXXLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Internal/CMakeCommonLinkerInformation.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Linker/AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Apple-Clang.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin-Initialize.cmake /opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang-CXX.cmake /opt/homebrew/share/cmake/Modules/Platform/Linker/Apple-AppleClang.cmake /opt/homebrew/share/cmake/Modules/Platform/UnixPaths.cmake CMakeCache.txt CMakeFiles/4.3.1/CMakeCXXCompiler.cmake CMakeFiles/4.3.1/CMakeSystem.cmake: phony
 
 
 #############################################

@@ -1,0 +1,65 @@
+// client/signaling_client.h
+// 信令客户端：TCP 连接服务器、hello 握手、心跳保活、收发信令消息。
+// 收到的消息经 onMessage 回调（在接收线程中触发）交给 GUI 主线程处理。
+#pragma once
+
+#include "common/protocol.h"
+
+#include <atomic>
+#include <condition_variable>
+#include <functional>
+#include <mutex>
+#include <string>
+#include <thread>
+
+namespace mclient {
+
+class SignalingClient {
+public:
+  using MsgCallback = std::function<void(const mproto::json&)>;
+  using StatusCallback = std::function<void(const std::string&)>;
+
+  SignalingClient() = default;
+  ~SignalingClient();
+
+  // 连接并完成 hello 握手（阻塞至 hello-ack 或超时）。成功返回 true。
+  bool connect(const std::string& host, int port, const std::string& userId,
+               const std::string& displayName);
+  void disconnect();
+  bool connected() const { return connected_.load(); }
+  const std::string& userId() const { return userId_; }
+
+  void sendCreateRoom(const std::string& name, int maxUsers);
+  void sendListRooms();
+  void sendJoin(const std::string& roomId);
+  void sendLeave(const std::string& roomId);
+  void sendChat(const std::string& roomId, const std::string& text);
+  void sendSetMuted(bool muted);
+  void sendSetCam(bool off);
+
+  void onMessage(MsgCallback cb) { msgCb_ = std::move(cb); }
+  void onStatus(StatusCallback cb) { statusCb_ = std::move(cb); }
+
+private:
+  bool sendRaw(const mproto::json& msg);
+  void recvLoop();
+  void heartLoop();
+  void status(const std::string& s) {
+    if (statusCb_) statusCb_(s);
+  }
+
+  mnet::sock_t sock_ = mnet::invalid_sock();
+  std::thread recvThread_;
+  std::thread heartThread_;
+  std::mutex sendMu_;
+  std::atomic<bool> connected_{false};
+  std::atomic<bool> stopHeart_{false};
+  std::mutex helloMu_;
+  std::condition_variable helloCv_;
+  bool helloAcked_ = false;
+  MsgCallback msgCb_;
+  StatusCallback statusCb_;
+  std::string userId_;
+};
+
+}  // namespace mclient

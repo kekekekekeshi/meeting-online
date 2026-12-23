@@ -231,6 +231,9 @@ pkgcfg_lib_FFMPEG_avutil:FILEPATH=/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavu
 pkgcfg_lib_FFMPEG_swscale:FILEPATH=/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib
 
 //Path to a library.
+pkgcfg_lib_FREETYPE2_freetype:FILEPATH=/opt/homebrew/opt/freetype/lib/libfreetype.dylib
+
+//Path to a library.
 pkgcfg_lib_OPUS_opus:FILEPATH=/opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib
 
 //Path to a library.
@@ -433,6 +436,41 @@ FFMPEG_libswscale_PREFIX:INTERNAL=/opt/homebrew/Cellar/ffmpeg/9.0.2_1
 FFMPEG_libswscale_VERSION:INTERNAL=10.1.102
 //Details about finding PkgConfig
 FIND_PACKAGE_MESSAGE_DETAILS_PkgConfig:INTERNAL=[/opt/homebrew/bin/pkg-config][v3.0.10()]
+FREETYPE2_CFLAGS:INTERNAL=-I/opt/homebrew/opt/freetype/include/freetype2;-I/opt/homebrew/opt/libpng/include/libpng16;-I/opt/homebrew/Cellar/brotli/1.2.1/include
+FREETYPE2_CFLAGS_I:INTERNAL=
+FREETYPE2_CFLAGS_OTHER:INTERNAL=
+FREETYPE2_FOUND:INTERNAL=1
+FREETYPE2_INCLUDEDIR:INTERNAL=/opt/homebrew/opt/freetype/include
+FREETYPE2_INCLUDE_DIRS:INTERNAL=/opt/homebrew/opt/freetype/include/freetype2;/opt/homebrew/opt/libpng/include/libpng16;/opt/homebrew/Cellar/brotli/1.2.1/include
+FREETYPE2_LDFLAGS:INTERNAL=-L/opt/homebrew/opt/freetype/lib;-lfreetype
+FREETYPE2_LDFLAGS_OTHER:INTERNAL=
+FREETYPE2_LIBDIR:INTERNAL=/opt/homebrew/opt/freetype/lib
+FREETYPE2_LIBRARIES:INTERNAL=freetype
+FREETYPE2_LIBRARY_DIRS:INTERNAL=/opt/homebrew/opt/freetype/lib
+FREETYPE2_LIBS:INTERNAL=
+FREETYPE2_LIBS_L:INTERNAL=
+FREETYPE2_LIBS_OTHER:INTERNAL=
+FREETYPE2_LIBS_PATHS:INTERNAL=
+FREETYPE2_MODULE_NAME:INTERNAL=freetype2
+FREETYPE2_PREFIX:INTERNAL=/opt/homebrew/opt/freetype
+FREETYPE2_STATIC_CFLAGS:INTERNAL=-I/opt/homebrew/opt/freetype/include/freetype2;-I/opt/homebrew/opt/libpng/include/libpng16;-I/opt/homebrew/Cellar/brotli/1.2.1/include
+FREETYPE2_STATIC_CFLAGS_I:INTERNAL=
+FREETYPE2_STATIC_CFLAGS_OTHER:INTERNAL=
+FREETYPE2_STATIC_INCLUDE_DIRS:INTERNAL=/opt/homebrew/opt/freetype/include/freetype2;/opt/homebrew/opt/libpng/include/libpng16;/opt/homebrew/Cellar/brotli/1.2.1/include
+FREETYPE2_STATIC_LDFLAGS:INTERNAL=-L/opt/homebrew/opt/freetype/lib;-lfreetype;-lhvf;-L/usr/lib;-lbz2;-L/opt/homebrew/opt/libpng/lib;-lpng16;-lz;-L/opt/homebrew/Cellar/brotli/1.2.1/lib;-lbrotlidec;-lbrotlicommon
+FREETYPE2_STATIC_LDFLAGS_OTHER:INTERNAL=
+FREETYPE2_STATIC_LIBDIR:INTERNAL=
+FREETYPE2_STATIC_LIBRARIES:INTERNAL=freetype;hvf;bz2;png16;z;brotlidec;brotlicommon
+FREETYPE2_STATIC_LIBRARY_DIRS:INTERNAL=/opt/homebrew/opt/freetype/lib;/usr/lib;/opt/homebrew/opt/libpng/lib;/opt/homebrew/Cellar/brotli/1.2.1/lib
+FREETYPE2_STATIC_LIBS:INTERNAL=
+FREETYPE2_STATIC_LIBS_L:INTERNAL=
+FREETYPE2_STATIC_LIBS_OTHER:INTERNAL=
+FREETYPE2_STATIC_LIBS_PATHS:INTERNAL=
+FREETYPE2_VERSION:INTERNAL=26.7.20
+FREETYPE2_freetype2_INCLUDEDIR:INTERNAL=
+FREETYPE2_freetype2_LIBDIR:INTERNAL=
+FREETYPE2_freetype2_PREFIX:INTERNAL=
+FREETYPE2_freetype2_VERSION:INTERNAL=
 OPUS_CFLAGS:INTERNAL=-I/opt/homebrew/Cellar/opus/1.6.1/include/opus
 OPUS_CFLAGS_I:INTERNAL=
 OPUS_CFLAGS_OTHER:INTERNAL=
@@ -508,9 +546,11 @@ SDL2_sdl2_LIBDIR:INTERNAL=
 SDL2_sdl2_PREFIX:INTERNAL=
 SDL2_sdl2_VERSION:INTERNAL=
 __pkg_config_arguments_FFMPEG:INTERNAL=REQUIRED;IMPORTED_TARGET;libavcodec;libavformat;libavdevice;libavutil;libswscale
+__pkg_config_arguments_FREETYPE2:INTERNAL=REQUIRED;IMPORTED_TARGET;freetype2
 __pkg_config_arguments_OPUS:INTERNAL=REQUIRED;IMPORTED_TARGET;opus
 __pkg_config_arguments_SDL2:INTERNAL=REQUIRED;IMPORTED_TARGET;sdl2
 __pkg_config_checked_FFMPEG:INTERNAL=1
+__pkg_config_checked_FREETYPE2:INTERNAL=1
 __pkg_config_checked_OPUS:INTERNAL=1
 __pkg_config_checked_SDL2:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_FFMPEG_avcodec
@@ -523,11 +563,13 @@ pkgcfg_lib_FFMPEG_avformat-ADVANCED:INTERNAL=1
 pkgcfg_lib_FFMPEG_avutil-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_FFMPEG_swscale
 pkgcfg_lib_FFMPEG_swscale-ADVANCED:INTERNAL=1
+//ADVANCED property for variable: pkgcfg_lib_FREETYPE2_freetype
+pkgcfg_lib_FREETYPE2_freetype-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_OPUS_opus
 pkgcfg_lib_OPUS_opus-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_SDL2_SDL2
 pkgcfg_lib_SDL2_SDL2-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: pkgcfg_lib_SDL2_SDL2main
 pkgcfg_lib_SDL2_SDL2main-ADVANCED:INTERNAL=1
-prefix_result:INTERNAL=/opt/homebrew/Cellar/opus/1.6.1/lib
+prefix_result:INTERNAL=/opt/homebrew/opt/freetype/lib
 

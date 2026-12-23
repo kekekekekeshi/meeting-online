@@ -23,7 +23,9 @@
 typedef SOCKET platform_socket_t;
 #define PLATFORM_INVALID_SOCKET INVALID_SOCKET
 #else
+#include <sys/socket.h>
 #include <sys/types.h>
+#include <netinet/in.h>  // sockaddr_in 等
 typedef int platform_socket_t;
 #define PLATFORM_INVALID_SOCKET (-1)
 #endif

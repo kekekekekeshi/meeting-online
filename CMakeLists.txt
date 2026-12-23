@@ -28,22 +28,26 @@ find_package(PkgConfig REQUIRED)
 if(APPLE)
   set(_brew /opt/homebrew/opt)
   set(PKG_CONFIG_PATH
-      "${PKG_CONFIG_PATH}:${_brew}/ffmpeg/lib/pkgconfig:${_brew}/sdl2-compat/lib/pkgconfig:${_brew}/opus/lib/pkgconfig")
+      "${PKG_CONFIG_PATH}:${_brew}/ffmpeg/lib/pkgconfig:${_brew}/sdl2-compat/lib/pkgconfig:${_brew}/opus/lib/pkgconfig:${_brew}/freetype/lib/pkgconfig")
 endif()
 
 pkg_check_modules(FFMPEG REQUIRED IMPORTED_TARGET
                  libavcodec libavformat libavdevice libavutil libswscale)
 pkg_check_modules(SDL2 REQUIRED IMPORTED_TARGET sdl2)
 pkg_check_modules(OPUS REQUIRED IMPORTED_TARGET opus)
+pkg_check_modules(FREETYPE2 REQUIRED IMPORTED_TARGET freetype2)
 
 message(STATUS "FFmpeg     : ${FFMPEG_VERSION}")
 message(STATUS "SDL2       : ${SDL2_VERSION}")
 message(STATUS "Opus       : ${OPUS_VERSION}")
+message(STATUS "FreeType   : ${FREETYPE2_VERSION}")
 
 # ---------------- common 静态库 ----------------
 add_library(common STATIC
   common/version.cpp
   common/platform_net.cpp
+  common/protocol.cpp
+  common/text_font.cpp
 )
 target_include_directories(common PUBLIC ${PROJECT_SOURCE_DIR})
 target_compile_definitions(common PUBLIC
@@ -55,17 +59,34 @@ target_link_libraries(common PUBLIC
   PkgConfig::FFMPEG
   PkgConfig::SDL2
   PkgConfig::OPUS
+  PkgConfig::FREETYPE2
 )
 if(WIN32)
   target_link_libraries(common PUBLIC ws2_32)
 endif()
 
-# ---------------- 可执行目标 ----------------
-add_executable(meeting-server server/main.cpp)
+# ---------------- meeting-server ----------------
+add_executable(meeting-server
+  server/main.cpp
+  server/room_manager.cpp
+  server/signaling_server.cpp
+)
 target_link_libraries(meeting-server PRIVATE common)
 
-add_executable(meeting-client client/main.cpp)
+# ---------------- meeting-client ----------------
+add_executable(meeting-client
+  client/main.cpp
+  client/signaling_client.cpp
+  client/gui/ui_widgets.cpp
+  client/gui/app_window.cpp
+)
 target_link_libraries(meeting-client PRIVATE common)
+# Windows 下手动调用 SDL_Init，需 SDL_MAIN_HANDLED
+target_compile_definitions(meeting-client PRIVATE SDL_MAIN_HANDLED)
+
+# ---------------- sig-cli（无 GUI 信令联调工具） ----------------
+add_executable(sig-cli tools/sig_cli.cpp client/signaling_client.cpp)
+target_link_libraries(sig-cli PRIVATE common)
 
 # ---------------- 编译告警 ----------------
 if(MSVC)
