@@ -102,6 +102,12 @@ void ServerMedia::readerLoop(const std::string& userId) {
     }
     if (n <= 0) continue;  // 超时/错误
     forward(userId, buf, static_cast<std::size_t>(n), sock);
+    rxCount_.fetch_add(1);
+    if ((rxCount_.load() & 0x3ff) == 0) {
+      std::printf("[fwd] user=%s rx=%lld forwarded=%lld\n", userId.c_str(), rxCount_.load(),
+                  totalForwarded_.load());
+      fflush(stdout);
+    }
   }
 }
 
@@ -125,7 +131,7 @@ void ServerMedia::forward(const std::string& fromUser, const uint8_t* data, std:
       }
     }
     if (!valid) continue;
-    mnet::sendTo(sendSock, data, len, dip, dport);
+    if (mnet::sendTo(sendSock, data, len, dip, dport)) totalForwarded_.fetch_add(1);
   }
 }
 

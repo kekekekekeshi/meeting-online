@@ -48,6 +48,7 @@ add_library(common STATIC
   common/platform_net.cpp
   common/protocol.cpp
   common/rtp.cpp
+  common/h264_rtp.cpp
   common/text_font.cpp
 )
 target_include_directories(common PUBLIC ${PROJECT_SOURCE_DIR})
@@ -82,6 +83,9 @@ add_executable(meeting-client
   client/media/opus_stream.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
+  client/media/video_codec.cpp
+  client/media/video_capture.cpp
+  client/media/test_pattern.cpp
   client/media/media_client.cpp
   client/gui/ui_widgets.cpp
   client/gui/app_window.cpp
@@ -101,9 +105,20 @@ add_executable(av-cli
   client/media/opus_stream.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
+  client/media/video_codec.cpp
+  client/media/video_capture.cpp
+  client/media/test_pattern.cpp
   client/media/media_client.cpp
 )
 target_link_libraries(av-cli PRIVATE common)
+
+# ---------------- codec-test（视频 round-trip 单测） ----------------
+add_executable(codec-test
+  tools/codec_test.cpp
+  client/media/video_codec.cpp
+  client/media/test_pattern.cpp
+)
+target_link_libraries(codec-test PRIVATE common)
 
 # ---------------- 编译告警 ----------------
 if(MSVC)

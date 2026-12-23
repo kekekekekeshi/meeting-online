@@ -12,6 +12,7 @@
 #include "common/text_font.h"
 
 #include <deque>
+#include <map>
 #include <mutex>
 #include <string>
 #include <vector>
@@ -60,6 +61,10 @@ private:
   void renderVideoGrid(int areaX, int areaY, int areaW, int areaH);
   void renderChat(int x, int y, int w, int h);
   mproto::Participant* findMemberPtr(const std::string& uid);
+  // 某成员视频 YUV 纹理（按需创建/重建）。
+  SDL_Texture* videoTextureFor(const std::string& userId, int w, int h);
+  // 等比缩放到 tile 内的目标矩形（letterbox）。
+  static SDL_Rect fitRect(const SDL_Rect& tile, int srcW, int srcH);
 
   // 配置
   std::string host_;
@@ -87,6 +92,7 @@ private:
   bool inRoom_ = false;
   std::string roomId_, roomName_;
   std::vector<mproto::Participant> members_;
+  std::map<std::string, SDL_Texture*> videoTex_;  // userId -> 视频 YUV 纹理
   std::vector<ChatMsg> chat_;
   bool muted_ = false, camOff_ = false;
   int chatScroll_ = 0;

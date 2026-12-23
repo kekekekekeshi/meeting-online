@@ -89,6 +89,16 @@ build CMakeFiles/common.dir/common/rtp.cpp.o: CXX_COMPILER__common_unscanned_Rel
   OBJECT_FILE_DIR = CMakeFiles/common.dir/common
   TARGET_SUPPORT_DIR = CMakeFiles/common.dir
 
+build CMakeFiles/common.dir/common/h264_rtp.cpp.o: CXX_COMPILER__common_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/common/h264_rtp.cpp || cmake_object_order_depends_target_common
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/common.dir/common/h264_rtp.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/common.dir
+  OBJECT_FILE_DIR = CMakeFiles/common.dir/common
+  TARGET_SUPPORT_DIR = CMakeFiles/common.dir
+
 build CMakeFiles/common.dir/common/text_font.cpp.o: CXX_COMPILER__common_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/common/text_font.cpp || cmake_object_order_depends_target_common
   CONFIG = Release
   DEFINES = -DPLATFORM_MACOS
@@ -107,7 +117,7 @@ build CMakeFiles/common.dir/common/text_font.cpp.o: CXX_COMPILER__common_unscann
 #############################################
 # Link the static library libcommon.a
 
-build libcommon.a: CXX_STATIC_LIBRARY_LINKER__common_Release CMakeFiles/common.dir/common/version.cpp.o CMakeFiles/common.dir/common/platform_net.cpp.o CMakeFiles/common.dir/common/protocol.cpp.o CMakeFiles/common.dir/common/rtp.cpp.o CMakeFiles/common.dir/common/text_font.cpp.o
+build libcommon.a: CXX_STATIC_LIBRARY_LINKER__common_Release CMakeFiles/common.dir/common/version.cpp.o CMakeFiles/common.dir/common/platform_net.cpp.o CMakeFiles/common.dir/common/protocol.cpp.o CMakeFiles/common.dir/common/rtp.cpp.o CMakeFiles/common.dir/common/h264_rtp.cpp.o CMakeFiles/common.dir/common/text_font.cpp.o
   ARCH_FLAGS = -arch arm64
   CONFIG = Release
   LANGUAGE_COMPILE_FLAGS = -O3 -DNDEBUG
@@ -246,6 +256,36 @@ build CMakeFiles/meeting-client.dir/client/media/audio_playback.cpp.o: CXX_COMPI
   OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/media
   TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
 
+build CMakeFiles/meeting-client.dir/client/media/video_codec.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/video_codec.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/media/video_codec.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+build CMakeFiles/meeting-client.dir/client/media/video_capture.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/video_capture.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/media/video_capture.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
+build CMakeFiles/meeting-client.dir/client/media/test_pattern.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/test_pattern.cpp || cmake_object_order_depends_target_meeting-client
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
+  DEP_FILE = CMakeFiles/meeting-client.dir/client/media/test_pattern.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/meeting-client.dir
+  OBJECT_FILE_DIR = CMakeFiles/meeting-client.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/meeting-client.dir
+
 build CMakeFiles/meeting-client.dir/client/media/media_client.cpp.o: CXX_COMPILER__meeting-client_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp || cmake_object_order_depends_target_meeting-client
   CONFIG = Release
   DEFINES = -DPLATFORM_MACOS -DSDL_MAIN_HANDLED
@@ -284,7 +324,7 @@ build CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o: CXX_COMPILER__m
 #############################################
 # Link the executable bin/meeting-client
 
-build bin/meeting-client: CXX_EXECUTABLE_LINKER__meeting-client_Release CMakeFiles/meeting-client.dir/client/main.cpp.o CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o CMakeFiles/meeting-client.dir/client/media/opus_stream.cpp.o CMakeFiles/meeting-client.dir/client/media/audio_capture.cpp.o CMakeFiles/meeting-client.dir/client/media/audio_playback.cpp.o CMakeFiles/meeting-client.dir/client/media/media_client.cpp.o CMakeFiles/meeting-client.dir/client/gui/ui_widgets.cpp.o CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
+build bin/meeting-client: CXX_EXECUTABLE_LINKER__meeting-client_Release CMakeFiles/meeting-client.dir/client/main.cpp.o CMakeFiles/meeting-client.dir/client/signaling_client.cpp.o CMakeFiles/meeting-client.dir/client/media/opus_stream.cpp.o CMakeFiles/meeting-client.dir/client/media/audio_capture.cpp.o CMakeFiles/meeting-client.dir/client/media/audio_playback.cpp.o CMakeFiles/meeting-client.dir/client/media/video_codec.cpp.o CMakeFiles/meeting-client.dir/client/media/video_capture.cpp.o CMakeFiles/meeting-client.dir/client/media/test_pattern.cpp.o CMakeFiles/meeting-client.dir/client/media/media_client.cpp.o CMakeFiles/meeting-client.dir/client/gui/ui_widgets.cpp.o CMakeFiles/meeting-client.dir/client/gui/app_window.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
@@ -404,6 +444,36 @@ build CMakeFiles/av-cli.dir/client/media/audio_playback.cpp.o: CXX_COMPILER__av-
   OBJECT_FILE_DIR = CMakeFiles/av-cli.dir/client/media
   TARGET_SUPPORT_DIR = CMakeFiles/av-cli.dir
 
+build CMakeFiles/av-cli.dir/client/media/video_codec.cpp.o: CXX_COMPILER__av-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/video_codec.cpp || cmake_object_order_depends_target_av-cli
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/av-cli.dir/client/media/video_codec.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/av-cli.dir
+  OBJECT_FILE_DIR = CMakeFiles/av-cli.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/av-cli.dir
+
+build CMakeFiles/av-cli.dir/client/media/video_capture.cpp.o: CXX_COMPILER__av-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/video_capture.cpp || cmake_object_order_depends_target_av-cli
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/av-cli.dir/client/media/video_capture.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/av-cli.dir
+  OBJECT_FILE_DIR = CMakeFiles/av-cli.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/av-cli.dir
+
+build CMakeFiles/av-cli.dir/client/media/test_pattern.cpp.o: CXX_COMPILER__av-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/test_pattern.cpp || cmake_object_order_depends_target_av-cli
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/av-cli.dir/client/media/test_pattern.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/av-cli.dir
+  OBJECT_FILE_DIR = CMakeFiles/av-cli.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/av-cli.dir
+
 build CMakeFiles/av-cli.dir/client/media/media_client.cpp.o: CXX_COMPILER__av-cli_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/media_client.cpp || cmake_object_order_depends_target_av-cli
   CONFIG = Release
   DEFINES = -DPLATFORM_MACOS
@@ -422,7 +492,7 @@ build CMakeFiles/av-cli.dir/client/media/media_client.cpp.o: CXX_COMPILER__av-cl
 #############################################
 # Link the executable bin/av-cli
 
-build bin/av-cli: CXX_EXECUTABLE_LINKER__av-cli_Release CMakeFiles/av-cli.dir/tools/av_cli.cpp.o CMakeFiles/av-cli.dir/client/signaling_client.cpp.o CMakeFiles/av-cli.dir/client/media/opus_stream.cpp.o CMakeFiles/av-cli.dir/client/media/audio_capture.cpp.o CMakeFiles/av-cli.dir/client/media/audio_playback.cpp.o CMakeFiles/av-cli.dir/client/media/media_client.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
+build bin/av-cli: CXX_EXECUTABLE_LINKER__av-cli_Release CMakeFiles/av-cli.dir/tools/av_cli.cpp.o CMakeFiles/av-cli.dir/client/signaling_client.cpp.o CMakeFiles/av-cli.dir/client/media/opus_stream.cpp.o CMakeFiles/av-cli.dir/client/media/audio_capture.cpp.o CMakeFiles/av-cli.dir/client/media/audio_playback.cpp.o CMakeFiles/av-cli.dir/client/media/video_codec.cpp.o CMakeFiles/av-cli.dir/client/media/video_capture.cpp.o CMakeFiles/av-cli.dir/client/media/test_pattern.cpp.o CMakeFiles/av-cli.dir/client/media/media_client.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
   CONFIG = Release
   FLAGS = -O3 -DNDEBUG -arch arm64
   LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
@@ -433,6 +503,65 @@ build bin/av-cli: CXX_EXECUTABLE_LINKER__av-cli_Release CMakeFiles/av-cli.dir/to
   TARGET_FILE = bin/av-cli
   TARGET_PDB = av-cli.dbg
   TARGET_SUPPORT_DIR = CMakeFiles/av-cli.dir
+
+# =============================================================================
+# Object build statements for EXECUTABLE target codec-test
+
+
+#############################################
+# Order-only phony target for codec-test
+
+build cmake_object_order_depends_target_codec-test: phony || cmake_object_order_depends_target_common
+
+build CMakeFiles/codec-test.dir/tools/codec_test.cpp.o: CXX_COMPILER__codec-test_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/tools/codec_test.cpp || cmake_object_order_depends_target_codec-test
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/codec-test.dir/tools/codec_test.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/codec-test.dir
+  OBJECT_FILE_DIR = CMakeFiles/codec-test.dir/tools
+  TARGET_SUPPORT_DIR = CMakeFiles/codec-test.dir
+
+build CMakeFiles/codec-test.dir/client/media/video_codec.cpp.o: CXX_COMPILER__codec-test_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/video_codec.cpp || cmake_object_order_depends_target_codec-test
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/codec-test.dir/client/media/video_codec.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/codec-test.dir
+  OBJECT_FILE_DIR = CMakeFiles/codec-test.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/codec-test.dir
+
+build CMakeFiles/codec-test.dir/client/media/test_pattern.cpp.o: CXX_COMPILER__codec-test_unscanned_Release /Users/eashion/WorkBuddy/meeting-online/client/media/test_pattern.cpp || cmake_object_order_depends_target_codec-test
+  CONFIG = Release
+  DEFINES = -DPLATFORM_MACOS
+  DEP_FILE = CMakeFiles/codec-test.dir/client/media/test_pattern.cpp.o.d
+  FLAGS = -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE
+  INCLUDES = -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -isystem /opt/homebrew/opt/freetype/include/freetype2 -isystem /opt/homebrew/opt/libpng/include/libpng16 -isystem /opt/homebrew/Cellar/brotli/1.2.1/include
+  OBJECT_DIR = CMakeFiles/codec-test.dir
+  OBJECT_FILE_DIR = CMakeFiles/codec-test.dir/client/media
+  TARGET_SUPPORT_DIR = CMakeFiles/codec-test.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target codec-test
+
+
+#############################################
+# Link the executable bin/codec-test
+
+build bin/codec-test: CXX_EXECUTABLE_LINKER__codec-test_Release CMakeFiles/codec-test.dir/tools/codec_test.cpp.o CMakeFiles/codec-test.dir/client/media/video_codec.cpp.o CMakeFiles/codec-test.dir/client/media/test_pattern.cpp.o | libcommon.a /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib /opt/homebrew/lib/libSDL2main.a /opt/homebrew/lib/libSDL2.dylib /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib /opt/homebrew/opt/freetype/lib/libfreetype.dylib || libcommon.a
+  CONFIG = Release
+  FLAGS = -O3 -DNDEBUG -arch arm64
+  LINK_FLAGS = -Wl,-search_paths_first -Wl,-headerpad_max_install_names -Wl,-framework,Cocoa
+  LINK_LIBRARIES = libcommon.a  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib  /opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib  /opt/homebrew/lib/libSDL2main.a  /opt/homebrew/lib/libSDL2.dylib  /opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib  /opt/homebrew/opt/freetype/lib/libfreetype.dylib
+  OBJECT_DIR = CMakeFiles/codec-test.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = bin/codec-test
+  TARGET_PDB = codec-test.dbg
+  TARGET_SUPPORT_DIR = CMakeFiles/codec-test.dir
 
 
 #############################################
@@ -463,6 +592,8 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 
 build av-cli: phony bin/av-cli
 
+build codec-test: phony bin/codec-test
+
 build common: phony libcommon.a
 
 build meeting-client: phony bin/meeting-client
@@ -479,7 +610,7 @@ build sig-cli: phony bin/sig-cli
 #############################################
 # Folder: /Users/eashion/WorkBuddy/meeting-online/build
 
-build all: phony libcommon.a bin/meeting-server bin/meeting-client bin/sig-cli bin/av-cli
+build all: phony libcommon.a bin/meeting-server bin/meeting-client bin/sig-cli bin/av-cli bin/codec-test
 
 # =============================================================================
 # Built-in targets

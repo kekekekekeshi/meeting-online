@@ -43,6 +43,10 @@ std::string pickFontPath() {
 }  // namespace
 
 AppWindow::~AppWindow() {
+  media_.stop();
+  for (auto& kv : videoTex_)
+    if (kv.second) SDL_DestroyTexture(kv.second);
+  videoTex_.clear();
   if (renderer_) SDL_DestroyRenderer(renderer_);
   if (window_) SDL_DestroyWindow(window_);
 }
@@ -236,7 +240,14 @@ void AppWindow::handleSignaling(const mproto::json& j) {
         members_.erase(members_.begin() + i);
         break;
       }
-    if (uid != userId_) media_.removeSource(uid);
+    if (uid != userId_) {
+      media_.removeSource(uid);
+      auto vt = videoTex_.find(uid);
+      if (vt != videoTex_.end()) {
+        SDL_DestroyTexture(vt->second);
+        videoTex_.erase(vt);
+      }
+    }
     ChatMsg m;
     m.isSystem = true;
     m.sender = "系统";
@@ -467,6 +478,31 @@ void AppWindow::renderRightArea() {
   renderChat(RX, 444, 540, 720 - 444 - 70);
 }
 
+SDL_Texture* AppWindow::videoTextureFor(const std::string& userId, int w, int h) {
+  auto it = videoTex_.find(userId);
+  if (it != videoTex_.end() && it->second) {
+    Uint32 tfmt = 0;
+    int tw = 0, th = 0;
+    SDL_QueryTexture(it->second, &tfmt, nullptr, &tw, &th);
+    if (tw == w && th == h) return it->second;
+    SDL_DestroyTexture(it->second);
+    videoTex_.erase(it);
+  }
+  SDL_Texture* tex =
+      SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_IYUV, SDL_TEXTUREACCESS_STREAMING, w, h);
+  videoTex_[userId] = tex;
+  return tex;
+}
+
+SDL_Rect AppWindow::fitRect(const SDL_Rect& tile, int srcW, int srcH) {
+  if (srcW <= 0 || srcH <= 0) return tile;
+  const double s = std::min(static_cast<double>(tile.w) / srcW,
+                            static_cast<double>(tile.h) / srcH);
+  const int dw = static_cast<int>(srcW * s), dh = static_cast<int>(srcH * s);
+  const int dx = tile.x + (tile.w - dw) / 2, dy = tile.y + (tile.h - dh) / 2;
+  return SDL_Rect{dx, dy, dw, dh};
+}
+
 void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
   const int n = static_cast<int>(std::min<size_t>(members_.size(), 9));
   if (n <= 0) {
@@ -484,22 +520,40 @@ void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
     const int col = i % cols, row = i / cols;
     const int x = areaX + gap + col * (tw + gap);
     const int y = areaY + gap + row * (th + gap);
-    SDL_Rect rc{x, y, tw, th};
+    const SDL_Rect rc{x, y, tw, th};
     fillRect(renderer_, rc, theme_.videoTile);
-    drawRect(renderer_, rc, theme_.border);
     const auto& m = members_[i];
+    bool hasVideo = false;
+    if (!m.camOff) {
+      const uint8_t *yp, *up, *vp;
+      int ypitch, upitch, vpitch, vw, vh;
+      if (media_.latestVideo(m.userId, yp, up, vp, ypitch, upitch, vpitch, vw, vh) && vw > 0) {
+        SDL_Texture* tex = videoTextureFor(m.userId, vw, vh);
+        if (tex &&
+            SDL_UpdateYUVTexture(tex, nullptr, yp, ypitch, up, upitch, vp, vpitch) == 0) {
+          const SDL_Rect dst = fitRect(rc, vw, vh);
+          SDL_RenderCopy(renderer_, tex, nullptr, &dst);
+          hasVideo = true;
+        }
+      }
+    }
+    drawRect(renderer_, rc, theme_.border);
     if (!fontOk_) continue;
-    // 占位：头像色块 + 名字 + 状态
+    // 名字标签（左下，半透明底）
     std::string nm = m.displayName + (m.userId == userId_ ? " (我)" : "");
-    int nw = textWidth(font_, nm);
-    drawTextLeft(renderer_, font_, nm, x + (tw - nw) / 2, y + th - 34, theme_.text);
-    std::string st;
-    if (m.camOff)
-      st = "摄像头已关闭";
-    else
-      st = std::string("（视频占位）") + (m.muted ? " · 静音" : "");
-    int sw = textWidth(fontSmall_, st);
-    drawTextLeft(renderer_, fontSmall_, st, x + (tw - sw) / 2, y + 10, theme_.textDim);
+    if (m.muted) nm += " [静]";
+    const int nw = textWidth(fontSmall_, nm) + 12;
+    const SDL_Rect nameBg{rc.x + 6, rc.y + rc.h - 24, nw, 20};
+    SDL_SetRenderDrawColor(renderer_, 0, 0, 0, 140);
+    SDL_RenderFillRect(renderer_, &nameBg);
+    drawTextLeft(renderer_, fontSmall_, nm, nameBg.x + 6, nameBg.y + 3,
+                 hasVideo ? theme_.text : theme_.textDim);
+    if (!hasVideo) {
+      const std::string st = m.camOff ? "摄像头已关闭" : "等待视频信号...";
+      const int sw = textWidth(fontSmall_, st);
+      drawTextLeft(renderer_, fontSmall_, st, rc.x + (rc.w - sw) / 2, rc.y + rc.h / 2 - 8,
+                   theme_.textDim);
+    }
   }
 }
 

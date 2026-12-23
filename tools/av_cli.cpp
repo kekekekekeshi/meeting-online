@@ -20,10 +20,12 @@ struct Args {
   std::string user, name, room = "r1";
   int duration = 6;
   bool nomedia = false;
+  bool testpattern = false;  // 强制用测试图案（跳过相机，便于无相机环境验证）
 };
 }  // namespace
 
 int main(int argc, char** argv) {
+  std::setvbuf(stdout, nullptr, _IONBF, 0);  // 不缓冲：崩溃时不丢失进度日志
   Args a;
   for (int i = 1; i < argc; ++i) {
     const std::string s = argv[i];
@@ -39,6 +41,7 @@ int main(int argc, char** argv) {
     else if (s == "--duration" && i + 1 < argc) a.duration = std::atoi(nxt());
     else if (s.rfind("--duration=", 0) == 0) a.duration = std::atoi(s.c_str() + 11);
     else if (s == "--nomedia") a.nomedia = true;
+    else if (s == "--testpattern") a.testpattern = true;
   }
   if (a.user.empty()) a.user = "avuser";
   if (a.name.empty()) a.name = a.user;
@@ -102,7 +105,7 @@ int main(int argc, char** argv) {
     std::string mediaIp;
     int uplinkPort = 0;
     if (client.helloInfo(mediaIp, uplinkPort) && uplinkPort > 0) {
-      if (!media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc))
+      if (!media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc, "0", a.testpattern))
         std::printf("[%s] 媒体启动失败（将仅信令）\n", a.user.c_str());
     } else {
       std::printf("[%s] 无上行端口，媒体未启动\n", a.user.c_str());
@@ -116,8 +119,10 @@ int main(int argc, char** argv) {
   std::printf("==== [%s] 结果 ====\n", a.user.c_str());
   std::printf("  joined=%d members=%d\n", joined.load() ? 1 : 0, memberCount);
   if (!a.nomedia) {
-    std::printf("  上行发送RTP包数 = %lld\n", media.sentPackets());
-    std::printf("  下行解码音频帧数 = %lld  (>0 表示收到并解码了远端语音)\n", media.rxDecodedFrames());
+    std::printf("  上行音频RTP包数 = %lld\n", media.sentAudioPackets());
+    std::printf("  上行视频RTP包数 = %lld\n", media.sentVideoPackets());
+    std::printf("  下行解码音频帧数 = %lld  (>0 表示收到并解码了远端语音)\n", media.rxAudioFrames());
+    std::printf("  下行解码视频帧数 = %lld  (>0 表示收到并解码了远端视频)\n", media.rxVideoFrames());
   }
   media.stop();
   client.disconnect();

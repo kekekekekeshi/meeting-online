@@ -46,6 +46,8 @@ private:
   std::function<std::string(const std::string&)> roomOf_;
   std::mutex mu_;
   std::map<std::string, Endpoint> eps_;
+  std::atomic<long long> rxCount_{0};
+  std::atomic<long long> totalForwarded_{0};
 };
 
 }  // namespace mserver
