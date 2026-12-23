@@ -27,7 +27,7 @@
 | 音频 I/O（麦克风 + 扬声器混音）/ 窗口 / 视频渲染 | SDL2 |
 | 语音编码 | Opus (libopus) |
 | 网络 I/O（TCP 信令 + UDP 媒体） | 自实现跨平台 socket 层 `common/platform_net`（POSIX + Winsock） |
-| 文本渲染 | 内置位图字体 `common/bitmap_font` |
+| 文本渲染 | FreeType + 系统 CJK 字体（`common/text_font`，按 `pickFontPath` 选择，可用 `--font`/`MEETING_FONT` 覆盖） |
 | 信令 JSON | nlohmann/json（单头文件，vendor） |
 | 构建 | CMake + Ninja |
 
@@ -39,7 +39,7 @@
 meeting-online/
 ├── CMakeLists.txt
 ├── deps/            # 三平台依赖引导脚本
-├── common/          # 跨模块基础：version / platform_net / protocol / rtp / stun / turn / bitmap_font
+├── common/          # 跨模块基础：version / platform_net / protocol / rtp / stun / turn / text_font
 ├── server/          # SFU 会议服务器（信令 + 房间管理 + 媒体转发）
 └── client/          # 会议客户端（SDL GUI + 音视频媒体栈 + 信令客户端）
 ```

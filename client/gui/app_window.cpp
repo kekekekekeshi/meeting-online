@@ -3,6 +3,9 @@
 
 #include <SDL.h>
 
+#include <ft2build.h>
+#include FT_FREETYPE_H
+
 #include "common/video_layout.h"
 
 #include <algorithm>
@@ -10,6 +13,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <random>
+#include <vector>
 
 #ifdef PLATFORM_WINDOWS
 #include <io.h>
@@ -23,22 +27,67 @@ namespace gui {
 namespace {
 bool fileExists(const std::string& p) { return ::access(p.c_str(), F_OK) == 0; }
 
+// 校验字体文件是否真的包含中文字形：某些系统会提供同名但 CJK 字形缺失（全部映射到
+// .notdef 方块）的字体文件。做法：渲染一个常用汉字与一个未分配码位（必然落到 .notdef），
+// 若两者位图完全一致则判定该字体无 CJK 字形。
+bool fontCoversCJK(const std::string& path) {
+  FT_Library ft;
+  if (FT_Init_FreeType(&ft) != 0) return false;
+  FT_Face face;
+  if (FT_New_Face(ft, path.c_str(), 0, &face) != 0) {
+    FT_Done_FreeType(ft);
+    return false;
+  }
+  if (FT_Set_Pixel_Sizes(face, 0, 16) != 0) {
+    FT_Done_Face(face);
+    FT_Done_FreeType(ft);
+    return false;
+  }
+  auto bitmapOf = [&](uint32_t cp, std::vector<uint8_t>* out) {
+    out->clear();
+    const FT_UInt gidx = FT_Get_Char_Index(face, cp);
+    if (gidx == 0 || FT_Load_Glyph(face, gidx, FT_LOAD_RENDER) != 0) return false;
+    const FT_Bitmap& b = face->glyph->bitmap;
+    if (b.pixel_mode != FT_PIXEL_MODE_GRAY || b.width == 0 || b.rows == 0) return false;
+    out->reserve(static_cast<size_t>(b.width) * b.rows);
+    for (int row = 0; row < b.rows; ++row) {
+      const unsigned char* src = b.buffer + static_cast<size_t>(row) * b.pitch;
+      out->insert(out->end(), src, src + b.width);
+    }
+    return true;
+  };
+  bool ok = false;
+  std::vector<uint8_t> cjkBmp, notdefBmp;
+  // U+4E2D(中) 为常用汉字；U+10FF 未分配，必映射 .notdef
+  if (bitmapOf(0x4E2D, &cjkBmp) && bitmapOf(0x10FF, &notdefBmp))
+    ok = !cjkBmp.empty() && cjkBmp != notdefBmp;
+  FT_Done_Face(face);
+  FT_Done_FreeType(ft);
+  return ok;
+}
+
 std::string pickFontPath() {
+  // 显式指定（--font / MEETING_FONT）不做校验，尊重用户选择。
   if (const char* env = std::getenv("MEETING_FONT"))
     if (*env && fileExists(env)) return env;
-  const char* candidates[] = {
+  static const char* const kCandidates[] = {
+      "/System/Library/Fonts/PingFang.ttc",
       "/Library/Fonts/Arial Unicode.ttf",
       "/System/Library/Fonts/STHeiti Medium.ttc",
       "/System/Library/Fonts/STHeiti Light.ttc",
       "/System/Library/Fonts/Hiragino Sans GB.ttc",
       "/System/Library/Fonts/Supplemental/Songti.ttc",
-      "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
       "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
+      "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
       "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf",
       "C:/Windows/Fonts/msyh.ttc",
       "C:/Windows/Fonts/simhei.ttf",
   };
-  for (auto c : candidates)
+  for (auto c : kCandidates)
+    if (fileExists(c) && fontCoversCJK(c)) return c;
+  // 兜底：找不到含 CJK 的字体时退回第一个存在的字体（Latin 仍可显示，中文缺失时
+  // 界面会提示 no CJK font）。
+  for (auto c : kCandidates)
     if (fileExists(c)) return c;
   return std::string();
 }

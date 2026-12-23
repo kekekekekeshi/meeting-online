@@ -115,9 +115,15 @@ const Font::Glyph* Font::glyphFor(uint32_t cp) const {
                                                        0xffu;  // 白色 + 字形 alpha
           }
         }
-        g.tex = SDL_CreateTexture(renderer_, SDL_PIXELFORMAT_ARGB8888,
-                                  SDL_TEXTUREACCESS_STREAMING, g.w, g.h);
-        if (g.tex) SDL_UpdateTexture(g.tex, nullptr, px.data(), g.w * 4);
+        // 注意：不能走 CreateTexture(STREAMING)+SDL_UpdateTexture 上传——当前 SDL 栈
+        // (sdl2-compat/SDL3, Metal) 该路径会丢失逐像素 alpha，把字形整块画成实心方块。
+        // 经 surface 创建纹理（内部走另一条上传路径）在 Metal/软件渲染器下均正确。
+        SDL_Surface* surf = SDL_CreateRGBSurfaceWithFormatFrom(
+            px.data(), g.w, g.h, 32, g.w * 4, SDL_PIXELFORMAT_ARGB8888);
+        if (surf) {
+          g.tex = SDL_CreateTextureFromSurface(renderer_, surf);
+          SDL_FreeSurface(surf);
+        }
       }
     }
   }
