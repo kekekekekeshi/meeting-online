@@ -1,0 +1,5 @@
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/common.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-server.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/edit_cache.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/rebuild_cache.dir

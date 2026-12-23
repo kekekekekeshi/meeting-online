@@ -1,0 +1,26 @@
+[
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE -o CMakeFiles/common.dir/common/version.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/common/version.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/common/version.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/common.dir/common/version.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -O3 -DNDEBUG -std=gnu++17 -arch arm64 -Wall -Wextra -D_THREAD_SAFE -o CMakeFiles/common.dir/common/platform_net.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/common/platform_net.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/common/platform_net.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/common.dir/common/platform_net.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-server.dir/server/main.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/server/main.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/server/main.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-server.dir/server/main.cpp.o"
+},
+{
+  "directory": "/Users/eashion/WorkBuddy/meeting-online/build",
+  "command": "/usr/bin/c++ -DPLATFORM_MACOS -I/Users/eashion/WorkBuddy/meeting-online -isystem /opt/homebrew/Cellar/ffmpeg/9.0.2_1/include -isystem /opt/homebrew/include -isystem /opt/homebrew/include/SDL2 -isystem /opt/homebrew/Cellar/opus/1.6.1/include/opus -O3 -DNDEBUG -std=gnu++17 -arch arm64 -D_THREAD_SAFE -o CMakeFiles/meeting-client.dir/client/main.cpp.o -c /Users/eashion/WorkBuddy/meeting-online/client/main.cpp",
+  "file": "/Users/eashion/WorkBuddy/meeting-online/client/main.cpp",
+  "output": "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/meeting-client.dir/client/main.cpp.o"
+}
+]

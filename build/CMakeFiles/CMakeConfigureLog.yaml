@@ -1,0 +1,2633 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/uname"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/uname"
+      - "/Users/eashion/.omlx/bin/uname"
+      - "/Users/eashion/.comate/zulu-cli/bin/uname"
+      - "/Users/eashion/.comate/bin/uname"
+      - "/Users/eashion/.opencode/bin/uname"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/uname"
+      - "/Users/eashion/.codebuddy/bin/uname"
+      - "/Users/eashion/.bun/bin/uname"
+      - "/Users/eashion/.local/bin/uname"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/uname"
+      - "/Users/eashion/.pyenv/shims/uname"
+      - "/opt/homebrew/bin/uname"
+      - "/opt/homebrew/sbin/uname"
+      - "/usr/local/bin/uname"
+      - "/System/Cryptexes/App/usr/bin/uname"
+    found: "/usr/bin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineSystem.cmake:212 (message)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      The system is: Darwin - 27.2.0 - arm64
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeNinjaFindMake.cmake:5 (find_program)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_MAKE_PROGRAM"
+    description: "Program used to build from build.ninja files."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ninja-build"
+      - "ninja"
+      - "samu"
+    candidate_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/ninja-build"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/ninja"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/samu"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/ninja-build"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/ninja"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/samu"
+      - "/Users/eashion/.omlx/bin/ninja-build"
+      - "/Users/eashion/.omlx/bin/ninja"
+      - "/Users/eashion/.omlx/bin/samu"
+      - "/Users/eashion/.comate/zulu-cli/bin/ninja-build"
+      - "/Users/eashion/.comate/zulu-cli/bin/ninja"
+      - "/Users/eashion/.comate/zulu-cli/bin/samu"
+      - "/Users/eashion/.comate/bin/ninja-build"
+      - "/Users/eashion/.comate/bin/ninja"
+      - "/Users/eashion/.comate/bin/samu"
+      - "/Users/eashion/.opencode/bin/ninja-build"
+      - "/Users/eashion/.opencode/bin/ninja"
+      - "/Users/eashion/.opencode/bin/samu"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/ninja-build"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/ninja"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/samu"
+      - "/Users/eashion/.codebuddy/bin/ninja-build"
+      - "/Users/eashion/.codebuddy/bin/ninja"
+      - "/Users/eashion/.codebuddy/bin/samu"
+      - "/Users/eashion/.bun/bin/ninja-build"
+      - "/Users/eashion/.bun/bin/ninja"
+      - "/Users/eashion/.bun/bin/samu"
+      - "/Users/eashion/.local/bin/ninja-build"
+      - "/Users/eashion/.local/bin/ninja"
+      - "/Users/eashion/.local/bin/samu"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/ninja-build"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/ninja"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/samu"
+      - "/Users/eashion/.pyenv/shims/ninja-build"
+    found: "/Users/eashion/.pyenv/shims/ninja"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompiler.cmake:73 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:69 (_cmake_find_compiler)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_CXX_COMPILER"
+    description: "CXX compiler"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "c++"
+      - "g++"
+      - "cl"
+      - "bcc"
+      - "icpx"
+      - "icx"
+      - "clang++"
+    candidate_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/c++"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/c++"
+      - "/Users/eashion/.omlx/bin/c++"
+      - "/Users/eashion/.comate/zulu-cli/bin/c++"
+      - "/Users/eashion/.comate/bin/c++"
+      - "/Users/eashion/.opencode/bin/c++"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/c++"
+      - "/Users/eashion/.codebuddy/bin/c++"
+      - "/Users/eashion/.bun/bin/c++"
+      - "/Users/eashion/.local/bin/c++"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/c++"
+      - "/Users/eashion/.pyenv/shims/c++"
+      - "/opt/homebrew/bin/c++"
+      - "/opt/homebrew/sbin/c++"
+      - "/usr/local/bin/c++"
+      - "/System/Cryptexes/App/usr/bin/c++"
+    found: "/usr/bin/c++"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:468 (find_file)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:506 (CMAKE_DETERMINE_COMPILER_ID_WRITE)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "file"
+    variable: "src_in"
+    description: "Path to a file."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "CMakeCXXCompilerId.cpp.in"
+    candidate_directories:
+      - "/opt/homebrew/share/cmake/Modules/"
+    found: "/opt/homebrew/share/cmake/Modules/CMakeCXXCompilerId.cpp.in"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Compiling the CXX compiler identification source file "CMakeCXXCompilerId.cpp" succeeded.
+      Compiler: /usr/bin/c++ 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the CXX compiler identification source "CMakeCXXCompilerId.cpp" produced "a.out"
+      
+      The CXX compiler identification is AppleClang, found in:
+        /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/4.3.1/CompilerIdCXX/a.out
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerId.cmake:296 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:125 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Detecting CXX compiler apple sysroot: "/usr/bin/c++" "-E" "apple-sdk.cpp"
+        # 1 "apple-sdk.cpp"
+        # 1 "<built-in>" 1
+        # 1 "<built-in>" 3
+        # 533 "<built-in>" 3
+        # 1 "<command line>" 1
+        # 1 "<built-in>" 2
+        # 1 "apple-sdk.cpp" 2
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 1 3 4
+        # 89 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
+        # 90 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/TargetConditionals.h" 1 3 4
+        # 91 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 207 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 1 3 4
+        # 196 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
+        # 197 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 1 3 4
+        # 33 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityVersions.h" 1 3 4
+        # 34 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 2 3 4
+        # 198 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 1 3 4
+        # 34 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 3 4
+        # 1 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternal.h" 1 3 4
+        # 35 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityInternalLegacy.h" 2 3 4
+        # 199 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/Availability.h" 2 3 4
+        # 208 "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/AvailabilityMacros.h" 2 3 4
+        # 2 "apple-sdk.cpp" 2
+        
+        
+      Found apple sysroot: /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_AR"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ar"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/ar"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_RANLIB"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ranlib"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/ranlib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_STRIP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "strip"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/strip"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_LINKER"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "ld"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/ld"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_NM"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "nm"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/nm"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJDUMP"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objdump"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    found: "/usr/bin/objdump"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_OBJCOPY"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "objcopy"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/usr/bin/objcopy"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/objcopy"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/objcopy"
+      - "/Users/eashion/.omlx/bin/objcopy"
+      - "/Users/eashion/.comate/zulu-cli/bin/objcopy"
+      - "/Users/eashion/.comate/bin/objcopy"
+      - "/Users/eashion/.opencode/bin/objcopy"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/objcopy"
+      - "/Users/eashion/.codebuddy/bin/objcopy"
+      - "/Users/eashion/.bun/bin/objcopy"
+      - "/Users/eashion/.local/bin/objcopy"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/objcopy"
+      - "/Users/eashion/.pyenv/shims/objcopy"
+      - "/opt/homebrew/bin/objcopy"
+      - "/opt/homebrew/sbin/objcopy"
+      - "/usr/local/bin/objcopy"
+      - "/System/Cryptexes/App/usr/bin/objcopy"
+      - "/bin/objcopy"
+      - "/usr/sbin/objcopy"
+      - "/sbin/objcopy"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/objcopy"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/objcopy"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/objcopy"
+      - "/pkg/env/global/bin/objcopy"
+      - "/usr/local/go/bin/objcopy"
+      - "/Users/eashion/flutter/bin/objcopy"
+      - "/Users/eashion/.cargo/bin/objcopy"
+      - "/Users/eashion/.orbstack/bin/objcopy"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_READELF"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "readelf"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/usr/bin/readelf"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/readelf"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/readelf"
+      - "/Users/eashion/.omlx/bin/readelf"
+      - "/Users/eashion/.comate/zulu-cli/bin/readelf"
+      - "/Users/eashion/.comate/bin/readelf"
+      - "/Users/eashion/.opencode/bin/readelf"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/readelf"
+      - "/Users/eashion/.codebuddy/bin/readelf"
+      - "/Users/eashion/.bun/bin/readelf"
+      - "/Users/eashion/.local/bin/readelf"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/readelf"
+      - "/Users/eashion/.pyenv/shims/readelf"
+      - "/opt/homebrew/bin/readelf"
+      - "/opt/homebrew/sbin/readelf"
+      - "/usr/local/bin/readelf"
+      - "/System/Cryptexes/App/usr/bin/readelf"
+      - "/bin/readelf"
+      - "/usr/sbin/readelf"
+      - "/sbin/readelf"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/readelf"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/readelf"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/readelf"
+      - "/pkg/env/global/bin/readelf"
+      - "/usr/local/go/bin/readelf"
+      - "/Users/eashion/flutter/bin/readelf"
+      - "/Users/eashion/.cargo/bin/readelf"
+      - "/Users/eashion/.orbstack/bin/readelf"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_DLLTOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "dlltool"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/usr/bin/dlltool"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/dlltool"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/dlltool"
+      - "/Users/eashion/.omlx/bin/dlltool"
+      - "/Users/eashion/.comate/zulu-cli/bin/dlltool"
+      - "/Users/eashion/.comate/bin/dlltool"
+      - "/Users/eashion/.opencode/bin/dlltool"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/dlltool"
+      - "/Users/eashion/.codebuddy/bin/dlltool"
+      - "/Users/eashion/.bun/bin/dlltool"
+      - "/Users/eashion/.local/bin/dlltool"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/dlltool"
+      - "/Users/eashion/.pyenv/shims/dlltool"
+      - "/opt/homebrew/bin/dlltool"
+      - "/opt/homebrew/sbin/dlltool"
+      - "/usr/local/bin/dlltool"
+      - "/System/Cryptexes/App/usr/bin/dlltool"
+      - "/bin/dlltool"
+      - "/usr/sbin/dlltool"
+      - "/sbin/dlltool"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/dlltool"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/dlltool"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/dlltool"
+      - "/pkg/env/global/bin/dlltool"
+      - "/usr/local/go/bin/dlltool"
+      - "/Users/eashion/flutter/bin/dlltool"
+      - "/Users/eashion/.cargo/bin/dlltool"
+      - "/Users/eashion/.orbstack/bin/dlltool"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_ADDR2LINE"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "addr2line"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/usr/bin/addr2line"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/addr2line"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/addr2line"
+      - "/Users/eashion/.omlx/bin/addr2line"
+      - "/Users/eashion/.comate/zulu-cli/bin/addr2line"
+      - "/Users/eashion/.comate/bin/addr2line"
+      - "/Users/eashion/.opencode/bin/addr2line"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/addr2line"
+      - "/Users/eashion/.codebuddy/bin/addr2line"
+      - "/Users/eashion/.bun/bin/addr2line"
+      - "/Users/eashion/.local/bin/addr2line"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/addr2line"
+      - "/Users/eashion/.pyenv/shims/addr2line"
+      - "/opt/homebrew/bin/addr2line"
+      - "/opt/homebrew/sbin/addr2line"
+      - "/usr/local/bin/addr2line"
+      - "/System/Cryptexes/App/usr/bin/addr2line"
+      - "/bin/addr2line"
+      - "/usr/sbin/addr2line"
+      - "/sbin/addr2line"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/addr2line"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/addr2line"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/addr2line"
+      - "/pkg/env/global/bin/addr2line"
+      - "/usr/local/go/bin/addr2line"
+      - "/Users/eashion/flutter/bin/addr2line"
+      - "/Users/eashion/.cargo/bin/addr2line"
+      - "/Users/eashion/.orbstack/bin/addr2line"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeFindBinUtils.cmake:243 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCXXCompiler.cmake:206 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_TAPI"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: false
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: false
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "tapi"
+    candidate_directories:
+      - "/usr/bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/usr/bin/tapi"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/tapi"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/tapi"
+      - "/Users/eashion/.omlx/bin/tapi"
+      - "/Users/eashion/.comate/zulu-cli/bin/tapi"
+      - "/Users/eashion/.comate/bin/tapi"
+      - "/Users/eashion/.opencode/bin/tapi"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/tapi"
+      - "/Users/eashion/.codebuddy/bin/tapi"
+      - "/Users/eashion/.bun/bin/tapi"
+      - "/Users/eashion/.local/bin/tapi"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/tapi"
+      - "/Users/eashion/.pyenv/shims/tapi"
+      - "/opt/homebrew/bin/tapi"
+      - "/opt/homebrew/sbin/tapi"
+      - "/usr/local/bin/tapi"
+      - "/System/Cryptexes/App/usr/bin/tapi"
+      - "/bin/tapi"
+      - "/usr/sbin/tapi"
+      - "/sbin/tapi"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/tapi"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/tapi"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/tapi"
+      - "/pkg/env/global/bin/tapi"
+      - "/usr/local/go/bin/tapi"
+      - "/Users/eashion/flutter/bin/tapi"
+      - "/Users/eashion/.cargo/bin/tapi"
+      - "/Users/eashion/.orbstack/bin/tapi"
+    found: false
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Platform/Darwin.cmake:66 (find_program)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeSystemSpecificInformation.cmake:32 (include)"
+      - "CMakeLists.txt:4 (project)"
+    mode: "program"
+    variable: "CMAKE_INSTALL_NAME_TOOL"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "install_name_tool"
+    candidate_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+    searched_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/install_name_tool"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/install_name_tool"
+      - "/Users/eashion/.omlx/bin/install_name_tool"
+      - "/Users/eashion/.comate/zulu-cli/bin/install_name_tool"
+      - "/Users/eashion/.comate/bin/install_name_tool"
+      - "/Users/eashion/.opencode/bin/install_name_tool"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/install_name_tool"
+      - "/Users/eashion/.codebuddy/bin/install_name_tool"
+      - "/Users/eashion/.bun/bin/install_name_tool"
+      - "/Users/eashion/.local/bin/install_name_tool"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/install_name_tool"
+      - "/Users/eashion/.pyenv/shims/install_name_tool"
+      - "/opt/homebrew/bin/install_name_tool"
+      - "/opt/homebrew/sbin/install_name_tool"
+      - "/usr/local/bin/install_name_tool"
+      - "/System/Cryptexes/App/usr/bin/install_name_tool"
+    found: "/usr/bin/install_name_tool"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:83 (try_compile)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    checks:
+      - "Detecting CXX compiler ABI info"
+    directories:
+      source: "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ"
+      binary: "/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ"
+    cmakeVariables:
+      CMAKE_CXX_FLAGS: ""
+      CMAKE_CXX_FLAGS_DEBUG: "-g"
+      CMAKE_CXX_SCAN_FOR_MODULES: "OFF"
+      CMAKE_CXX_STDLIB_MODULES_JSON: ""
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_OSX_ARCHITECTURES: ""
+      CMAKE_OSX_DEPLOYMENT_TARGET: ""
+      CMAKE_OSX_SYSROOT: ""
+    buildResult:
+      variable: "CMAKE_CXX_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ'
+        
+        Run Build Command(s): /Users/eashion/.pyenv/shims/ninja -v cmTC_eb70d
+        [1/2] /usr/bin/c++   -arch arm64   -v -Wl,-v -MD -MT CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        Apple clang version 21.0.0 (clang-2100.4.1.1)
+        Target: arm64-apple-darwin27.2.0
+        Thread model: posix
+        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+        clang++: warning: -Wl,-v: 'linker' input unused [-Wunused-command-line-argument]
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"
+         "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx27.2.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.2 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ -target-linker-version 27033.1 -v -fcoverage-compilation-dir=/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -dependency-file CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp
+        clang -cc1 version 21.0.0 (clang-2100.4.1.1) default target arm64-apple-darwin27.2.0
+        ignoring nonexistent directory "/usr/local/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"
+        ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1
+         /Library/Developer/CommandLineTools/usr/lib/clang/21/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include
+         /Library/Developer/CommandLineTools/usr/include
+         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)
+         /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)
+        End of search list.
+        [2/2] : && /usr/bin/c++ -arch arm64 -v -Wl,-v CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_eb70d   && :
+        Apple clang version 21.0.0 (clang-2100.4.1.1)
+        Target: arm64-apple-darwin27.2.0
+        Thread model: posix
+        InstalledDir: /Library/Developer/CommandLineTools/usr/bin
+         "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 27.2.0 27.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_eb70d -L/usr/local/lib -v CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a
+        @(#)PROGRAM:ld PROJECT:ld-27106.1
+        BUILD 19:06:34 Oct 19 2026
+        configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+        LTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)
+        TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+        Library search paths:
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift
+        Framework search paths:
+        	/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:122 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Effective list of requested architectures (possibly empty)  : ""
+      Effective list of architectures found in the ABI info binary: "arm64"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:217 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Parsed CXX implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
+          add: [/Library/Developer/CommandLineTools/usr/lib/clang/21/include]
+          add: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
+          add: [/Library/Developer/CommandLineTools/usr/include]
+        end of search list found
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
+        collapse include dir [/Library/Developer/CommandLineTools/usr/lib/clang/21/include] ==> [/Library/Developer/CommandLineTools/usr/lib/clang/21/include]
+        collapse include dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
+        collapse include dir [/Library/Developer/CommandLineTools/usr/include] ==> [/Library/Developer/CommandLineTools/usr/include]
+        implicit include dirs: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1;/Library/Developer/CommandLineTools/usr/lib/clang/21/include;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include;/Library/Developer/CommandLineTools/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:253 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Parsed CXX implicit link information:
+        link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        linker tool regex: [^[ 	]*(->|"|[0-9]+>[ 	-]*Build:[ 	0-9]+ ms[ 	]*)?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)))("|,| |$)]
+        ignore line: [Change Dir: '/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ']
+        ignore line: []
+        ignore line: [Run Build Command(s): /Users/eashion/.pyenv/shims/ninja -v cmTC_eb70d]
+        ignore line: [[1/2] /usr/bin/c++   -arch arm64   -v -Wl -v -MD -MT CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -MF CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o.d -o CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -c /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [Apple clang version 21.0.0 (clang-2100.4.1.1)]
+        ignore line: [Target: arm64-apple-darwin27.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
+        ignore line: [clang++: warning: -Wl -v: 'linker' input unused [-Wunused-command-line-argument]]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/usr/bin/../include/c++/v1"]
+        ignore line: [ "/Library/Developer/CommandLineTools/usr/bin/clang" -cc1 -triple arm64-apple-macosx27.2.0 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name CMakeCXXCompilerABI.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.2 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ -target-linker-version 27033.1 -v -fcoverage-compilation-dir=/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/CMakeScratch/TryCompile-XlL8JQ -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -dependency-file CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-elaborated-enum-base -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -x c++ /opt/homebrew/share/cmake/Modules/CMakeCXXCompilerABI.cpp]
+        ignore line: [clang -cc1 version 21.0.0 (clang-2100.4.1.1) default target arm64-apple-darwin27.2.0]
+        ignore line: [ignoring nonexistent directory "/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include"]
+        ignore line: [ignoring nonexistent directory "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1]
+        ignore line: [ /Library/Developer/CommandLineTools/usr/lib/clang/21/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include]
+        ignore line: [ /Library/Developer/CommandLineTools/usr/include]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks (framework directory)]
+        ignore line: [ /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks (framework directory)]
+        ignore line: [End of search list.]
+        ignore line: [[2/2] : && /usr/bin/c++ -arch arm64 -v -Wl -v CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -o cmTC_eb70d   && :]
+        ignore line: [Apple clang version 21.0.0 (clang-2100.4.1.1)]
+        ignore line: [Target: arm64-apple-darwin27.2.0]
+        ignore line: [Thread model: posix]
+        ignore line: [InstalledDir: /Library/Developer/CommandLineTools/usr/bin]
+        link line: [ "/Library/Developer/CommandLineTools/usr/bin/ld" -demangle -lto_library /Library/Developer/CommandLineTools/usr/lib/libLTO.dylib -dynamic -arch arm64 -platform_version macos 27.2.0 27.2 -syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -mllvm -enable-linkonceodr-outlining -o cmTC_eb70d -L/usr/local/lib -v CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o -lc++ -lSystem /Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a]
+          arg [/Library/Developer/CommandLineTools/usr/bin/ld] ==> ignore
+          arg [-demangle] ==> ignore
+          arg [-lto_library] ==> ignore, skip following value
+          arg [/Library/Developer/CommandLineTools/usr/lib/libLTO.dylib] ==> skip value of -lto_library
+          arg [-dynamic] ==> ignore
+          arg [-arch] ==> ignore
+          arg [arm64] ==> ignore
+          arg [-platform_version] ==> ignore
+          arg [macos] ==> ignore
+          arg [27.2.0] ==> ignore
+          arg [27.2] ==> ignore
+          arg [-syslibroot] ==> ignore
+          arg [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk] ==> ignore
+          arg [-mllvm] ==> ignore
+          arg [-enable-linkonceodr-outlining] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_eb70d] ==> ignore
+          arg [-L/usr/local/lib] ==> dir [/usr/local/lib]
+          arg [-v] ==> ignore
+          arg [CMakeFiles/cmTC_eb70d.dir/CMakeCXXCompilerABI.cpp.o] ==> ignore
+          arg [-lc++] ==> lib [c++]
+          arg [-lSystem] ==> lib [System]
+          arg [/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a] ==> lib [/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a]
+        linker tool for 'CXX': /Library/Developer/CommandLineTools/usr/bin/ld
+        Library search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
+        Framework search paths: [;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+        remove lib [System]
+        remove lib [/Library/Developer/CommandLineTools/usr/lib/clang/21/lib/darwin/libclang_rt.osx.a]
+        collapse library dir [/usr/local/lib] ==> [/usr/local/lib]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib]
+        collapse library dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
+        collapse framework dir [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks] ==> [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+        implicit libs: [c++]
+        implicit objs: []
+        implicit dirs: [/usr/local/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib;/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/lib/swift]
+        implicit fwks: [/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/Internal/CMakeDetermineLinkerId.cmake:38 (message)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeDetermineCompilerABI.cmake:299 (cmake_determine_linker_id)"
+      - "/opt/homebrew/share/cmake/Modules/CMakeTestCXXCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:4 (project)"
+    message: |
+      Running the CXX compiler's linker: "/Library/Developer/CommandLineTools/usr/bin/ld" "-v"
+      @(#)PROGRAM:ld PROJECT:ld-27106.1
+      BUILD 19:06:34 Oct 19 2026
+      configured to support archs: armv6 armv7 armv7s arm64 arm64e arm64_32 i386 x86_64 x86_64h armv6m armv7k armv7m armv7em armv8m.main armv8.1m.main
+      LTO support using: LLVM version 21.0.0 (static support for 30, runtime is 30)
+      TAPI support using: Apple TAPI version 21.0.0 (tapi-2100.3.8.1)
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:517 (find_program)"
+      - "CMakeLists.txt:27 (find_package)"
+    mode: "program"
+    variable: "PKG_CONFIG_EXECUTABLE"
+    description: "pkg-config executable"
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "pkg-config"
+      - "pkgconf"
+    candidate_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/"
+      - "/Users/eashion/.omlx/bin/"
+      - "/Users/eashion/.comate/zulu-cli/bin/"
+      - "/Users/eashion/.comate/bin/"
+      - "/Users/eashion/.opencode/bin/"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/"
+      - "/Users/eashion/.codebuddy/bin/"
+      - "/Users/eashion/.bun/bin/"
+      - "/Users/eashion/.local/bin/"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/"
+      - "/Users/eashion/.pyenv/shims/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/usr/local/bin/"
+      - "/System/Cryptexes/App/usr/bin/"
+      - "/usr/bin/"
+      - "/bin/"
+      - "/usr/sbin/"
+      - "/sbin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin/"
+      - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin/"
+      - "/pkg/env/global/bin/"
+      - "/usr/local/go/bin/"
+      - "/Users/eashion/flutter/bin/"
+      - "/Users/eashion/.cargo/bin/"
+      - "/Users/eashion/.orbstack/bin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/bin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/sbin/"
+      - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/"
+      - "/opt/homebrew/bin/"
+      - "/opt/homebrew/sbin/"
+      - "/opt/homebrew/"
+      - "/usr/local/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/"
+      - "/usr/bin/"
+      - "/usr/sbin/"
+      - "/usr/"
+      - "/bin/"
+      - "/sbin/"
+      - "/usr/X11R6/bin/"
+      - "/usr/X11R6/sbin/"
+      - "/usr/X11R6/"
+      - "/usr/pkg/bin/"
+      - "/usr/pkg/sbin/"
+      - "/usr/pkg/"
+      - "/opt/bin/"
+      - "/opt/sbin/"
+      - "/opt/"
+      - "/sw/bin/"
+      - "/sw/sbin/"
+      - "/sw/"
+      - "/opt/local/bin/"
+      - "/opt/local/sbin/"
+      - "/opt/local/"
+      - "/Users/eashion/Applications/"
+      - "/Applications/"
+    searched_directories:
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/pkg-config"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin/pkgconf"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/pkg-config"
+      - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin/pkgconf"
+      - "/Users/eashion/.omlx/bin/pkg-config"
+      - "/Users/eashion/.omlx/bin/pkgconf"
+      - "/Users/eashion/.comate/zulu-cli/bin/pkg-config"
+      - "/Users/eashion/.comate/zulu-cli/bin/pkgconf"
+      - "/Users/eashion/.comate/bin/pkg-config"
+      - "/Users/eashion/.comate/bin/pkgconf"
+      - "/Users/eashion/.opencode/bin/pkg-config"
+      - "/Users/eashion/.opencode/bin/pkgconf"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/pkg-config"
+      - "/Users/eashion/.nvm/versions/node/v22.23.0/bin/pkgconf"
+      - "/Users/eashion/.codebuddy/bin/pkg-config"
+      - "/Users/eashion/.codebuddy/bin/pkgconf"
+      - "/Users/eashion/.bun/bin/pkg-config"
+      - "/Users/eashion/.bun/bin/pkgconf"
+      - "/Users/eashion/.local/bin/pkg-config"
+      - "/Users/eashion/.local/bin/pkgconf"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/pkg-config"
+      - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims/pkgconf"
+      - "/Users/eashion/.pyenv/shims/pkg-config"
+      - "/Users/eashion/.pyenv/shims/pkgconf"
+    found: "/opt/homebrew/bin/pkg-config"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_APPBUNDLE_PATH:
+        - "/Users/eashion/Applications"
+        - "/Applications"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:34 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_FFMPEG_avdevice"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "avdevice"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/"
+    found: "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavdevice.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:34 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_FFMPEG_avformat"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "avformat"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/"
+    found: "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavformat.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:34 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_FFMPEG_avcodec"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "avcodec"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/"
+    found: "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavcodec.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:34 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_FFMPEG_swscale"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "swscale"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/"
+    found: "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libswscale.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:34 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_FFMPEG_avutil"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "avutil"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/"
+    found: "/opt/homebrew/Cellar/ffmpeg/9.0.2_1/lib/libavutil.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:36 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_SDL2_SDL2main"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "SDL2main"
+    candidate_directories:
+      - "/opt/homebrew/lib/"
+    found: "/opt/homebrew/lib/libSDL2main.a"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:36 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_SDL2_SDL2"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "SDL2"
+    candidate_directories:
+      - "/opt/homebrew/lib/"
+    found: "/opt/homebrew/lib/libSDL2.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:761 (find_library)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:811 (_pkg_find_libs)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1149 (_pkg_recalculate)"
+      - "/opt/homebrew/share/cmake/Modules/FindPkgConfig.cmake:1166 (_pkg_check_modules_internal)"
+      - "CMakeLists.txt:37 (pkg_check_modules)"
+    mode: "library"
+    variable: "pkgcfg_lib_OPUS_opus"
+    description: "Path to a library."
+    settings:
+      SearchFramework: "FIRST"
+      SearchAppBundle: "FIRST"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "opus"
+    candidate_directories:
+      - "/opt/homebrew/Cellar/opus/1.6.1/lib/"
+    found: "/opt/homebrew/Cellar/opus/1.6.1/lib/libopus.dylib"
+    search_context:
+      ENV{PATH}:
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/brokered-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Applications/CodingRui.app/Contents/Resources/app/extensions/genie/harness/node_modules/@tencent-ai/agent-harness-darwin-arm64/bin/vendor/sandbox-center-runtime-kit/shim/safe-bin"
+        - "/Users/eashion/.omlx/bin"
+        - "/Users/eashion/.comate/zulu-cli/bin"
+        - "/Users/eashion/.comate/bin"
+        - "/Users/eashion/.opencode/bin"
+        - "/Users/eashion/.nvm/versions/node/v22.23.0/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.codebuddy/bin"
+        - "/Users/eashion/.bun/bin"
+        - "/Users/eashion/.local/bin"
+        - "/opt/homebrew/Cellar/pyenv-virtualenv/1.3.0/shims"
+        - "/Users/eashion/.pyenv/shims"
+        - "/opt/homebrew/bin"
+        - "/opt/homebrew/sbin"
+        - "/usr/local/bin"
+        - "/System/Cryptexes/App/usr/bin"
+        - "/usr/bin"
+        - "/bin"
+        - "/usr/sbin"
+        - "/sbin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin"
+        - "/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin"
+        - "/pkg/env/global/bin"
+        - "/usr/local/go/bin"
+        - "/opt/homebrew/bin"
+        - "/Users/eashion/flutter/bin"
+        - "/Users/eashion/.cargo/bin"
+        - "/Users/eashion/.orbstack/bin"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/opt/homebrew"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+        - "/sw"
+        - "/opt/local"
+      CMAKE_SYSTEM_LIBRARY_PATH:
+        - "/usr/lib/X11"
+      CMAKE_SYSTEM_FRAMEWORK_PATH:
+        - "~/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Network/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Developer/CommandLineTools/Library/Frameworks"
+        - "/Library/Frameworks"
+        - "/Network/Library/Frameworks"
+        - "/System/Library/Frameworks"
+...

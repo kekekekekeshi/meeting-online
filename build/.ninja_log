@@ -1,0 +1,10 @@
+# ninja log v7
+1	194	1798025736777576319	CMakeFiles/meeting-client.dir/client/main.cpp.o	4d299d09461ca2b
+1	195	1798025736777446819	CMakeFiles/meeting-server.dir/server/main.cpp.o	c81e5b2b87af7b46
+3	168	1798025798059826757	CMakeFiles/common.dir/common/platform_net.cpp.o	fc827aab88cb8f35
+2	193	1798025798059595299	CMakeFiles/common.dir/common/version.cpp.o	6fb25e1062fa146d
+193	239	1798025798250155135	libcommon.a	ef46cd7157570177
+2	191	1798025816685410277	CMakeFiles/common.dir/common/version.cpp.o	6fb25e1062fa146d
+191	225	1798025816874205532	libcommon.a	ef46cd7157570177
+226	308	1798025816908896521	bin/meeting-client	b10952ba10ed1a72
+225	309	1798025816908674563	bin/meeting-server	2b0c527bfe057a2c
