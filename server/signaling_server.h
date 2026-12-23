@@ -44,6 +44,8 @@ private:
   void onSetMuted(const mproto::json& j);
   void onSetCam(const mproto::json& j);
   void onRegDownlink(const mproto::json& j);
+  void onPli(const mproto::json& j);
+  void onSpeakerLevel(const mproto::json& j);
   void onPing(const mproto::json& j);
   void cleanup();
 

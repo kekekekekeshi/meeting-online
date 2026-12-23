@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-#include "common/ring_buffer.h"
+#include "client/media/audio_jitter.h"
 
 namespace mmedia {
 
@@ -22,14 +22,14 @@ public:
   bool start(int rate = 48000, int deviceIndex = -1);
   void stop();
 
-  // 确保某远端源存在并返回其播放缓冲（解码线程向其写入 PCM）。
-  RingBuffer<int16_t>* source(const std::string& id);
+  // 确保某远端源存在并返回其抖动缓冲（解码线程按 RTP 时间戳向其 push PCM）。
+  AudioJitterBuffer* source(const std::string& id);
   void removeSource(const std::string& id);
   int rate() const { return wantRate_; }
 
 private:
   struct Source {
-    RingBuffer<int16_t> buf{48000};  // 约 1 秒
+    AudioJitterBuffer jb{2880, 5760};  // 60ms 起播 / 120ms 上限（48k 采样）
   };
   static void sdlCallback(void* ud, Uint8* stream, int len);
 

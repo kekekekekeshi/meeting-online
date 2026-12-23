@@ -191,6 +191,20 @@ json downlinkAck(bool ok) {
   return j;
 }
 
+json pli(const std::string& fromUser, const std::string& targetUser) {
+  json j = base(type::kPli);
+  j["fromUser"] = fromUser;
+  if (!targetUser.empty()) j["targetUser"] = targetUser;
+  return j;
+}
+
+json speakerLevel(const std::string& userId, int level) {
+  json j = base(type::kSpeakerLevel);
+  j["userId"] = userId;
+  j["level"] = level;
+  return j;
+}
+
 std::string msgType(const json& j) {
   if (!j.is_object() || !j.contains("type")) return std::string();
   return j["type"].get<std::string>();

@@ -128,9 +128,12 @@ int pollFd(sock_t s, int events, int timeoutMs) {
   short ev = 0;
   if (events & POLL_READ) ev |= POLLIN;
   if (events & POLL_WRITE) ev |= POLLOUT;
-  pfd.events = ev;
+  pfd.events = ev | POLLERR;  // 始终监听错误
   const int r = ::poll(&pfd, 1, timeoutMs);
-  if (r <= 0) return r;  // 0=超时, <0=错误
+  if (r < 0) return -1;       // poll 出错
+  if (r == 0) return 0;       // 超时
+  // 对端关闭/错误/无效 → 视为错误（便于及时发现断线）
+  if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) return -1;
   int out = 0;
   if (pfd.revents & POLLIN) out |= POLL_READ;
   if (pfd.revents & POLLOUT) out |= POLL_WRITE;

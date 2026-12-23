@@ -3,6 +3,8 @@
 
 #include <SDL.h>
 
+#include "common/video_layout.h"
+
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
@@ -135,21 +137,62 @@ void AppWindow::connectToServer() {
     std::lock_guard<std::mutex> lk(sigMu_);
     sigQueue_.push_back(m);
   });
+  // Phase 5 体验：断线自动重连（信令层自动重入房间；媒体由 syncMedia() 自动恢复）。
+  client_.enableAutoReconnect(true);
   statusText_ = "连接中 " + host_ + ":" + std::to_string(port_) + " ...";
-  bool ok = client_.connect(host_, port_, userId_, name_, audioSsrc_, videoSsrc_);
+  const bool ok = client_.connect(host_, port_, userId_, name_, audioSsrc_, videoSsrc_);
   connected_ = ok;
   statusText_ = ok ? ("已连接 " + host_ + ":" + std::to_string(port_))
-                   : ("连接失败 " + host_ + ":" + std::to_string(port_));
+                   : ("连接失败（将自动重试） " + host_ + ":" + std::to_string(port_));
   if (ok) {
-    // 启动媒体（上行到 SFU 分配的上行端口）。
-    std::string mediaIp;
-    int uplinkPort = 0;
-    if (client_.helloInfo(mediaIp, uplinkPort) && uplinkPort > 0) {
-      media_.start(mediaIp, uplinkPort, audioSsrc_, videoSsrc_);
-    } else {
-      std::printf("[client] 未获得媒体上行端口，暂不启动媒体\n");
-    }
+    startMediaNow();  // 启动媒体（上行到 SFU 分配的上行端口）
     client_.sendListRooms();
+  }
+}
+
+void AppWindow::startMediaNow() {
+  std::string mediaIp;
+  int uplinkPort = 0;
+  if (!client_.helloInfo(mediaIp, uplinkPort) || uplinkPort <= 0) {
+    std::printf("[client] 未获得媒体上行端口，暂不启动媒体\n");
+    return;
+  }
+  // Phase 5 体验：设备热插拔事件 → 系统聊天消息
+  media_.setDeviceCallback([this](const std::string& info) {
+    mproto::json j;
+    j["type"] = "__device";
+    j["text"] = info;
+    std::lock_guard<std::mutex> lk(sigMu_);
+    sigQueue_.push_back(std::move(j));
+  });
+  if (media_.start(mediaIp, uplinkPort, audioSsrc_, videoSsrc_)) mediaUp_ = true;
+}
+
+void AppWindow::syncMedia() {
+  const long long now = SDL_GetTicks();
+  const bool conn = client_.connected();
+  if (connected_ != conn) {
+    connected_ = conn;  // 后台重连成功/再次断线时同步 UI 状态
+    if (conn) {
+      statusText_ = "已连接 " + host_ + ":" + std::to_string(port_);
+      client_.sendListRooms();  // 重连后刷新房间列表
+    }
+  }
+  if (conn) {
+    if (disconnectedSinceMs_ >= 0) {  // 断线→重连：上行端口可能已变，重启媒体
+      disconnectedSinceMs_ = -1;
+      if (mediaUp_ && media_.active()) media_.stop();
+      mediaUp_ = false;
+    }
+    if (!mediaUp_ && !media_.active()) startMediaNow();
+  } else {
+    if (disconnectedSinceMs_ < 0) {
+      disconnectedSinceMs_ = now;
+    } else if (mediaUp_ && now - disconnectedSinceMs_ > 1500) {
+      // 断线较久（重连未立即恢复）：先停媒体，重连成功后再恢复
+      media_.stop();
+      mediaUp_ = false;
+    }
   }
 }
 
@@ -172,6 +215,15 @@ void AppWindow::handleSignaling(const mproto::json& j) {
   const std::string t = mproto::msgType(j);
   if (t == "__status") {
     statusText_ = j.value("text", std::string());
+    return;
+  }
+  if (t == "__device") {
+    // Phase 5 体验：设备热插拔事件（麦克风/相机断开或恢复）
+    ChatMsg m;
+    m.isSystem = true;
+    m.sender = "系统";
+    m.text = j.value("text", std::string());
+    chat_.push_back(std::move(m));
     return;
   }
   if (t == mproto::type::kRoomList) {
@@ -208,6 +260,7 @@ void AppWindow::handleSignaling(const mproto::json& j) {
       chat_.clear();
       muted_ = false;
       camOff_ = false;
+      speakerLv_.clear();  // 新房间/重连重入：重置活跃说话人状态
       media_.setMuted(false);
       btnMute_.setEnabled(true);
       btnCam_.setEnabled(true);
@@ -242,6 +295,7 @@ void AppWindow::handleSignaling(const mproto::json& j) {
       }
     if (uid != userId_) {
       media_.removeSource(uid);
+      speakerLv_.erase(uid);
       auto vt = videoTex_.find(uid);
       if (vt != videoTex_.end()) {
         SDL_DestroyTexture(vt->second);
@@ -267,10 +321,16 @@ void AppWindow::handleSignaling(const mproto::json& j) {
       it->muted = j.value("muted", false);
       it->camOff = j.value("off", false);
     }
+  } else if (t == mproto::type::kSpeakerLevel) {
+    // Phase 5 体验：某成员音频电平 → 活跃说话人标识
+    const std::string uid = j.value("userId", std::string());
+    if (uid.empty() || uid == userId_) return;
+    speakerLv_[uid] = {j.value("level", 0), static_cast<long long>(SDL_GetTicks())};
   } else if (t == mproto::type::kLeft) {
     inRoom_ = false;
     roomId_.clear();
     roomName_.clear();
+    speakerLv_.clear();
     for (auto& m : members_)
       if (m.userId != userId_) media_.removeSource(m.userId);
     members_.clear();
@@ -314,6 +374,17 @@ void AppWindow::onEvent(SDL_Event& e) {
       if (e.button.y >= listY && idx >= 0 && idx < static_cast<int>(rooms_.size()))
         selectedRoom_ = idx;
     }
+  }
+
+  // Phase 5 体验：F 键切换 聚焦/网格 布局（输入框聚焦时不拦截按键）
+  if (e.type == SDL_KEYDOWN && !activeInput_ && inRoom_ &&
+      e.key.keysym.sym == SDLK_f) {
+    focusMode_ = !focusMode_;
+    ChatMsg m;
+    m.isSystem = true;
+    m.sender = "系统";
+    m.text = focusMode_ ? "布局切换：聚焦（活跃说话人大窗）" : "布局切换：网格";
+    chat_.push_back(std::move(m));
   }
 
   if (activeInput_ && (e.type == SDL_TEXTINPUT || e.type == SDL_KEYDOWN)) {
@@ -503,6 +574,19 @@ SDL_Rect AppWindow::fitRect(const SDL_Rect& tile, int srcW, int srcH) {
   return SDL_Rect{dx, dy, dw, dh};
 }
 
+std::string AppWindow::computeActiveSpeaker(long long nowMs) const {
+  std::string best;
+  int bestLv = 150;  // 阈值：低于此视为未说话（与 av_cli 一致）
+  for (auto& kv : speakerLv_) {
+    if (nowMs - kv.second.second > 1000) continue;  // 只算最近 1 秒
+    if (kv.second.first > bestLv) {
+      bestLv = kv.second.first;
+      best = kv.first;
+    }
+  }
+  return best;
+}
+
 void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
   const int n = static_cast<int>(std::min<size_t>(members_.size(), 9));
   if (n <= 0) {
@@ -511,16 +595,19 @@ void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
                    theme_.textDim);
     return;
   }
-  const int cols = 3;
-  const int rows = (n + cols - 1) / cols;
-  const int gap = 10;
-  const int tw = (areaW - (cols + 1) * gap) / cols;
-  const int th = (areaH - (rows + 1) * gap) / rows;
+  // Phase 5 体验：聚焦模式 → 活跃说话人大窗；否则网格
+  const std::string active = focusMode_ ? computeActiveSpeaker(SDL_GetTicks()) : std::string();
+  int focusIdx = -1;
+  if (!active.empty()) {
+    for (int i = 0; i < n; ++i)
+      if (members_[i].userId == active) {
+        focusIdx = i;
+        break;
+      }
+  }
+  const auto rects = mlayout::computeVideoLayout(n, focusIdx, areaW, areaH);
   for (int i = 0; i < n; ++i) {
-    const int col = i % cols, row = i / cols;
-    const int x = areaX + gap + col * (tw + gap);
-    const int y = areaY + gap + row * (th + gap);
-    const SDL_Rect rc{x, y, tw, th};
+    const SDL_Rect rc{areaX + rects[i].x, areaY + rects[i].y, rects[i].w, rects[i].h};
     fillRect(renderer_, rc, theme_.videoTile);
     const auto& m = members_[i];
     bool hasVideo = false;
@@ -537,10 +624,11 @@ void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
         }
       }
     }
-    drawRect(renderer_, rc, theme_.border);
+    const bool isSpeaker = !active.empty() && m.userId == active;
+    drawRect(renderer_, rc, isSpeaker ? theme_.accent : theme_.border);
     if (!fontOk_) continue;
-    // 名字标签（左下，半透明底）
-    std::string nm = m.displayName + (m.userId == userId_ ? " (我)" : "");
+    // 名字标签（左下，半透明底）；活跃说话人加 ● 标记
+    std::string nm = (isSpeaker ? "● " : "") + m.displayName + (m.userId == userId_ ? " (我)" : "");
     if (m.muted) nm += " [静]";
     const int nw = textWidth(fontSmall_, nm) + 12;
     const SDL_Rect nameBg{rc.x + 6, rc.y + rc.h - 24, nw, 20};
@@ -554,6 +642,15 @@ void AppWindow::renderVideoGrid(int areaX, int areaY, int areaW, int areaH) {
       drawTextLeft(renderer_, fontSmall_, st, rc.x + (rc.w - sw) / 2, rc.y + rc.h / 2 - 8,
                    theme_.textDim);
     }
+  }
+  // 布局提示（网格区右下角）
+  if (fontOk_) {
+    std::string hint = focusMode_ ? "聚焦模式（按 F 切网格）" : "网格布局（按 F 切聚焦）";
+    const int hw = textWidth(fontSmall_, hint) + 14;
+    const SDL_Rect hb{areaX + areaW - hw - 4, areaY + areaH - 26, hw, 22};
+    SDL_SetRenderDrawColor(renderer_, 0, 0, 0, 140);
+    SDL_RenderFillRect(renderer_, &hb);
+    drawTextLeft(renderer_, fontSmall_, hint, hb.x + 7, hb.y + 4, theme_.textDim);
   }
 }
 
@@ -596,7 +693,12 @@ int AppWindow::run() {
       else
         onEvent(e);
     }
+    syncMedia();  // Phase 5 体验：断线重连后自动恢复媒体（须在 drainSignaling 前，
+    // 让重入房间的 setSource 落在重启后的媒体管道上）
     drainSignaling();
+    // Phase 5 体验：每 ~200ms 上送一次本端音频电平（活跃说话人标识）
+    if (inRoom_ && client_.connected() && SDL_GetTicks() % 200 < 20)
+      client_.sendSpeakerLevel(media_.audioLevel());
     applyButtonActions();
     render();
     SDL_Delay(16);  // ~60 FPS

@@ -81,6 +81,10 @@ void Session::handle(const mproto::json& j) {
     onSetCam(j);
   else if (t == mproto::type::kRegDownlink)
     onRegDownlink(j);
+  else if (t == mproto::type::kPli)
+    onPli(j);
+  else if (t == mproto::type::kSpeakerLevel)
+    onSpeakerLevel(j);
 }
 
 void Session::onListRooms() {
@@ -197,6 +201,27 @@ void Session::onRegDownlink(const mproto::json& j) {
   std::printf("[session] user=%s registered downlink %s:%d%s\n", userId_.c_str(), ip.c_str(), port,
               viaTurn ? " (via TURN)" : " (direct)");
   fflush(stdout);
+}
+
+void Session::onPli(const mproto::json& j) {
+  // 接收端请求某发送端的关键帧：转发给该发送端（fromUser=本会话）。
+  const std::string target = j.value("targetUser", std::string());
+  if (target.empty()) return;
+  Session* t = server_->userSession(target);
+  if (t) {
+    t->send(mproto::pli(userId_, ""));
+    std::printf("[pli] user=%s 请求 %s 的关键帧\n", userId_.c_str(), target.c_str());
+    fflush(stdout);
+  }
+}
+
+void Session::onSpeakerLevel(const mproto::json& j) {
+  if (room_.empty()) return;
+  int level = j.value("level", 0);
+  if (level < 0) level = 0;
+  if (level > 1000) level = 1000;
+  // 广播给房间内其他成员（发送端无需收到自己的电平）。
+  server_->broadcastToRoom(room_, mproto::speakerLevel(userId_, level), userId_);
 }
 
 void Session::onPing(const mproto::json& j) {

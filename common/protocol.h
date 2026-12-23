@@ -40,6 +40,10 @@ constexpr char kError[] = "error";           // S->C 错误
 // Phase 4 公网穿透：客户端把选定下行端点（直连或 TURN 中继）登记给 SFU。
 constexpr char kRegDownlink[] = "register-downlink";  // C->S {downlinkIp,downlinkPort,viaTurn}
 constexpr char kDownlinkAck[] = "downlink-ack";       // S->C {ok}
+// Phase 5 弱网：视频关键帧请求（丢包时接收端请求发送端重发 IDR）。
+constexpr char kPli[] = "pli";  // C->S {fromUser,targetUser} / S->C {fromUser}
+// Phase 5 体验：活跃说话人电平（发送端周期上送本端音频 RMS，0-1000）。
+constexpr char kSpeakerLevel[] = "speaker-level";  // C->S {userId,level} / S->room
 }  // namespace type
 
 // ---------------------------------------------------------------------------
@@ -109,6 +113,10 @@ json error(const std::string& code, const std::string& message);
 // 登记下行端点（直连或 TURN 中继）。
 json regDownlink(const std::string& downlinkIp, int downlinkPort, bool viaTurn);
 json downlinkAck(bool ok);
+// 视频关键帧请求（PLI）：接收端→SFU（targetUser=发送端）；SFU 转发给发送端（fromUser=请求方）。
+json pli(const std::string& fromUser, const std::string& targetUser = "");
+// 活跃说话人电平（发送端上送本端音频 RMS，0-1000）。
+json speakerLevel(const std::string& userId, int level);
 
 // 取消息类型字符串（缺失返回 ""）。
 std::string msgType(const json& j);

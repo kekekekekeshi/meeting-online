@@ -7,5 +7,12 @@
 /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/stun-test.dir
 /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/turn-test.dir
 /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/turn-server-cli.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/protocol-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/rtp-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/mix-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/jitter-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/pli-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/bitrate-test.dir
+/Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/layout-test.dir
 /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/edit_cache.dir
 /Users/eashion/WorkBuddy/meeting-online/build/CMakeFiles/rebuild_cache.dir

@@ -2,6 +2,7 @@
 #include "client/media/media_client.h"
 
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 
 #include "common/rtp.h"
@@ -17,6 +18,8 @@ bool MediaClient::start(const std::string& serverMediaIp, int uplinkPort, uint32
   SDL_InitSubSystem(SDL_INIT_AUDIO);  // 确保音频子系统可用（幂等）
   uplinkIp_ = serverMediaIp;
   uplinkPort_ = uplinkPort;
+  camDevice_ = camDevice;
+  forceTestPattern_ = forceTestPattern;
   myAudioSsrc_ = audioSsrc;
   myVideoSsrc_ = videoSsrc;
 
@@ -44,19 +47,23 @@ bool MediaClient::start(const std::string& serverMediaIp, int uplinkPort, uint32
     return false;
   }
   // 视频：优先相机（除非强制测试图案），失败则回退测试图案
-  videoEncOk_ = videoEnc_.init(videoW_, videoH_, videoFps_, 500000);
+  camFailStreak_ = 0;
+  lastCamRetryMs_ = 0;
+  micEmptySinceMs_ = 0;
+  lastMicRetryMs_ = 0;
+  videoEncOk_ = videoEnc_.init(videoW_, videoH_, videoFps_, videoBitrate_.load());
   if (videoEncOk_) {
     bool useCam = !forceTestPattern && videoCap_.start(camDevice, videoW_, videoH_, videoFps_);
     if (useCam) {
-      videoSrc_ = &videoCap_;
+      videoSrc_.store(&videoCap_);
     } else {
       if (!forceTestPattern) std::fprintf(stderr, "[media] 相机不可用，回退测试图案\n");
       testPat_.start(camDevice, videoW_, videoH_, videoFps_);
-      videoSrc_ = &testPat_;
+      videoSrc_.store(&testPat_);
     }
   } else {
     std::fprintf(stderr, "[media] video encoder init failed (将无本机视频)\n");
-    videoSrc_ = nullptr;
+    videoSrc_.store(nullptr);
   }
 
   running_.store(true);
@@ -78,7 +85,7 @@ void MediaClient::stop() {
   playback_.stop();
   videoCap_.stop();
   testPat_.stop();
-  videoSrc_ = nullptr;
+  videoSrc_.store(nullptr);
   if (sock_ != mnet::invalid_sock()) {
     mnet::closeSock(sock_);
     sock_ = mnet::invalid_sock();
@@ -125,6 +132,43 @@ void MediaClient::removeSource(const std::string& userId) {
 void MediaClient::setMuted(bool muted) { muted_.store(muted); }
 void MediaClient::setCamOff(bool off) { camOff_.store(off); }
 
+void MediaClient::requestKeyframe() {
+  // 响应 PLI：重开编码器，下一帧即为带 SPS/PPS 的 IDR（接收端据此重同步）。
+  videoEnc_.forceKeyframe();
+  std::fprintf(stderr, "[pli] 请求关键帧：已强制下一视频帧为 IDR\n");
+}
+
+void MediaClient::setVideoBitrate(int bps) {
+  if (bps < kMinVideoBps) bps = kMinVideoBps;
+  if (bps > kMaxVideoBps) bps = kMaxVideoBps;
+  if (videoBitrate_.load() == bps) return;
+  videoBitrate_.store(bps);
+  videoEnc_.setBitrate(bps);  // 编码器已打开时重配置使其生效
+  std::fprintf(stderr, "[bitrate] 视频码率调整为 %d bps\n", bps);
+}
+
+void MediaClient::autoAdjustVideoBitrate(double capacityRatio) {
+  if (capacityRatio < 0) capacityRatio = 0;
+  if (capacityRatio > 1) capacityRatio = 1;
+  // 在 [minBps, maxBps] 间线性映射容量比 → 目标码率（粗调）
+  const int target = kMinVideoBps +
+                     static_cast<int>(capacityRatio * (kMaxVideoBps - kMinVideoBps));
+  setVideoBitrate(target);
+}
+
+namespace {
+long long nowMsPl() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
+}  // namespace
+
+void MediaClient::deviceNotify(const std::string& info) {
+  std::fprintf(stderr, "[device] %s\n", info.c_str());
+  if (deviceCb_) deviceCb_(info);
+}
+
 bool MediaClient::latestVideo(const std::string& userId, const uint8_t*& y, const uint8_t*& u,
                               const uint8_t*& v, int& yPitch, int& uPitch, int& vPitch, int& w,
                               int& h) {
@@ -154,12 +198,44 @@ void MediaClient::senderAudioLoop() {
   int16_t pcm[OpusStream::kFrame];
   while (running_.load()) {
     const int got = static_cast<int>(audioCap_.buffer().read(pcm, OpusStream::kFrame));
+    const long long nowMs = nowMsPl();
+    // Phase 5 体验：麦克风热插拔——缓冲持续为空=设备判定断开，停止并重连；
+    // 未成功打开（或断开后）则周期尝试打开（覆盖“事后插入麦克风”）。
+    if (audioCap_.active()) {
+      if (got >= OpusStream::kFrame) {
+        micEmptySinceMs_ = 0;
+      } else if (micEmptySinceMs_ == 0) {
+        micEmptySinceMs_ = nowMs;
+      } else if (nowMs - micEmptySinceMs_ > 3000 && nowMs - lastMicRetryMs_ > 3000) {
+        lastMicRetryMs_ = nowMs;
+        micEmptySinceMs_ = 0;
+        audioCap_.stop();
+        if (audioCap_.start(-1, mrtp::kAudioClock))
+          deviceNotify("麦克风已重连");
+        else
+          deviceNotify("麦克风仍不可用，继续重试");
+        continue;
+      }
+    } else if (nowMs - lastMicRetryMs_ > 5000) {
+      lastMicRetryMs_ = nowMs;
+      if (audioCap_.start(-1, mrtp::kAudioClock)) deviceNotify("麦克风已连接");
+    }
     if (got < OpusStream::kFrame) {
       std::this_thread::sleep_for(std::chrono::milliseconds(2));
       continue;
     }
-    if (muted_.load())
+    // Phase 5 体验：本端音频电平（RMS→0..1000），供活跃说话人标识
+    if (muted_.load()) {
+      audioLevel_.store(0);
       for (int i = 0; i < OpusStream::kFrame; ++i) pcm[i] = 0;
+    } else {
+      long long ss = 0;
+      for (int i = 0; i < OpusStream::kFrame; ++i) ss += static_cast<long long>(pcm[i]) * pcm[i];
+      const double rms = std::sqrt(static_cast<double>(ss) / OpusStream::kFrame);
+      int level = static_cast<int>(rms / 32767.0 * 1000.0);
+      if (level > 1000) level = 1000;
+      audioLevel_.store(level);
+    }
     const int n = audioEnc_.encode(pcm, OpusStream::kFrame, payload, sizeof(payload));
     if (n <= 0) continue;
     uint8_t pkt[1400];
@@ -187,11 +263,42 @@ void MediaClient::senderVideoLoop() {
   const int frameIntervalMs = videoFps_ > 0 ? 1000 / videoFps_ : 66;  // 按目标帧率限速
   while (running_.load() && frame && pkt) {
     const auto t0 = std::chrono::steady_clock::now();
-    if (!videoSrc_ || !videoSrc_->active() || camOff_.load()) {
+    IVideoSource* src = videoSrc_.load();
+    if (!src || !src->active() || camOff_.load()) {
       std::this_thread::sleep_for(std::chrono::milliseconds(30));
       continue;
     }
-    if (!videoSrc_->readFrame(frame)) {
+    const long long nowMs = nowMsPl();
+    const bool ok = src->readFrame(frame);
+    if (src == &videoCap_) {
+      // Phase 5 体验：相机热插拔——持续读帧失败=设备判定断开，降级测试图案并周期重探
+      if (!ok) {
+        if (++camFailStreak_ < 30) {  // 约 1 秒（每轮 30ms）
+          std::this_thread::sleep_for(std::chrono::milliseconds(30));
+          continue;
+        }
+        camFailStreak_ = 0;
+        lastCamRetryMs_ = nowMs;
+        videoCap_.stop();
+        testPat_.start(camDevice_, videoW_, videoH_, videoFps_);
+        videoSrc_.store(&testPat_);
+        deviceNotify("相机断开，已切换测试图案视频（将周期重试相机）");
+        continue;
+      }
+      camFailStreak_ = 0;
+    } else if (src == &testPat_ && !forceTestPattern_ && !camOff_.load()) {
+      // Phase 5 体验：相机热插拔（恢复）——回退状态下周期重探相机
+      if (nowMs - lastCamRetryMs_ > 10000) {
+        lastCamRetryMs_ = nowMs;
+        if (videoCap_.start(camDevice_, videoW_, videoH_, videoFps_)) {
+          videoSrc_.store(&videoCap_);
+          camFailStreak_ = 0;
+          deviceNotify("相机已恢复，切回相机视频");
+          continue;
+        }
+      }
+    }
+    if (!ok) {
       std::this_thread::sleep_for(std::chrono::milliseconds(30));
       continue;
     }
@@ -258,11 +365,37 @@ void MediaClient::feedDownlink(const uint8_t* data, std::size_t len) {
     const int frames = audioDec_.decode(data + 12, static_cast<int>(len) - 12, apcm, OpusStream::kFrame);
     if (frames > 0) {
       rxAudioFrames_.fetch_add(1);
-      auto* buf = playback_.source(userId);
-      if (buf) buf->write(apcm, frames);
+      auto* jb = playback_.source(userId);
+      if (jb) jb->push(h.timestamp, apcm, frames);  // 按 RTP 时间戳进抖动缓冲
     }
   } else if (h.payloadType == mrtp::kPtH264) {
     rxVideoPkts_.fetch_add(1);
+    // Phase 5 弱网（PLI）：按 SSRC 跟踪 RTP 序号，检测丢包间隙 → 请求关键帧（带冷却）。
+    {
+      std::lock_guard<std::mutex> lk(ssrcMu_);
+      auto& init = videoSeqInit_[h.ssrc];
+      auto& last = lastVideoSeq_[h.ssrc];
+      if (init) {
+        const int16_t gap = static_cast<int16_t>(static_cast<uint16_t>(h.seq) - last);
+        if (gap > 4) {  // 丢包超阈值
+          const long long now = nowMsPl();
+          auto& lpli = lastPliMs_[h.ssrc];
+          if (now - lpli > 500) {  // 500ms 冷却，避免风暴
+            lpli = now;
+            std::string uid;
+            for (auto& kv : userVideoSsrc_)
+              if (kv.second == h.ssrc) {
+                uid = kv.first;
+                break;
+              }
+            if (!uid.empty() && pliCb_) pliCb_(uid);
+          }
+        }
+      } else {
+        init = true;
+      }
+      last = h.seq;
+    }
     std::shared_ptr<VideoSource> vs;  // 持有副本，防信令线程并发 erase 导致悬垂
     {
       std::lock_guard<std::mutex> lk(ssrcMu_);

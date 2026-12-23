@@ -121,6 +121,35 @@ SFU 架构下媒体恒走 `客户端→SFU→客户端`，无客户端两两打�
 
 > **沙箱/内网说明**：本仓库的联调脚本在单机（127.0.0.1）上验证了「直连」与「TURN 中继」两条下行路径均能端到端解码（SFU 转发到 TURN 中继 → 中继送达客户端）。**真·跨 NAT/公网**需多台不同网络（云主机 + 本地 NAT 后）的机器配合一个公网 SFU(+coturn) 才能验证，沙箱内无法复现；但 STUN/TURN/ICE 协议栈与回退逻辑已按 RFC 实现并通过上述单测与联调。
 
+## 弱网与体验打磨（Phase 5）
+
+### 弱网抗抖动
+- **音频抖动缓冲**（`client/media/audio_jitter`）：按 RTP 时间戳排序、60ms 起播（2880 采样）/ 120ms 上限，短缺口（≤20ms）静音填充，抑制抖动导致的卡顿/爆音。
+- **视频 PLI 关键帧请求**：接收端按 SSRC 检测 RTP 序号跳变（丢包 → 花屏）→ 经信令 `pli` 请求发送端 → 发送端重开编码器使下一帧为带 SPS/PPS 的 IDR，接收端据此重同步（`client/media/video_codec` + `common/protocol`）。
+- **视频自动码率**：`MediaClient::autoAdjustVideoBitrate(容量比)` 在 120kbps~2Mbps 间线性调码率（编码器热切换 `setBitrate`）；预留带宽估计接口，可按探测结果驱动。
+
+### 会议体验
+- **聚焦/网格布局**（`common/video_layout` 纯函数 + GUI 渲染）：按 `F` 键切换。聚焦模式下**活跃说话人**（最近 1s 电平最高且过阈值）占 2/3 大窗、其余成员排右侧竖条并高亮说话者；无人说话时自动回退网格。
+- **断线自动重连（保留会议）**：信令客户端接收线程独占 socket，断线后周期自动重连并**重新加入原房间**；GUI 在重连成功后自动重启媒体管道（上行端口可能已变）并刷新房间列表。
+- **设备热插拔**：相机持续读帧失败→判定断开，自动降级测试图案并每 10s 重探相机（恢复即切回）；麦克风缓冲持续为空→判定断开并周期重连；事件经 `setDeviceCallback` 上报，GUI 以系统消息提示。
+
+### 质量保障
+- **单元测试**（10 个，全部 `RESULT: OK`）：
+```bash
+./build/bin/protocol-test   # 信令消息编解码往返（含中文/转义/未知字段）
+./build/bin/rtp-test        # RTP 头 + H.264 FU-A 分片/重组 字节级一致
+./build/bin/mix-test        # 多路混音 + 软限幅
+./build/bin/jitter-test     # 抖动缓冲：乱序/丢包/时戳回绕
+./build/bin/pli-test        # 强制关键帧后首个访问单元含 IDR
+./build/bin/bitrate-test    # setBitrate 实际输出码率显著变化
+./build/bin/layout-test     # 网格/聚焦布局几何（覆盖窗口边界）
+./build/bin/codec-test      # H.264 编码→RTP 分片→重组→解码 round-trip
+./build/bin/stun-test       # STUN Binding 往返
+./build/bin/turn-test       # TURN allocate+permission+relay
+```
+- **Sanitizer**（可选，CI 冒烟用）：`cmake -S . -B build-asan -DMEETING_SANITIZER=asan`（`ubsan`/`tsan` 同理，依赖未插桩、仅本项目代码插桩）。本机已验证 UBSan 全量单测 + 双端 AV 冒烟通过。
+- **三平台 CI 冒烟**：`tools/ci_smoke.sh [bin_dir] [--with-av]`（单测恒跑；`--with-av` 追加双端 AV 端到端，需真实声卡）；`.github/workflows/ci.yml` 覆盖 macOS/Linux/Windows 三平台 编译+单测。
+
 ## 分阶段交付
 
 | 阶段 | 内容 | 可验证结果 |
@@ -130,7 +159,7 @@ SFU 架构下媒体恒走 `客户端→SFU→客户端`，无客户端两两打�
 | Phase 2 | 多人同时语音（Opus + SFU 转发） | 多人互听 |
 | Phase 3 | 多人同时视频（H.264 + 网格渲染） | 多人同屏画面 + 互听 |
 | Phase 4 | 公网穿透（STUN/TURN 兜底） | 跨 NAT 音视频 + TURN 兜底 |
-| Phase 5 | 弱网/体验/测试/安全打磨 | 抖动缓冲、PLI、单测、CI |
+| Phase 5 | 弱网/体验/质量打磨 | 抖动缓冲+PLI+自动码率、聚焦/活跃说话人、断线重连、设备热插拔、10 项单测+sanitizer+三平台 CI |
 
 ## 授权
 

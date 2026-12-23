@@ -13,6 +13,28 @@ endif()
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
 message(STATUS "Build type : ${CMAKE_BUILD_TYPE}")
 
+# ---------------- Sanitizer（可选；CI 冒烟用） ----------------
+# 用法: cmake -S . -B build-asan -DMEETING_SANITIZER=asan （ubsan/tsan 同理）
+# 注意: sanitizer 需与 FFmpeg/SDL 等依赖的构建方式兼容（依赖本身未插桩，
+#       仅对本项目代码插桩；跨边界调用时报告仍有效）。
+set(MEETING_SANITIZER "none" CACHE STRING "none|asan|ubsan|tsan")
+set_property(CACHE MEETING_SANITIZER PROPERTY STRINGS none asan ubsan tsan)
+# 注意：用 CMake 列表（分号分隔）保证多标志逐个传递
+if(MEETING_SANITIZER STREQUAL "asan")
+  set(MEETING_SAN_FLAGS -fsanitize=address -fno-omit-frame-pointer)
+elseif(MEETING_SANITIZER STREQUAL "ubsan")
+  set(MEETING_SAN_FLAGS -fsanitize=undefined -fno-sanitize-recover=all)
+elseif(MEETING_SANITIZER STREQUAL "tsan")
+  set(MEETING_SAN_FLAGS -fsanitize=thread)
+else()
+  set(MEETING_SAN_FLAGS "")
+endif()
+if(MEETING_SAN_FLAGS)
+  add_compile_options(${MEETING_SAN_FLAGS})
+  add_link_options(${MEETING_SAN_FLAGS})
+  message(STATUS "Sanitizer  : ${MEETING_SANITIZER}")
+endif()
+
 # ---------------- 平台宏 ----------------
 if(APPLE)
   set(PLATFORM_MACOS ON)
@@ -85,6 +107,7 @@ add_executable(meeting-client
   client/signaling_client.cpp
   client/ice_agent.cpp
   client/media/opus_stream.cpp
+  client/media/audio_jitter.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
   client/media/video_codec.cpp
@@ -108,6 +131,7 @@ add_executable(av-cli
   client/signaling_client.cpp
   client/ice_agent.cpp
   client/media/opus_stream.cpp
+  client/media/audio_jitter.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
   client/media/video_codec.cpp
@@ -136,6 +160,43 @@ target_link_libraries(turn-test PRIVATE common)
 # ---------------- turn-server-cli（独立精简 TURN 服务器，供联调/内网） ----------------
 add_executable(turn-server-cli tools/turn_server_cli.cpp)
 target_link_libraries(turn-server-cli PRIVATE common)
+
+# ---------------- Phase 5 单元测试 ----------------
+add_executable(protocol-test tools/protocol_test.cpp)
+target_link_libraries(protocol-test PRIVATE common)
+
+add_executable(rtp-test tools/rtp_test.cpp)
+target_link_libraries(rtp-test PRIVATE common)
+
+# mix-test 依赖 AudioPlayback 所在客户端媒体栈（软限幅在 common，但为与实现一致链接 common 即可）
+add_executable(mix-test tools/mix_test.cpp)
+target_link_libraries(mix-test PRIVATE common)
+
+# jitter-test：音频抖动缓冲单测（纯逻辑，链接 audio_jitter.cpp）
+add_executable(jitter-test tools/jitter_test.cpp client/media/audio_jitter.cpp)
+target_include_directories(jitter-test PRIVATE ${PROJECT_SOURCE_DIR})
+target_link_libraries(jitter-test PRIVATE common)
+
+# pli-test：视频 forceKeyframe（PLI 发送端响应）单测
+add_executable(pli-test
+  tools/pli_test.cpp
+  client/media/video_codec.cpp
+  client/media/test_pattern.cpp)
+target_include_directories(pli-test PRIVATE ${PROJECT_SOURCE_DIR})
+target_link_libraries(pli-test PRIVATE common)
+
+# bitrate-test：视频自动码率（setBitrate 生效）单测
+add_executable(bitrate-test
+  tools/bitrate_test.cpp
+  client/media/video_codec.cpp
+  client/media/test_pattern.cpp)
+target_include_directories(bitrate-test PRIVATE ${PROJECT_SOURCE_DIR})
+target_link_libraries(bitrate-test PRIVATE common)
+
+# layout-test：视频网格/聚焦布局单测（纯函数）
+add_executable(layout-test tools/layout_test.cpp)
+target_include_directories(layout-test PRIVATE ${PROJECT_SOURCE_DIR})
+target_link_libraries(layout-test PRIVATE common)
 
 # ---------------- 编译告警 ----------------
 if(MSVC)

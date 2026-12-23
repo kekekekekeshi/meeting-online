@@ -61,6 +61,12 @@ private:
   void renderVideoGrid(int areaX, int areaY, int areaW, int areaH);
   void renderChat(int x, int y, int w, int h);
   mproto::Participant* findMemberPtr(const std::string& uid);
+  // Phase 5 体验：把媒体管道与信令连接状态保持同步
+  // （断线重连后自动恢复媒体；未连接期间延迟停止，给重连留窗口）。
+  void syncMedia();
+  void startMediaNow();
+  // 活跃说话人：最近 1s 内电平最高且超过阈值的成员（无人说话返回空）。
+  std::string computeActiveSpeaker(long long nowMs) const;
   // 某成员视频 YUV 纹理（按需创建/重建）。
   SDL_Texture* videoTextureFor(const std::string& userId, int w, int h);
   // 等比缩放到 tile 内的目标矩形（letterbox）。
@@ -96,6 +102,13 @@ private:
   std::vector<ChatMsg> chat_;
   bool muted_ = false, camOff_ = false;
   int chatScroll_ = 0;
+
+  // Phase 5 体验：聚焦/网格布局切换 + 活跃说话人（F 键切换）
+  bool focusMode_ = false;  // true=聚焦模式（活跃说话人大窗），false=网格
+  std::map<std::string, std::pair<int, long long>> speakerLv_;  // userId -> {level, 时间戳ms}
+  // Phase 5 体验：媒体连接状态（用于断线重连后自动恢复媒体）
+  bool mediaUp_ = false;
+  long long disconnectedSinceMs_ = -1;  // -1=当前连接中；否则=开始断连的时间戳
 
   // 控件
   Theme theme_;

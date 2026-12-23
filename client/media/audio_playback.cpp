@@ -4,6 +4,8 @@
 #include <cstdio>
 #include <cstdlib>
 
+#include "common/audio_mix.h"
+
 namespace mmedia {
 
 AudioPlayback::~AudioPlayback() { stop(); }
@@ -16,23 +18,19 @@ void AudioPlayback::sdlCallback(void* ud, Uint8* stream, int len) {
   std::lock_guard<std::mutex> lk(self->mu_);
   for (int i = 0; i < n; ++i) out[i] = 0;
   for (auto& kv : self->sources_) {
-    const int got = static_cast<int>(kv.second.buf.read(self->scratch_.data(), n));
+    // 从抖动缓冲按时间戳顺序取帧（吸收乱序/抖动），再软限幅混音
+    const int got = kv.second.jb.pop(self->scratch_.data(), n);
     for (int i = 0; i < got; ++i) {
-      int32_t s = static_cast<int32_t>(out[i]) + self->scratch_[i];
-      if (s > 32767)
-        s = 32767;
-      else if (s < -32768)
-        s = -32768;
-      out[i] = static_cast<int16_t>(s);
+      out[i] = mmedia::softLimit(static_cast<int32_t>(out[i]) + self->scratch_[i]);
     }
   }
 }
 
-RingBuffer<int16_t>* AudioPlayback::source(const std::string& id) {
+AudioJitterBuffer* AudioPlayback::source(const std::string& id) {
   std::lock_guard<std::mutex> lk(mu_);
   auto it = sources_.find(id);
   if (it == sources_.end()) it = sources_.try_emplace(id).first;  // 原地默认构造
-  return &it->second.buf;
+  return &it->second.jb;
 }
 
 void AudioPlayback::removeSource(const std::string& id) {

@@ -68,13 +68,16 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
     std::fprintf(stderr, "[video] open device '%s' failed: %s\n", filename.c_str(), eb);
     return false;
   }
+  // 注：open 成功后的任一失败都须 stop() 收尾，释放 ifmt_（热插拔重探会反复走到这里）
   if (avformat_find_stream_info(ifmt_, nullptr) < 0) {
     std::fprintf(stderr, "[video] find_stream_info failed\n");
+    stop();
     return false;
   }
   videoStream_ = av_find_best_stream(ifmt_, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
   if (videoStream_ < 0) {
     std::fprintf(stderr, "[video] no video stream\n");
+    stop();
     return false;
   }
   const AVStream* st = ifmt_->streams[videoStream_];
@@ -90,10 +93,14 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
     decCodec = avcodec_find_decoder_by_name("rawvideo");
   if (!decCodec) {
     std::fprintf(stderr, "[video] no decoder for raw source\n");
+    stop();
     return false;
   }
   dec_ = avcodec_alloc_context3(decCodec);
-  if (!dec_) return false;
+  if (!dec_) {
+    stop();
+    return false;
+  }
   if (cid == AV_CODEC_ID_NONE) {
     dec_->pix_fmt = (AVPixelFormat)srcFmt_;
     dec_->width = srcW_;
@@ -101,15 +108,22 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
   }
   if (avcodec_open2(dec_, decCodec, nullptr) < 0) {
     std::fprintf(stderr, "[video] decoder open failed\n");
+    stop();
     return false;
   }
   srcFrame_ = av_frame_alloc();
   convFrame_ = av_frame_alloc();
-  if (!srcFrame_ || !convFrame_) return false;
+  if (!srcFrame_ || !convFrame_) {
+    stop();
+    return false;
+  }
   convFrame_->width = width_;
   convFrame_->height = height_;
   convFrame_->format = AV_PIX_FMT_YUV420P;
-  if (av_frame_get_buffer(convFrame_, 0) < 0) return false;
+  if (av_frame_get_buffer(convFrame_, 0) < 0) {
+    stop();
+    return false;
+  }
 
   active_ = true;
   std::printf("[video] capture ok: %dx%d fmt=%d src=%dx%d@%d\n", width_, height_, srcFmt_, srcW_,
