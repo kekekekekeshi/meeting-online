@@ -5,6 +5,8 @@
 #include <cstdio>
 #include <vector>
 
+#include "common/stun.h"
+
 namespace mserver {
 
 ServerMedia::~ServerMedia() {
@@ -78,6 +80,25 @@ int ServerMedia::uplinkPort(const std::string& userId) {
   return it == eps_.end() ? 0 : it->second.uplinkPort;
 }
 
+void ServerMedia::registerDownlink(const std::string& userId, const std::string& ip, int port) {
+  std::lock_guard<std::mutex> lk(mu_);
+  auto it = eps_.find(userId);
+  if (it == eps_.end()) return;
+  if (ip.empty()) {
+    it->second.regValid = false;  // 清除覆盖，回退到学习值
+    it->second.regIp.clear();
+    it->second.regPort = 0;
+  } else {
+    it->second.regIp = ip;
+    it->second.regPort = port;
+    it->second.regValid = true;
+  }
+  std::printf("[media] downlink reg for %s = %s:%d%s\n", userId.c_str(),
+              ip.empty() ? "(cleared)" : ip.c_str(), port,
+              ip.empty() ? "" : (it->second.regValid ? " (registered)" : ""));
+  fflush(stdout);
+}
+
 void ServerMedia::readerLoop(const std::string& userId) {
   uint8_t buf[2048];
   while (true) {
@@ -92,6 +113,11 @@ void ServerMedia::readerLoop(const std::string& userId) {
     int fromPort = 0;
     const int n = mnet::recvFrom(sock, buf, sizeof(buf), 500, &fromIp, &fromPort);
     if (n > 0) {
+      // SFU 兼任 STUN 服务器：若是 Binding 请求，则应答（供客户端探测"SFU 能否直达我"）。
+      if (mstun::isStunMessage(buf, static_cast<std::size_t>(n))) {
+        handleStun(sock, buf, n, fromIp, fromPort);
+        continue;
+      }
       // 学习/更新该成员的下行端点（上行包源地址）。
       std::lock_guard<std::mutex> lk(mu_);
       auto it = eps_.find(userId);
@@ -124,7 +150,13 @@ void ServerMedia::forward(const std::string& fromUser, const uint8_t* data, std:
     {
       std::lock_guard<std::mutex> lk(mu_);
       auto it = eps_.find(m.userId);
-      if (it != eps_.end() && it->second.downValid) {
+      if (it == eps_.end()) continue;
+      // 优先用客户端登记的下行端点（直连/TURN 中继），否则用从上行源学习到的地址。
+      if (it->second.regValid) {
+        dip = it->second.regIp;
+        dport = it->second.regPort;
+        valid = true;
+      } else if (it->second.downValid) {
         dip = it->second.downIp;
         dport = it->second.downPort;
         valid = true;
@@ -133,6 +165,13 @@ void ServerMedia::forward(const std::string& fromUser, const uint8_t* data, std:
     if (!valid) continue;
     if (mnet::sendTo(sendSock, data, len, dip, dport)) totalForwarded_.fetch_add(1);
   }
+}
+
+void ServerMedia::handleStun(mnet::sock_t sock, const uint8_t* data, int len, const std::string& fromIp,
+                             int fromPort) {
+  if (mstun::msgType(data) != mstun::kBindingRequest) return;
+  auto resp = mstun::makeBindingSuccess(data, fromIp, fromPort);
+  if (!resp.empty()) mnet::sendTo(sock, resp.data(), resp.size(), fromIp, fromPort);
 }
 
 }  // namespace mserver

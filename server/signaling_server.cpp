@@ -46,7 +46,7 @@ void Session::run() {
   server_->registerUser(userId_, this);
   server_->setSsrc(userId_, audioSsrc, videoSsrc);
   const int uplinkPort = server_->media().startUplink(userId_);
-  send(mproto::helloAck(server_->mediaAnnounceIpRef(), uplinkPort));
+  send(mproto::helloAck(server_->mediaAnnounceIpRef(), uplinkPort, server_->turnParams()));
   std::printf("[session] hello user=%s name=%s audioSsrc=%u videoSsrc=%u uplink=%d\n", userId_.c_str(),
               displayName_.c_str(), audioSsrc, videoSsrc, uplinkPort);
   fflush(stdout);
@@ -79,6 +79,8 @@ void Session::handle(const mproto::json& j) {
     onSetMuted(j);
   else if (t == mproto::type::kSetCam)
     onSetCam(j);
+  else if (t == mproto::type::kRegDownlink)
+    onRegDownlink(j);
 }
 
 void Session::onListRooms() {
@@ -180,6 +182,21 @@ void Session::onSetCam(const mproto::json& j) {
       break;
     }
   server_->broadcastToRoom(room_, mproto::state(room_, userId_, muted, off), userId_);
+}
+
+void Session::onRegDownlink(const mproto::json& j) {
+  const std::string ip = j.value("downlinkIp", std::string());
+  const int port = j.value("downlinkPort", 0);
+  const bool viaTurn = j.value("viaTurn", false);
+  if (ip.empty() || port <= 0) {
+    send(mproto::downlinkAck(false));
+    return;
+  }
+  server_->media().registerDownlink(userId_, ip, port);
+  send(mproto::downlinkAck(true));
+  std::printf("[session] user=%s registered downlink %s:%d%s\n", userId_.c_str(), ip.c_str(), port,
+              viaTurn ? " (via TURN)" : " (direct)");
+  fflush(stdout);
 }
 
 void Session::onPing(const mproto::json& j) {

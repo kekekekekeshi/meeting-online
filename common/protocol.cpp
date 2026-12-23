@@ -64,14 +64,18 @@ json hello(const std::string& userId, const std::string& displayName, uint32_t a
   j["videoSsrc"] = videoSsrc;
   return j;
 }
-json helloAck(const std::string& serverMediaIp, int uplinkPort,
-              const std::vector<std::string>& turnUrls) {
+json helloAck(const std::string& serverMediaIp, int uplinkPort, const TurnParams& turn) {
   json j = base(type::kHelloAck);
   j["serverMediaIp"] = serverMediaIp;
   j["uplinkPort"] = uplinkPort;
-  json t = json::array();
-  for (auto& u : turnUrls) t.push_back(u);
-  j["turnUrls"] = t;
+  if (turn.enabled()) {
+    j["turnServer"] = turn.turnServer;
+    j["turnPort"] = turn.turnPort;
+    j["turnUsername"] = turn.username;
+    j["turnRealm"] = turn.realm;
+    j["turnNonce"] = turn.nonce;
+    j["turnPassword"] = turn.password;
+  }
   return j;
 }
 json createRoom(const std::string& name, int maxUsers) {
@@ -171,6 +175,19 @@ json error(const std::string& code, const std::string& message) {
   json j = base(type::kError);
   j["code"] = code;
   j["message"] = message;
+  return j;
+}
+
+json regDownlink(const std::string& downlinkIp, int downlinkPort, bool viaTurn) {
+  json j = base(type::kRegDownlink);
+  j["downlinkIp"] = downlinkIp;
+  j["downlinkPort"] = downlinkPort;
+  j["viaTurn"] = viaTurn;
+  return j;
+}
+json downlinkAck(bool ok) {
+  json j = base(type::kDownlinkAck);
+  j["ok"] = ok;
   return j;
 }
 

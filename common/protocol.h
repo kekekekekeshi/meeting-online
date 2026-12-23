@@ -37,6 +37,9 @@ constexpr char kState[] = "state";           // S->room 某成员状态变化
 constexpr char kPing[] = "ping";             // C->S 心跳
 constexpr char kPong[] = "pong";             // S->C
 constexpr char kError[] = "error";           // S->C 错误
+// Phase 4 公网穿透：客户端把选定下行端点（直连或 TURN 中继）登记给 SFU。
+constexpr char kRegDownlink[] = "register-downlink";  // C->S {downlinkIp,downlinkPort,viaTurn}
+constexpr char kDownlinkAck[] = "downlink-ack";       // S->C {ok}
 }  // namespace type
 
 // ---------------------------------------------------------------------------
@@ -67,11 +70,23 @@ struct RoomInfo {
 // ---------------------------------------------------------------------------
 // 消息构造（返回 JSON）
 // ---------------------------------------------------------------------------
+// TURN 长期凭据参数（SFU 经 hello-ack 下发，供严格防火墙客户端申请中继）。
+struct TurnParams {
+  std::string turnServer;  // TURN 服务器地址
+  int turnPort = 3478;
+  std::string username;  // 长期用户名
+  std::string realm;
+  std::string nonce;
+  std::string password;
+  bool enabled() const { return !turnServer.empty() && turnPort > 0; }
+};
+
 // hello 携带本端媒体 SSRC（音频/视频各一个随机 32 位值）。
 json hello(const std::string& userId, const std::string& displayName,
            uint32_t audioSsrc = 0, uint32_t videoSsrc = 0);
+// hello-ack 下发媒体上行端点 + 可选 TURN 参数。
 json helloAck(const std::string& serverMediaIp, int uplinkPort,
-              const std::vector<std::string>& turnUrls = {});
+              const TurnParams& turn = TurnParams{});
 json createRoom(const std::string& name, int maxUsers);
 json createRoomAck(const std::string& roomId, bool ok, const std::string& msg = "");
 json listRooms();
@@ -91,6 +106,9 @@ json state(const std::string& roomId, const std::string& userId, bool muted, boo
 json ping(long long ts);
 json pong(long long ts);
 json error(const std::string& code, const std::string& message);
+// 登记下行端点（直连或 TURN 中继）。
+json regDownlink(const std::string& downlinkIp, int downlinkPort, bool viaTurn);
+json downlinkAck(bool ok);
 
 // 取消息类型字符串（缺失返回 ""）。
 std::string msgType(const json& j);

@@ -43,6 +43,7 @@ private:
   void onChat(const mproto::json& j);
   void onSetMuted(const mproto::json& j);
   void onSetCam(const mproto::json& j);
+  void onRegDownlink(const mproto::json& j);
   void onPing(const mproto::json& j);
   void cleanup();
 
@@ -63,6 +64,9 @@ public:
   bool start(const std::string& listenIp, int port, const std::string& mediaAnnounceIp = "127.0.0.1");
   void stop();
   bool running() const { return running_.load(); }
+  // 配置 TURN 参数（经 hello-ack 下发给客户端，Phase 4）。
+  void setTurnParams(const mproto::TurnParams& tp) { turn_ = tp; }
+  const mproto::TurnParams& turnParams() const { return turn_; }
 
   RoomManager& rooms() { return rooms_; }
   ServerMedia& media() { return media_; }
@@ -91,6 +95,7 @@ private:
   RoomManager& rooms_;
   ServerMedia media_;
   std::string mediaAnnounceIp_ = "127.0.0.1";
+  mproto::TurnParams turn_;
   mnet::sock_t listenSock_ = mnet::invalid_sock();
   int port_ = 0;
   std::atomic<bool> running_{false};

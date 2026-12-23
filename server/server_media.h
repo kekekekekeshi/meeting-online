@@ -27,20 +27,31 @@ public:
   int startUplink(const std::string& userId);
   void stopUplink(const std::string& userId);
   int uplinkPort(const std::string& userId);
+  // 客户端登记下行端点覆盖（直连地址或 TURN 中继地址）。设置后 forward 优先使用它。
+  // ip 为空表示清除覆盖（回退到从上行源学习的地址）。
+  void registerDownlink(const std::string& userId, const std::string& ip, int port);
 
 private:
   struct Endpoint {
     mnet::sock_t sock = mnet::invalid_sock();
     int uplinkPort = 0;
+    // 从上行包源地址学习到的下行端点（默认路径，多数 NAT 可达）。
     std::string downIp;
     int downPort = 0;
     bool downValid = false;
+    // 客户端显式登记的下行端点（直连/TURN 中继）；有效时优先于学习值。
+    std::string regIp;
+    int regPort = 0;
+    bool regValid = false;
     std::thread reader;
     std::atomic<bool> active{false};
   };
 
   void readerLoop(const std::string& userId);
   void forward(const std::string& fromUser, const uint8_t* data, std::size_t len, mnet::sock_t sendSock);
+  // 处理本端上行 socket 上的 STUN Binding 请求（SFU 兼任 STUN 服务器，供客户端探测可达性）。
+  void handleStun(mnet::sock_t sock, const uint8_t* data, int len, const std::string& fromIp,
+                  int fromPort);
 
   mserver::RoomManager& rooms_;
   std::function<std::string(const std::string&)> roomOf_;

@@ -3,6 +3,7 @@
 // 运行 --duration 秒后打印收发统计，用于端到端验证“多人同时语音”链路。
 // 用法:
 //   av-cli --server ip:port --user <id> [--name <名>] [--room r1] [--duration 6] [--nomedia]
+#include "client/ice_agent.h"
 #include "client/media/media_client.h"
 #include "client/signaling_client.h"
 #include "common/protocol.h"
@@ -21,6 +22,7 @@ struct Args {
   int duration = 6;
   bool nomedia = false;
   bool testpattern = false;  // 强制用测试图案（跳过相机，便于无相机环境验证）
+  bool forceTurn = false;    // Phase 4：跳过直连，强制走 TURN 中继下行（需服务器启用 TURN）
 };
 }  // namespace
 
@@ -42,6 +44,7 @@ int main(int argc, char** argv) {
     else if (s.rfind("--duration=", 0) == 0) a.duration = std::atoi(s.c_str() + 11);
     else if (s == "--nomedia") a.nomedia = true;
     else if (s == "--testpattern") a.testpattern = true;
+    else if (s == "--force-turn") a.forceTurn = true;
   }
   if (a.user.empty()) a.user = "avuser";
   if (a.name.empty()) a.name = a.user;
@@ -61,6 +64,7 @@ int main(int argc, char** argv) {
 
   mclient::SignalingClient client;
   mmedia::MediaClient media;
+  mclient::IceAgent ice;
   std::atomic<bool> joined{false};
   int memberCount = 0;
   client.onMessage([&](const mproto::json& j) {
@@ -105,8 +109,12 @@ int main(int argc, char** argv) {
     std::string mediaIp;
     int uplinkPort = 0;
     if (client.helloInfo(mediaIp, uplinkPort) && uplinkPort > 0) {
-      if (!media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc, "0", a.testpattern))
+      if (media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc, "0", a.testpattern)) {
+        // Phase 4：ICE agent 探测直连，不可达则回退 TURN 中继下行。
+        ice.run(media, client, mediaIp, uplinkPort, a.forceTurn);
+      } else {
         std::printf("[%s] 媒体启动失败（将仅信令）\n", a.user.c_str());
+      }
     } else {
       std::printf("[%s] 无上行端口，媒体未启动\n", a.user.c_str());
     }
@@ -123,7 +131,9 @@ int main(int argc, char** argv) {
     std::printf("  上行视频RTP包数 = %lld\n", media.sentVideoPackets());
     std::printf("  下行解码音频帧数 = %lld  (>0 表示收到并解码了远端语音)\n", media.rxAudioFrames());
     std::printf("  下行解码视频帧数 = %lld  (>0 表示收到并解码了远端视频)\n", media.rxVideoFrames());
+    std::printf("  ICE 下行模式 = %s\n", ice.mode().c_str());
   }
+  ice.stop();
   media.stop();
   client.disconnect();
   std::printf("[%s] done.\n", a.user.c_str());

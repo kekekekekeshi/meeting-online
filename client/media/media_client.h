@@ -56,6 +56,10 @@ public:
   bool latestVideo(const std::string& userId, const uint8_t*& y, const uint8_t*& u,
                    const uint8_t*& v, int& yPitch, int& uPitch, int& vPitch, int& w, int& h);
 
+  // 喂入一个下行 RTP 包做解码（音频/视频）。媒体接收线程（直连模式）或
+  // ICE agent 的 TURN 接收线程（TURN 模式）调用；下行只走其中一路，互斥。
+  void feedDownlink(const uint8_t* data, std::size_t len);
+
 private:
   struct VideoSource {
     VideoSource() { latest = av_frame_alloc(); }  // 必须分配，否则 move_ref 到空指针会段错误

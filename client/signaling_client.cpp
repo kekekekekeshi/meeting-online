@@ -41,6 +41,7 @@ bool SignalingClient::connect(const std::string& host, int port, const std::stri
     helloAcked_ = false;
     helloServerMediaIp_.clear();
     helloUplinkPort_ = 0;
+    turnParams_ = mproto::TurnParams{};
   }
   // 发送 hello（携带本端媒体 SSRC）。
   if (!sendRaw(mproto::hello(userId, displayName, audioSsrc_, videoSsrc_))) {
@@ -88,6 +89,9 @@ void SignalingClient::sendChat(const std::string& roomId, const std::string& tex
 }
 void SignalingClient::sendSetMuted(bool muted) { sendRaw(mproto::setMuted(muted)); }
 void SignalingClient::sendSetCam(bool off) { sendRaw(mproto::setCam(off)); }
+void SignalingClient::sendRegDownlink(const std::string& downlinkIp, int downlinkPort, bool viaTurn) {
+  sendRaw(mproto::regDownlink(downlinkIp, downlinkPort, viaTurn));
+}
 
 bool SignalingClient::helloInfo(std::string& serverMediaIp, int& uplinkPort) {
   std::lock_guard<std::mutex> lk(helloMu_);
@@ -116,6 +120,16 @@ void SignalingClient::recvLoop() {
         helloServerMediaIp_ = j.value("serverMediaIp", std::string());
         helloUplinkPort_ = j.value("uplinkPort", 0);
         helloAcked_ = true;
+        mproto::TurnParams tp;
+        if (j.contains("turnServer")) {
+          tp.turnServer = j.value("turnServer", std::string());
+          tp.turnPort = j.value("turnPort", 3478);
+          tp.username = j.value("turnUsername", std::string());
+          tp.realm = j.value("turnRealm", std::string());
+          tp.nonce = j.value("turnNonce", std::string());
+          tp.password = j.value("turnPassword", std::string());
+        }
+        turnParams_ = tp;
       }
       helloCv_.notify_all();
       continue;

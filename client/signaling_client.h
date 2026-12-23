@@ -31,6 +31,8 @@ public:
   const std::string& userId() const { return userId_; }
   // hello-ack 携带的媒体端点（连接成功后读取）。
   bool helloInfo(std::string& serverMediaIp, int& uplinkPort);
+  // hello-ack 携带的 TURN 参数（Phase 4；无则 enabled()==false）。
+  const mproto::TurnParams& turnParams() const { return turnParams_; }
 
   void sendCreateRoom(const std::string& name, int maxUsers);
   void sendListRooms();
@@ -39,6 +41,8 @@ public:
   void sendChat(const std::string& roomId, const std::string& text);
   void sendSetMuted(bool muted);
   void sendSetCam(bool off);
+  // 登记下行端点（直连/TURN 中继）给 SFU（Phase 4）。
+  void sendRegDownlink(const std::string& downlinkIp, int downlinkPort, bool viaTurn);
 
   void onMessage(MsgCallback cb) { msgCb_ = std::move(cb); }
   void onStatus(StatusCallback cb) { statusCb_ = std::move(cb); }
@@ -62,6 +66,7 @@ private:
   bool helloAcked_ = false;
   std::string helloServerMediaIp_;
   int helloUplinkPort_ = 0;
+  mproto::TurnParams turnParams_;
   MsgCallback msgCb_;
   StatusCallback statusCb_;
   std::string userId_;

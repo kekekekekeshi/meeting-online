@@ -232,50 +232,56 @@ void MediaClient::senderVideoLoop() {
 // 接收（音频 + 视频）
 // ---------------------------------------------------------------------------
 void MediaClient::receiverLoop() {
-  int16_t apcm[OpusStream::kFrame];
   while (running_.load()) {
     std::string fromIp;
     int fromPort = 0;
     const int n = mnet::recvFrom(sock_, rxbuf_, sizeof(rxbuf_), 300, &fromIp, &fromPort);
     if (n <= 0) continue;
-    mrtp::Header h;
-    if (!mrtp::Header::unpack(rxbuf_, static_cast<size_t>(n), h)) continue;
+    feedDownlink(rxbuf_, static_cast<std::size_t>(n));
+  }
+}
 
-    if (h.payloadType == mrtp::kPtOpus) {
-      std::string userId;
-      {
-        std::lock_guard<std::mutex> lk(ssrcMu_);
-        auto it = audioSsrcToUser_.find(h.ssrc);
-        if (it == audioSsrcToUser_.end()) continue;
-        userId = it->second;
+// 喂入一个下行 RTP 包做解码（直连/TURN 共用路径）。
+void MediaClient::feedDownlink(const uint8_t* data, std::size_t len) {
+  int16_t apcm[OpusStream::kFrame];
+  mrtp::Header h;
+  if (!mrtp::Header::unpack(data, len, h)) return;
+
+  if (h.payloadType == mrtp::kPtOpus) {
+    std::string userId;
+    {
+      std::lock_guard<std::mutex> lk(ssrcMu_);
+      auto it = audioSsrcToUser_.find(h.ssrc);
+      if (it == audioSsrcToUser_.end()) return;
+      userId = it->second;
+    }
+    const int frames = audioDec_.decode(data + 12, static_cast<int>(len) - 12, apcm, OpusStream::kFrame);
+    if (frames > 0) {
+      rxAudioFrames_.fetch_add(1);
+      auto* buf = playback_.source(userId);
+      if (buf) buf->write(apcm, frames);
+    }
+  } else if (h.payloadType == mrtp::kPtH264) {
+    rxVideoPkts_.fetch_add(1);
+    std::shared_ptr<VideoSource> vs;  // 持有副本，防信令线程并发 erase 导致悬垂
+    {
+      std::lock_guard<std::mutex> lk(ssrcMu_);
+      auto it = videoSources_.find(h.ssrc);
+      if (it == videoSources_.end()) {
+        rxVideoUnknownSsrc_.fetch_add(1);
+        return;
       }
-      const int frames = audioDec_.decode(rxbuf_ + 12, n - 12, apcm, OpusStream::kFrame);
-      if (frames > 0) {
-        rxAudioFrames_.fetch_add(1);
-        auto* buf = playback_.source(userId);
-        if (buf) buf->write(apcm, frames);
-      }
-    } else if (h.payloadType == mrtp::kPtH264) {
-      rxVideoPkts_.fetch_add(1);
-      std::shared_ptr<VideoSource> vs;  // 持有副本，防信令线程并发 erase 导致悬垂
-      {
-        std::lock_guard<std::mutex> lk(ssrcMu_);
-        auto it = videoSources_.find(h.ssrc);
-        if (it == videoSources_.end()) {
-          rxVideoUnknownSsrc_.fetch_add(1);
-          continue;
-        }
-        vs = it->second;  // 拷贝 shared_ptr，引用计数 +1
-        if (!vs->decInited) continue;
-      }
-      std::vector<uint8_t> aunit;
-      if (vs->reasm.feed(rxbuf_ + 12, static_cast<size_t>(n) - 12, h.marker, aunit)) {
+      vs = it->second;  // 拷贝 shared_ptr，引用计数 +1
+      if (!vs->decInited) return;
+    }
+    std::vector<uint8_t> aunit;
+    if (vs->reasm.feed(data + 12, len - 12, h.marker, aunit)) {
         rxVideoAUnits_.fetch_add(1);
         if (!aunit.empty()) {
           // 晚加入者：首个 IDR 之前的 P 帧缺 SPS/PPS，不送解码器（避免 non-existing PPS 报错）。
           // 编码器 repeat-headers=1 保证每个 IDR 自带 SPS/PPS，拿到首个 IDR 即可干净起解。
           if (!vs->gotKey) {
-            if (!mh264::hasIdrNalu(aunit.data(), aunit.size())) continue;
+            if (!mh264::hasIdrNalu(aunit.data(), aunit.size())) return;
             vs->gotKey = true;
           }
           AVPacket pkt;
@@ -298,7 +304,6 @@ void MediaClient::receiverLoop() {
                      rxVideoFrames_.load());
       }
     }
-  }
 }
 
 }  // namespace mmedia

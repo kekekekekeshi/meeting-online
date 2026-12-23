@@ -50,6 +50,9 @@ add_library(common STATIC
   common/rtp.cpp
   common/h264_rtp.cpp
   common/text_font.cpp
+  common/stun.cpp
+  common/turn_client.cpp
+  common/md5.cpp
 )
 target_include_directories(common PUBLIC ${PROJECT_SOURCE_DIR})
 target_compile_definitions(common PUBLIC
@@ -80,6 +83,7 @@ target_link_libraries(meeting-server PRIVATE common)
 add_executable(meeting-client
   client/main.cpp
   client/signaling_client.cpp
+  client/ice_agent.cpp
   client/media/opus_stream.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
@@ -102,6 +106,7 @@ target_link_libraries(sig-cli PRIVATE common)
 add_executable(av-cli
   tools/av_cli.cpp
   client/signaling_client.cpp
+  client/ice_agent.cpp
   client/media/opus_stream.cpp
   client/media/audio_capture.cpp
   client/media/audio_playback.cpp
@@ -119,6 +124,18 @@ add_executable(codec-test
   client/media/test_pattern.cpp
 )
 target_link_libraries(codec-test PRIVATE common)
+
+# ---------------- stun-test（STUN 往返单测） ----------------
+add_executable(stun-test tools/stun_test.cpp)
+target_link_libraries(stun-test PRIVATE common)
+
+# ---------------- turn-test（TURN 中继往返单测） ----------------
+add_executable(turn-test tools/turn_test.cpp)
+target_link_libraries(turn-test PRIVATE common)
+
+# ---------------- turn-server-cli（独立精简 TURN 服务器，供联调/内网） ----------------
+add_executable(turn-server-cli tools/turn_server_cli.cpp)
+target_link_libraries(turn-server-cli PRIVATE common)
 
 # ---------------- 编译告警 ----------------
 if(MSVC)

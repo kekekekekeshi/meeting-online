@@ -33,6 +33,13 @@ void parseListen(const std::string& s, std::string& ip, int& port) {
 int main(int argc, char** argv) {
   std::string listen = "0.0.0.0:8000";
   std::string mediaIp;  // 空 => 自动（listen IP 非 0.0.0.0 则用它，否则 127.0.0.1）
+  // Phase 4：TURN 参数（--turn-server 非空则下发给客户端）。
+  mproto::TurnParams turn;
+  turn.turnPort = 3478;
+  turn.username = "user1";
+  turn.realm = "testrealm";
+  turn.nonce = "nonce123";
+  turn.password = "secret";
   for (int i = 1; i < argc; ++i) {
     if (std::strcmp(argv[i], "--listen") == 0 && i + 1 < argc)
       listen = argv[++i];
@@ -42,6 +49,22 @@ int main(int argc, char** argv) {
       mediaIp = argv[++i];
     else if (std::strncmp(argv[i], "--media-ip=", 11) == 0)
       mediaIp = argv[i] + 11;
+    else if (std::strcmp(argv[i], "--turn-server") == 0 && i + 1 < argc)
+      turn.turnServer = argv[++i];
+    else if (std::strncmp(argv[i], "--turn-server=", 14) == 0)
+      turn.turnServer = argv[i] + 14;
+    else if (std::strcmp(argv[i], "--turn-port") == 0 && i + 1 < argc)
+      turn.turnPort = std::atoi(argv[++i]);
+    else if (std::strncmp(argv[i], "--turn-port=", 12) == 0)
+      turn.turnPort = std::atoi(argv[i] + 12);
+    else if (std::strcmp(argv[i], "--turn-username") == 0 && i + 1 < argc)
+      turn.username = argv[++i];
+    else if (std::strcmp(argv[i], "--turn-realm") == 0 && i + 1 < argc)
+      turn.realm = argv[++i];
+    else if (std::strcmp(argv[i], "--turn-nonce") == 0 && i + 1 < argc)
+      turn.nonce = argv[++i];
+    else if (std::strcmp(argv[i], "--turn-password") == 0 && i + 1 < argc)
+      turn.password = argv[++i];
   }
 
   std::printf("%s\n", meeting::dependencyReport().c_str());
@@ -57,6 +80,14 @@ int main(int argc, char** argv) {
   int port = 0;
   parseListen(listen, ip, port);
   if (mediaIp.empty()) mediaIp = (ip == "0.0.0.0") ? "127.0.0.1" : ip;
+  server.setTurnParams(turn);
+  if (!turn.enabled()) {
+    std::printf("[server] TURN disabled (未指定 --turn-server)；仅支持直连下行\n");
+  } else {
+    std::printf("[server] TURN: %s:%d realm=%s user=%s\n", turn.turnServer.c_str(), turn.turnPort,
+                turn.realm.c_str(), turn.username.c_str());
+  }
+  fflush(stdout);
   if (!server.start(ip, port, mediaIp)) {
     std::fprintf(stderr, "failed to start signaling server on %s:%d\n", ip.c_str(), port);
     return 1;
