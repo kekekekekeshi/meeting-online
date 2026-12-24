@@ -3,6 +3,7 @@
 
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 
 #include "common/audio_mix.h"
 
@@ -24,6 +25,13 @@ void AudioPlayback::sdlCallback(void* ud, Uint8* stream, int len) {
       out[i] = mmedia::softLimit(static_cast<int32_t>(out[i]) + self->scratch_[i]);
     }
   }
+  // 诊断统计（音频线程写，主线程读）
+  self->cbCount_.fetch_add(1, std::memory_order_relaxed);
+  self->samplesOut_.fetch_add(n, std::memory_order_relaxed);
+  long long nz = 0;
+  for (int i = 0; i < n; ++i)
+    if (out[i] != 0) ++nz;
+  self->nonZeroOut_.fetch_add(nz, std::memory_order_relaxed);
 }
 
 AudioJitterBuffer* AudioPlayback::source(const std::string& id) {
@@ -54,7 +62,18 @@ bool AudioPlayback::start(int rate, int deviceIndex) {
   }
   SDL_PauseAudioDevice(dev_, 0);
   started_ = true;
-  std::printf("[audio] playback ok, rate=%d\n", have.freq);
+  const char* driver = SDL_GetCurrentAudioDriver();
+  std::printf("[audio] playback ok, driver=%s rate=%d fmt=%d ch=%d\n",
+              driver ? driver : "?", have.freq, (int)have.format, have.channels);
+  if (driver && std::strcmp(driver, "dummy") == 0)
+    std::fprintf(stderr,
+                 "[audio] 警告: 音频输出落在 SDL dummy 驱动（本机没有可用声卡/音频服务），不会听到任何声音！\n"
+                 "        Linux 排查: 1) PulseAudio/PipeWire 是否在运行 (pulseaudio --check / pactl info)\n"
+                 "                   2) 虚拟机是否映射了声卡；SSH 裸终端无本地音频属正常现象\n");
+  if (have.format != AUDIO_S16SYS || have.channels != 1)
+    std::fprintf(stderr,
+                 "[audio] 输出格式与预期不符(fmt=%d ch=%d, 期望 s16 单声道)，回调按 s16 解释，可能无声或爆音\n",
+                 (int)have.format, have.channels);
   return true;
 }
 

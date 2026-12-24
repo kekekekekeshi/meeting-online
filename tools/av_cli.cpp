@@ -185,6 +185,8 @@ int main(int argc, char** argv) {
     std::printf("  上行视频RTP包数 = %lld\n", media.sentVideoPackets());
     std::printf("  下行解码音频帧数 = %lld  (>0 表示收到并解码了远端语音)\n", media.rxAudioFrames());
     std::printf("  下行解码视频帧数 = %lld  (>0 表示收到并解码了远端视频)\n", media.rxVideoFrames());
+    std::printf("  播放回调次数 = %lld  写出采样 = %lld  非零采样 = %lld  (非零>0 才有真实声音输出)\n",
+                media.playCallbacks(), media.playSamples(), media.playSamplesNonZero());
     std::printf("  ICE 下行模式 = %s\n", ice.mode().c_str());
     std::printf("  视频源 = %s\n", media.videoSourceDesc().c_str());
   }

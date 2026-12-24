@@ -76,6 +76,10 @@ public:
   // 统计（供联调/测试）。
   long long sentAudioPackets() const { return sentAudioPackets_.load(); }
   long long rxAudioFrames() const { return rxAudioFrames_.load(); }
+  // 播放侧诊断（回调活动/实际写出/非零采样），用于排查“收得到但听不到”。
+  long long playCallbacks() const { return playback_.callbacks(); }
+  long long playSamples() const { return playback_.samplesOut(); }
+  long long playSamplesNonZero() const { return playback_.samplesNonZero(); }
   long long sentVideoPackets() const { return sentVideoPackets_.load(); }
   long long rxVideoFrames() const { return rxVideoFrames_.load(); }
 
