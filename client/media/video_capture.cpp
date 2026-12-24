@@ -1,8 +1,10 @@
 // client/media/video_capture.cpp
 #include "client/media/video_capture.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <vector>
 
 namespace mmedia {
 
@@ -55,19 +57,51 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
     std::fprintf(stderr, "[video] input format %s not found\n", inFmtName);
     return false;
   }
-  AVDictionary* opts = nullptr;
-  av_dict_set(&opts, "framerate", std::to_string(fps).c_str(), 0);
-  av_dict_set(&opts, "video_size", (std::to_string(width) + "x" + std::to_string(height)).c_str(), 0);
-  // 注: 不强制 pixel_format（avfoundation 无此选项, 且相机会提供原生格式, 由 swscale 转换）
-  ifmt_ = nullptr;  // 交由 avformat_open_input 分配
-  const int openR = avformat_open_input(&ifmt_, filename.c_str(), inFmt, &opts);
-  if (opts) av_dict_free(&opts);
-  if (openR < 0) {
+  // FFmpeg>=9 的 avfoundation 只接受“等于设备帧率区间 maxFrameRate”的请求帧率
+  // （匹配条件 |req - maxFrameRate| < 0.01），并把相机锁定到该帧率。
+  // 例如内置相机 640x480 区间为 [15,30]：请求 15 会报
+  // "Selected framerate (15.000000) is not supported" + EIO，须请求 30 才能成功，
+  // 之后由本客户端按目标帧率限速发送（avfoundation 为单槽最新帧模型，慢读安全）。
+  // 故首选目标帧率，失败后按常见 max 帧率依次重试。
+  std::vector<int> candidates;
+  candidates.push_back(fps);
+#ifdef PLATFORM_MACOS
+  static const int kMaxRateFallbacks[] = {30, 60, 120, 15, 25, 48, 10, 45, 100, 90};
+  for (int r : kMaxRateFallbacks)
+    if (std::find(candidates.begin(), candidates.end(), r) == candidates.end()) candidates.push_back(r);
+#endif
+
+  int usedFps = fps;
+  int lastErr = 0;
+  bool opened = false;
+  for (size_t ci = 0; ci < candidates.size() && !opened; ++ci) {
+    const int cand = candidates[ci];
+    AVDictionary* opts = nullptr;
+    av_dict_set(&opts, "framerate", std::to_string(cand).c_str(), 0);
+    av_dict_set(&opts, "video_size", (std::to_string(width) + "x" + std::to_string(height)).c_str(), 0);
+#ifdef PLATFORM_MACOS
+    // 显式指定 nv12（相机最常见输出格式）：avfoundation 默认 pixel_format=yuv420p，
+    // 不在内置相机可用列表内，会触发 FFmpeg ERROR 日志刷屏后再自动覆盖；
+    // 若某相机不支持 nv12，FFmpeg 会自动回退到首个可用格式并告警，不会失败。
+    av_dict_set(&opts, "pixel_format", "nv12", 0);
+#endif
+    ifmt_ = nullptr;  // 交由 avformat_open_input 分配
+    lastErr = avformat_open_input(&ifmt_, filename.c_str(), inFmt, &opts);
+    if (opts) av_dict_free(&opts);
+    if (lastErr >= 0) {
+      usedFps = cand;
+      opened = true;
+    } else if (ci + 1 < candidates.size()) {
+      std::fprintf(stderr, "[video] 设备 '%s' @%dfps 打开失败，尝试下一候选帧率\n", filename.c_str(), cand);
+    }
+  }
+  if (!opened) {
     char eb[256] = {0};
-    av_strerror(openR, eb, sizeof(eb));
+    av_strerror(lastErr, eb, sizeof(eb));
     std::fprintf(stderr, "[video] open device '%s' failed: %s\n", filename.c_str(), eb);
     return false;
   }
+  fps_ = usedFps;  // 相机实际锁定的帧率（如目标 15 而设备仅提供 [15,30] 时为 30）
   // 注：open 成功后的任一失败都须 stop() 收尾，释放 ifmt_（热插拔重探会反复走到这里）
   if (avformat_find_stream_info(ifmt_, nullptr) < 0) {
     std::fprintf(stderr, "[video] find_stream_info failed\n");
@@ -101,7 +135,9 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
     stop();
     return false;
   }
-  if (cid == AV_CODEC_ID_NONE) {
+  // 原始流解码器（FFmpeg 对 avfoundation/v4l2 原始帧报 RAWVIDEO 或 NONE）必须显式
+  // 指定像素格式，否则 avcodec_open2 报 "Invalid pixel format"。
+  if (cid == AV_CODEC_ID_NONE || cid == AV_CODEC_ID_RAWVIDEO) {
     dec_->pix_fmt = (AVPixelFormat)srcFmt_;
     dec_->width = srcW_;
     dec_->height = srcH_;
@@ -126,8 +162,8 @@ bool VideoCapture::start(const std::string& device, int width, int height, int f
   }
 
   active_ = true;
-  std::printf("[video] capture ok: %dx%d fmt=%d src=%dx%d@%d\n", width_, height_, srcFmt_, srcW_,
-              srcH_, fps_);
+  std::printf("[video] capture ok: %dx%d fmt=%d src=%dx%d@%d (目标 %d)\n", width_, height_, srcFmt_,
+              srcW_, srcH_, fps_, fps);
   return true;
 }
 
