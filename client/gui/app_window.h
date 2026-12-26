@@ -100,7 +100,7 @@ private:
   std::vector<mproto::Participant> members_;
   std::map<std::string, SDL_Texture*> videoTex_;  // userId -> 视频 YUV 纹理
   std::vector<ChatMsg> chat_;
-  bool muted_ = false, camOff_ = false;
+  bool muted_ = false, camOff_ = true;  // 语音优先：摄像头默认关闭，用户主动开启
   int chatScroll_ = 0;
 
   // Phase 5 体验：聚焦/网格布局切换 + 活跃说话人（F 键切换）

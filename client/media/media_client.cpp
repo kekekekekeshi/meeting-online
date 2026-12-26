@@ -7,19 +7,29 @@
 
 #include "common/rtp.h"
 
+namespace {
+long long nowMsPl() {
+  return std::chrono::duration_cast<std::chrono::milliseconds>(
+             std::chrono::steady_clock::now().time_since_epoch())
+      .count();
+}
+}  // namespace
+
 namespace mmedia {
 
 MediaClient::~MediaClient() { stop(); }
 
 bool MediaClient::start(const std::string& serverMediaIp, int uplinkPort, uint32_t audioSsrc,
                         uint32_t videoSsrc, const std::string& camDevice,
-                        bool forceTestPattern) {
+                        const std::string& videoMode, bool testPatternOnCamFail) {
   if (running_.load()) return true;
   SDL_InitSubSystem(SDL_INIT_AUDIO);  // 确保音频子系统可用（幂等）
   uplinkIp_ = serverMediaIp;
   uplinkPort_ = uplinkPort;
   camDevice_ = camDevice;
-  forceTestPattern_ = forceTestPattern;
+  forceTestPattern_ = (videoMode == "testpattern");
+  testPatternOnCamFail_ = testPatternOnCamFail;
+  cameraWanted_ = (videoMode == "camera");
   myAudioSsrc_ = audioSsrc;
   myVideoSsrc_ = videoSsrc;
 
@@ -46,29 +56,34 @@ bool MediaClient::start(const std::string& serverMediaIp, int uplinkPort, uint32
     std::fprintf(stderr, "[media] audio playback start failed (将无法听到远端)\n");
     return false;
   }
-  // 视频：优先相机（除非强制测试图案），失败则回退测试图案
+  // 视频：语音优先——"off"(默认) 不开相机不发视频；"camera" 开相机（失败按策略回退）；
+  // "testpattern" 强制测试图案（联调）。
   camFailStreak_ = 0;
   lastCamRetryMs_ = 0;
   micEmptySinceMs_ = 0;
   lastMicRetryMs_ = 0;
   videoEncOk_ = videoEnc_.init(videoW_, videoH_, videoFps_, videoBitrate_.load());
   if (videoEncOk_) {
-    bool useCam = !forceTestPattern && videoCap_.start(camDevice, videoW_, videoH_, videoFps_);
-    if (useCam) {
-      videoSrc_.store(&videoCap_);
-    } else {
-      if (!forceTestPattern) std::fprintf(stderr, "[media] 相机不可用，回退测试图案\n");
+    if (forceTestPattern_) {
       testPat_.start(camDevice, videoW_, videoH_, videoFps_);
       videoSrc_.store(&testPat_);
+    } else if (cameraWanted_ && tryOpenCamera()) {
+      videoSrc_.store(&videoCap_);
+    } else if (cameraWanted_ && testPatternOnCamFail_) {
+      std::fprintf(stderr, "[media] 相机不可用，回退测试图案\n");
+      testPat_.start(camDevice, videoW_, videoH_, videoFps_);
+      videoSrc_.store(&testPat_);
+    } else if (cameraWanted_) {
+      std::fprintf(stderr, "[media] 相机不可用，视频保持关闭（可用 setCamOn 开启）\n");
     }
   } else {
     std::fprintf(stderr, "[media] video encoder init failed (将无本机视频)\n");
-    videoSrc_.store(nullptr);
   }
 
   running_.store(true);
   sendAudioThread_ = std::thread([this] { senderAudioLoop(); });
-  if (videoEncOk_ && videoSrc_) sendVideoThread_ = std::thread([this] { senderVideoLoop(); });
+  // 视频发送线程常开：无源时空转，支持运行中通过 setCamOn 打开摄像头
+  if (videoEncOk_) sendVideoThread_ = std::thread([this] { senderVideoLoop(); });
   recvThread_ = std::thread([this] { receiverLoop(); });
   std::printf("[media] started -> uplink %s:%d aSsrc=%u vSsrc=%u video=%s\n", uplinkIp_.c_str(),
               uplinkPort_, myAudioSsrc_, myVideoSsrc_,
@@ -83,9 +98,13 @@ void MediaClient::stop() {
   if (recvThread_.joinable()) recvThread_.join();
   audioCap_.stop();
   playback_.stop();
-  videoCap_.stop();
+  {
+    std::lock_guard<std::mutex> lk(camMu_);
+    videoCap_.stop();
+  }
   testPat_.stop();
   videoSrc_.store(nullptr);
+  cameraWanted_ = false;
   if (sock_ != mnet::invalid_sock()) {
     mnet::closeSock(sock_);
     sock_ = mnet::invalid_sock();
@@ -130,7 +149,33 @@ void MediaClient::removeSource(const std::string& userId) {
 }
 
 void MediaClient::setMuted(bool muted) { muted_.store(muted); }
-void MediaClient::setCamOff(bool off) { camOff_.store(off); }
+
+bool MediaClient::tryOpenCamera() {
+  std::lock_guard<std::mutex> lk(camMu_);
+  if (videoCap_.active()) return true;
+  const bool ok = videoCap_.start(camDevice_, videoW_, videoH_, videoFps_);
+  if (!ok) videoCap_.stop();  // 清失败残留，供下次重探
+  return ok;
+}
+
+void MediaClient::setCamOn(bool on) {
+  cameraWanted_ = on;
+  if (on) {
+    if (forceTestPattern_ || !videoEncOk_) return;
+    if (!videoCap_.active() && tryOpenCamera()) {
+      videoSrc_.store(&videoCap_);
+      camFailStreak_ = 0;
+      deviceNotify("摄像头已开启");
+    } else if (!videoCap_.active()) {
+      lastCamRetryMs_ = nowMsPl();  // 视频线程将周期重探
+      deviceNotify("摄像头不可用（无相机或未获摄像头权限），视频保持关闭");
+    }
+  } else {
+    std::lock_guard<std::mutex> lk(camMu_);
+    videoCap_.stop();
+    if (videoSrc_ == &videoCap_) videoSrc_.store(nullptr);
+  }
+}
 
 void MediaClient::requestKeyframe() {
   // 响应 PLI：重开编码器，下一帧即为带 SPS/PPS 的 IDR（接收端据此重同步）。
@@ -155,14 +200,6 @@ void MediaClient::autoAdjustVideoBitrate(double capacityRatio) {
                      static_cast<int>(capacityRatio * (kMaxVideoBps - kMinVideoBps));
   setVideoBitrate(target);
 }
-
-namespace {
-long long nowMsPl() {
-  return std::chrono::duration_cast<std::chrono::milliseconds>(
-             std::chrono::steady_clock::now().time_since_epoch())
-      .count();
-}
-}  // namespace
 
 void MediaClient::deviceNotify(const std::string& info) {
   std::fprintf(stderr, "[device] %s\n", info.c_str());
@@ -264,14 +301,25 @@ void MediaClient::senderVideoLoop() {
   while (running_.load() && frame && pkt) {
     const auto t0 = std::chrono::steady_clock::now();
     IVideoSource* src = videoSrc_.load();
-    if (!src || !src->active() || camOff_.load()) {
+    const long long nowMs = nowMsPl();
+    if (!src || !src->active()) {
+      // 语音优先：无视频源时空转；若用户想要相机（或相机曾断开），周期重探，
+      // 覆盖“会中开摄像头”/“相机事后插入”/“相机断开后恢复”。
+      if (!forceTestPattern_ && cameraWanted_ && nowMs - lastCamRetryMs_ > 10000) {
+        lastCamRetryMs_ = nowMs;
+        if (tryOpenCamera()) {
+          videoSrc_.store(&videoCap_);
+          camFailStreak_ = 0;
+          deviceNotify("相机可用，视频已开启");
+        }
+      }
       std::this_thread::sleep_for(std::chrono::milliseconds(30));
       continue;
     }
-    const long long nowMs = nowMsPl();
     const bool ok = src->readFrame(frame);
     if (src == &videoCap_) {
-      // Phase 5 体验：相机热插拔——持续读帧失败=设备判定断开，降级测试图案并周期重探
+      // Phase 5 体验：相机热插拔——持续读帧失败=设备判定断开，关闭视频（语音优先，
+      // 不再回退测试图案）并周期重探相机。
       if (!ok) {
         if (++camFailStreak_ < 30) {  // 约 1 秒（每轮 30ms）
           std::this_thread::sleep_for(std::chrono::milliseconds(30));
@@ -279,18 +327,19 @@ void MediaClient::senderVideoLoop() {
         }
         camFailStreak_ = 0;
         lastCamRetryMs_ = nowMs;
+        std::lock_guard<std::mutex> lk(camMu_);
         videoCap_.stop();
-        testPat_.start(camDevice_, videoW_, videoH_, videoFps_);
-        videoSrc_.store(&testPat_);
-        deviceNotify("相机断开，已切换测试图案视频（将周期重试相机）");
+        videoSrc_.store(nullptr);
+        deviceNotify("相机断开，视频已关闭（将周期重试相机）");
         continue;
       }
       camFailStreak_ = 0;
-    } else if (src == &testPat_ && !forceTestPattern_ && !camOff_.load()) {
-      // Phase 5 体验：相机热插拔（恢复）——回退状态下周期重探相机
+    } else if (src == &testPat_ && !forceTestPattern_ && cameraWanted_) {
+      // 测试图案回退态（仅联调场景）：周期重探相机
       if (nowMs - lastCamRetryMs_ > 10000) {
         lastCamRetryMs_ = nowMs;
-        if (videoCap_.start(camDevice_, videoW_, videoH_, videoFps_)) {
+        if (tryOpenCamera()) {
+          testPat_.stop();
           videoSrc_.store(&videoCap_);
           camFailStreak_ = 0;
           deviceNotify("相机已恢复，切回相机视频");

@@ -146,7 +146,8 @@ int main(int argc, char** argv) {
     std::string mediaIp;
     int uplinkPort = 0;
       if (client.helloInfo(mediaIp, uplinkPort) && uplinkPort > 0) {
-        if (media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc, "0", a.testpattern)) {
+        if (media.start(mediaIp, uplinkPort, audioSsrc, videoSsrc, "0",
+                        a.testpattern ? "testpattern" : "camera", true)) {
           // Phase 5 体验：设备热插拔事件（相机断开/恢复、麦克风重连）
           media.setDeviceCallback([&](const std::string& s) {
             std::printf("[%s] [device] %s\n", a.user.c_str(), s.c_str());

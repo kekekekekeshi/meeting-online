@@ -30,10 +30,11 @@ public:
 
   // 启动媒体。serverMediaIp/uplinkPort 来自 hello-ack；本端 SSRC 由信令层生成并上送。
   // camDevice: 相机设备(mac "0" / linux "/dev/video0" / win dshow 名)。
-  // forceTestPattern: 为 true 时跳过相机、直接用测试图案（用于无相机环境验证链路）。
+  // videoMode: "off"（默认，纯语音优先：不开相机不发视频）/ "camera"（开相机，失败则
+  //            testPatternOnCamFail? 测试图案 : 保持无视频）/ "testpattern"（强制测试图案）。
   bool start(const std::string& serverMediaIp, int uplinkPort, uint32_t audioSsrc,
              uint32_t videoSsrc, const std::string& camDevice = "0",
-             bool forceTestPattern = false);
+             const std::string& videoMode = "off", bool testPatternOnCamFail = false);
   void stop();
 
   // 信令层告知某成员的媒体 SSRC（用于把下行流按 SSRC 归属到该成员）。
@@ -41,7 +42,8 @@ public:
   void removeSource(const std::string& userId);
 
   void setMuted(bool muted);
-  void setCamOff(bool off);
+  // 运行时开关摄像头（语音优先：默认关，用户主动开启；无相机时仅提示、视频保持关）。
+  void setCamOn(bool on);
 
   // Phase 5 弱网（PLI）：
   //  发送端：响应 PLI，强制下一个视频帧为关键帧（IDR）。
@@ -114,6 +116,7 @@ private:
   void senderVideoLoop();
   void receiverLoop();
   void deviceNotify(const std::string& info);  // 打印 + 触发设备热插拔回调
+  bool tryOpenCamera();  // 内部加 camMu_；成功返回 true
 
   mnet::sock_t sock_ = mnet::invalid_sock();
   std::string uplinkIp_;
@@ -121,7 +124,9 @@ private:
   uint32_t myAudioSsrc_ = 0, myVideoSsrc_ = 0;
   std::atomic<bool> running_{false};
   std::atomic<bool> muted_{false};
-  std::atomic<bool> camOff_{false};
+  bool cameraWanted_ = false;       // 用户是否希望开启摄像头（GUI 默认 false，语音优先）
+  bool testPatternOnCamFail_ = false;  // 相机打开失败时是否回退测试图案（av-cli 联调用）
+  std::mutex camMu_;                // 保护 videoCap_.start/stop（GUI 线程与视频线程都会开相机）
 
   std::thread sendAudioThread_, sendVideoThread_, recvThread_;
   AudioCapture audioCap_;
@@ -162,7 +167,7 @@ private:
   // Phase 5 体验：设备热插拔状态
   std::function<void(const std::string&)> deviceCb_;  // 设备事件回调（媒体线程触发）
   std::string camDevice_ = "0";       // start() 时的相机设备（热插拔重探用）
-  bool forceTestPattern_ = false;     // start() 时的强制测试图案（为 true 则不做相机重探）
+  bool forceTestPattern_ = false;     // start() 时强制测试图案（为 true 则不做相机重探）
   int camFailStreak_ = 0;             // 相机连续读帧失败次数（仅视频线程读写）
   long long lastCamRetryMs_ = 0;      // 上次相机重探时间（仅视频线程读写）
   long long micEmptySinceMs_ = 0;     // 麦克风缓冲开始持续为空的时间（仅音频线程读写）

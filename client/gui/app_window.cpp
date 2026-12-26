@@ -148,7 +148,7 @@ bool AppWindow::init(const std::string& title, int w, int h) {
   inputChat_.setRect({RX, H - 64, 460, 32});
   btnSend_.setup("发送", {RX + 464, H - 64, 76, 32}, fm, theme_);
   btnMute_.setup("静音", {RX + 556, TOP + 10, 130, 34}, fm, theme_);
-  btnCam_.setup("关摄像头", {RX + 556, TOP + 50, 130, 34}, fm, theme_);
+  btnCam_.setup("开摄像头", {RX + 556, TOP + 50, 130, 34}, fm, theme_);
 
   inputRoom_.setup(fm, theme_);
   inputChat_.setup(fm, theme_);
@@ -214,7 +214,11 @@ void AppWindow::startMediaNow() {
     std::lock_guard<std::mutex> lk(sigMu_);
     sigQueue_.push_back(std::move(j));
   });
-  if (media_.start(mediaIp, uplinkPort, audioSsrc_, videoSsrc_)) mediaUp_ = true;
+  if (media_.start(mediaIp, uplinkPort, audioSsrc_, videoSsrc_)) {
+    mediaUp_ = true;
+    // 默认 videoMode="off"（语音优先）；若用户此前已开启摄像头，重连重启媒体后恢复
+    if (!camOff_) media_.setCamOn(true);
+  }
 }
 
 void AppWindow::syncMedia() {
@@ -308,7 +312,8 @@ void AppWindow::handleSignaling(const mproto::json& j) {
         if (m.userId != userId_ && m.audioSsrc != 0) media_.setSource(m.userId, m.audioSsrc, m.videoSsrc);
       chat_.clear();
       muted_ = false;
-      camOff_ = false;
+      // 语音优先：入会不再强制开相机；把当前（默认关）的摄像头状态同步给房间
+      client_.sendSetCam(camOff_);
       speakerLv_.clear();  // 新房间/重连重入：重置活跃说话人状态
       media_.setMuted(false);
       btnMute_.setEnabled(true);
@@ -468,6 +473,7 @@ void AppWindow::applyButtonActions() {
   if (btnCam_.consumedClick() && inRoom_) {
     camOff_ = !camOff_;
     client_.sendSetCam(camOff_);
+    if (mediaUp_) media_.setCamOn(!camOff_);  // 实际开关本地相机（无相机时仅提示）
     btnCam_.setLabel(camOff_ ? "开摄像头" : "关摄像头");
   }
   if (btnSend_.consumedClick()) submitChat();
