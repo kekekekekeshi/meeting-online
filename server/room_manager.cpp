@@ -44,9 +44,21 @@ JoinResult RoomManager::joinRoom(const std::string& roomId, const std::string& u
   std::lock_guard<std::mutex> lk(mu_);
   auto it = rooms_.find(roomId);
   if (it == rooms_.end()) {
-    res.ok = false;
-    res.msg = "room not found";
-    return res;
+    // 容错：按房间名字回退匹配（客户端/工具误传名字时仍可按名加入；
+    // 同名取第一个）。匹配后 res.roomId 更新为真实房间 ID。
+    std::string matched;
+    for (auto& kv : rooms_)
+      if (kv.second.name == roomId) {
+        matched = kv.first;
+        break;
+      }
+    if (matched.empty()) {
+      res.ok = false;
+      res.msg = "room not found (按 ID 和名字均未匹配，可用 sig-cli list 查看房间 ID)";
+      return res;
+    }
+    it = rooms_.find(matched);
+    res.roomId = matched;
   }
   Room& r = it->second;
   const long long now = nowMs();

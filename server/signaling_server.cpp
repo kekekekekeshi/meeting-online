@@ -116,12 +116,14 @@ void Session::onCreateRoom(const mproto::json& j) {
 }
 
 void Session::onJoin(const mproto::json& j) {
-  const std::string roomId = j.value("roomId", std::string());
-  auto res = server_->rooms().joinRoom(roomId, userId_, displayName_);
+  const std::string reqRoomId = j.value("roomId", std::string());
+  auto res = server_->rooms().joinRoom(reqRoomId, userId_, displayName_);
   if (!res.ok) {
-    send(mproto::joined(roomId, {}, false, res.msg));
+    send(mproto::joined(reqRoomId, {}, false, res.msg));
     return;
   }
+  // joinRoom 可能按名字回退匹配到真实房间，一律以 res.roomId（房间 ID）为准。
+  const std::string roomId = res.roomId;
   room_ = roomId;
   server_->setRoom(userId_, roomId);
   // 向房间内其他成员广播“有人加入”（含 SSRC）。
@@ -133,7 +135,8 @@ void Session::onJoin(const mproto::json& j) {
   for (auto& m : res.peers)
     parts.push_back(server_->makeParticipant(m.userId, m.displayName, m.muted, m.camOff));
   send(mproto::joined(roomId, parts, true));
-  std::printf("[room] user=%s joined %s (now %zu)\n", userId_.c_str(), roomId.c_str(), res.peers.size());
+  std::printf("[room] user=%s joined %s%s (now %zu)\n", userId_.c_str(), roomId.c_str(),
+              (reqRoomId != roomId) ? " (按名字匹配)" : "", res.peers.size());
   fflush(stdout);
 }
 
