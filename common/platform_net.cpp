@@ -9,7 +9,9 @@
 #else
 #include <arpa/inet.h>
 #include <fcntl.h>
+#include <ifaddrs.h>
 #include <netdb.h>
+#include <net/if.h>
 #include <netinet/in.h>
 #include <poll.h>
 #include <sys/socket.h>
@@ -212,6 +214,46 @@ bool localEndpoint(sock_t s, std::string& ip, int& port) {
   if (inet_ntop(AF_INET, &addr.sin_addr, buf, sizeof(buf)) == nullptr) return false;
   ip = buf;
   port = ntohs(addr.sin_port);
+  return true;
+}
+
+bool guessEgressIp(std::string& ip) {
+  initNetwork();  // Windows 需要 WSAStartup；macOS/Linux 为无操作
+  // 优先选局域网（RFC1918）接口地址：跨机客户端需要的是局域网地址，
+  // 而默认路由出口可能是 VPN 地址（如 Tailscale 的 100.x/198.18.x），局域网对端不可达。
+  struct ifaddrs* if0 = nullptr;
+  if (getifaddrs(&if0) == 0) {
+    for (ifaddrs* ifa = if0; ifa; ifa = ifa->ifa_next) {
+      if (!ifa->ifa_addr || ifa->ifa_addr->sa_family != AF_INET) continue;
+#ifdef IFF_LOOPBACK
+      if (ifa->ifa_flags & IFF_LOOPBACK) continue;
+#endif
+      const auto* sin = reinterpret_cast<const sockaddr_in*>(ifa->ifa_addr);
+      const uint8_t* a = reinterpret_cast<const uint8_t*>(&sin->sin_addr);
+      const bool isRfc1918 =
+          a[0] == 10 || (a[0] == 172 && a[1] >= 16 && a[1] <= 31) || (a[0] == 192 && a[1] == 168);
+      if (!isRfc1918) continue;  // 跳过 169.254 链路本地、100.64+/198.18+ VPN/CGNAT 段
+      char buf[INET_ADDRSTRLEN] = {0};
+      if (inet_ntop(AF_INET, &sin->sin_addr, buf, sizeof(buf)) == nullptr) continue;
+      ip = buf;
+      if (if0) freeifaddrs(if0);
+      return true;
+    }
+    if (if0) freeifaddrs(if0);
+  }
+  // 兜底：默认路由出口地址（UDP "connect" 仅选路由，不发实际报文）
+  const sock_t s = makeSocket(SOCK_DGRAM);
+  if (s == invalid_sock()) return false;
+  if (!connectTcp(s, "8.8.8.8", 53)) {
+    closeSock(s);
+    return false;
+  }
+  std::string eip;
+  int eport = 0;
+  const bool ok = localEndpoint(s, eip, eport);
+  closeSock(s);
+  if (!ok || eip.empty() || eip == "127.0.0.1") return false;
+  ip = eip;
   return true;
 }
 

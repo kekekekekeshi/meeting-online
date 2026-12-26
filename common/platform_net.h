@@ -82,4 +82,8 @@ int recvFrom(sock_t s, uint8_t* data, std::size_t cap, int timeoutMs, std::strin
 // 把本地 socket 的地址解析成 "ip:port"（用于把本端上行端点告知对端）。
 bool localEndpoint(sock_t s, std::string& ip, int& port);
 
+// 探测本机出口 IPv4（UDP "connect" 公共地址，不发实际报文，内核按路由选本地地址）。
+// 用于服务器 listen 0.0.0.0 时自动确定跨机客户端应连接的 media IP。失败返回 false。
+bool guessEgressIp(std::string& ip);
+
 }  // namespace mnet

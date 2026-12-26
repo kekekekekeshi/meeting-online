@@ -32,7 +32,7 @@ void parseListen(const std::string& s, std::string& ip, int& port) {
 
 int main(int argc, char** argv) {
   std::string listen = "0.0.0.0:8000";
-  std::string mediaIp;  // 空 => 自动（listen IP 非 0.0.0.0 则用它，否则 127.0.0.1）
+  std::string mediaIp;  // 空 => 自动（listen IP 非 0.0.0.0 则用它；0.0.0.0 则探测局域网出口 IP）
   // Phase 4：TURN 参数（--turn-server 非空则下发给客户端）。
   mproto::TurnParams turn;
   turn.turnPort = 3478;
@@ -79,7 +79,17 @@ int main(int argc, char** argv) {
   std::string ip;
   int port = 0;
   parseListen(listen, ip, port);
-  if (mediaIp.empty()) mediaIp = (ip == "0.0.0.0") ? "127.0.0.1" : ip;
+  if (mediaIp.empty()) {
+    mediaIp = (ip == "0.0.0.0") ? "127.0.0.1" : ip;
+    if (ip == "0.0.0.0") {
+      // 监听 0.0.0.0 时自动探测局域网出口 IP 作为媒体通告地址，
+      // 否则跨机客户端（其他机器）会连到对端的 127.0.0.1，音视频全部不通。
+      std::string lan;
+      if (mnet::guessEgressIp(lan)) mediaIp = lan;
+      std::printf("[server] media 通告 IP = %s（自动%s；跨机不通可用 --media-ip 显式指定）\n",
+                  mediaIp.c_str(), mediaIp == "127.0.0.1" ? "探测失败，回退回环" : "探测");
+    }
+  }
   server.setTurnParams(turn);
   if (!turn.enabled()) {
     std::printf("[server] TURN disabled (未指定 --turn-server)；仅支持直连下行\n");
